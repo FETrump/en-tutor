@@ -96,6 +96,8 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
 
   /** 序列自增标记：新一次朗读开始后，旧序列的异步回调整体失效 */
   let sequenceId = 0
+  /** 单段播放标记：避免上一段迟到的 play() 回调清掉下一段的状态 */
+  let playToken = 0
   let current: AudioLike | null = null
   let abortCurrent: (() => void) | null = null
 
@@ -142,13 +144,18 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
         return
       }
       current = audio
+      const token = ++playToken
       let settled = false
       const finish = (ok: boolean): void => {
         if (settled) return
         settled = true
         audio.onended = null
         audio.onerror = null
-        if (current === audio) current = null
+        // 只有最新一段才能清理共享状态，避免旧回调打断新一段
+        if (token === playToken) {
+          abortCurrent = null
+          if (current === audio) current = null
+        }
         resolve(ok)
       }
       abortCurrent = () => finish(false)
