@@ -8,7 +8,7 @@ import { STORAGE_KEY } from '../src/composables/useProgress'
 // 共享 spy：便于断言朗读内容（每次 useTTS() 返回同一实例）
 const { speakSpy } = vi.hoisted(() => ({ speakSpy: vi.fn(() => true) }))
 vi.mock('../src/composables/useTTS', () => ({
-  useTTS: () => ({ speak: speakSpy, isAvailable: () => true }),
+  useTTS: () => ({ speak: speakSpy, speakSequence: speakSpy, isAvailable: () => true }),
 }))
 vi.mock('../src/composables/useAudio', () => ({
   useAudio: () => ({
@@ -96,9 +96,50 @@ describe('LevelView 答题流程', () => {
     expect(w.find('.q-counter').text()).toBe('2 / 4')
   })
 
-  it('U2 听音选图：朗读先念首字母再念单词（C, cat）', async () => {
+  it('U2 听音选图：朗读先念英文指令、中文解释，再念首字母和单词', async () => {
     await mountLevel('u2l1')
-    expect(speakSpy).toHaveBeenCalledWith('C, cat')
+    expect(speakSpy).toHaveBeenCalledWith([
+      { text: 'Listen and choose the picture' },
+      { text: '听一听，选出正确的图片', lang: 'zh' },
+      { text: 'C, cat' },
+    ])
+  })
+
+  it('字母题：朗读英文指令、中文解释和字母', async () => {
+    await mountLevel('u1l1')
+    expect(speakSpy).toHaveBeenCalledWith([
+      { text: 'Listen and choose the letter' },
+      { text: '听一听，选出正确的字母', lang: 'zh' },
+      { text: 'A' },
+    ])
+  })
+
+  it('配对题：朗读英文指令和中文解释，没有单词内容', async () => {
+    await mountLevel('u1l6')
+    expect(speakSpy).toHaveBeenCalledWith([
+      { text: 'Match the pairs' },
+      { text: '把大写和小写字母配对', lang: 'zh' },
+    ])
+  })
+
+  it('答错后只重读题目内容，不重复指令', async () => {
+    const w = await mountLevel('u1l1')
+    speakSpy.mockClear()
+    const wrongBtn = w.findAll('.option-card').find((b) => ['E', 'M', 'S'].includes(b.text()))!
+    await wrongBtn.trigger('click')
+    await new Promise((r) => setTimeout(r, 350))
+    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'A' }])
+  })
+
+  it('点喇叭「再听一遍」完整重读英文指令、中文和内容', async () => {
+    const w = await mountLevel('u1l1')
+    speakSpy.mockClear()
+    await w.find('.speaker-btn').trigger('click')
+    expect(speakSpy).toHaveBeenLastCalledWith([
+      { text: 'Listen and choose the letter' },
+      { text: '听一听，选出正确的字母', lang: 'zh' },
+      { text: 'A' },
+    ])
   })
 
   it('U2 选错图片不推进、不写进度，可重试', async () => {

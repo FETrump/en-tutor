@@ -5,6 +5,7 @@ import content from '../content/units.json'
 import type { Level, Question, Unit } from '../types/content'
 import { useProgress } from '../composables/useProgress'
 import { useTTS } from '../composables/useTTS'
+import type { SpeechPart } from '../composables/useTTS'
 import { useAudio } from '../composables/useAudio'
 import { calcStars } from '../utils/stars'
 import SceneBackground from '../components/SceneBackground.vue'
@@ -38,15 +39,31 @@ const progressPct = computed(() =>
   level.questions.length ? ((index.value + 1) / level.questions.length) * 100 : 0,
 )
 
-/** 当前题的朗读文本：图片题先念首字母，帮助孩子建立字母—单词联系 */
-function speechText(q: Question | undefined): string {
-  if (!q) return ''
-  if (q.type === 'letter-pick') return q.speak
-  if (q.type === 'image-pick') return q.phonics ? `${q.phonics}, ${q.speak}` : q.speak
-  return 'Match the pairs'
+/**
+ * 三种题型的英文指令与中文解释。
+ * 5 岁零基础孩子听不懂英文指令，所以每句英文后面都要跟中文，先听音再理解玩法。
+ */
+const INSTRUCTIONS: Record<Question['type'], { en: string; zh: string }> = {
+  'letter-pick': { en: 'Listen and choose the letter', zh: '听一听，选出正确的字母' },
+  'image-pick': { en: 'Listen and choose the picture', zh: '听一听，选出正确的图片' },
+  'match-pairs': { en: 'Match the pairs', zh: '把大写和小写字母配对' },
 }
 
-const speakerText = computed(() => speechText(question.value))
+/** 题目内容：字母题读字母，图片题先念首字母再念单词 */
+function contentParts(q: Question): SpeechPart[] {
+  if (q.type === 'letter-pick') return [{ text: q.speak }]
+  if (q.type === 'image-pick') return [{ text: q.phonics ? `${q.phonics}, ${q.speak}` : q.speak }]
+  return []
+}
+
+/** 完整朗读：英文指令 → 中文解释 → 题目内容 */
+function speechParts(q: Question | undefined): SpeechPart[] {
+  if (!q) return []
+  const hint = INSTRUCTIONS[q.type]
+  return [{ text: hint.en }, { text: hint.zh, lang: 'zh' }, ...contentParts(q)]
+}
+
+const speakerParts = computed(() => speechParts(question.value))
 
 const hintText = computed(() => {
   if (question.value?.type === 'letter-pick') return '听一听，选出正确的字母'
@@ -58,7 +75,13 @@ const hintText = computed(() => {
 function speakCurrent(): void {
   const q = question.value
   if (!q) return
-  tts.speak(speechText(q))
+  tts.speakSequence(speechParts(q))
+}
+
+/** 答错后的重听只读题目内容，反复念“听一听…”会变成噪音 */
+function speakContent(): void {
+  const q = question.value
+  if (q) tts.speakSequence(contentParts(q))
 }
 
 /** 选项题（选字母/选图）通用：答对推进，答错只计数并重播（不惩罚） */
@@ -101,8 +124,8 @@ function advance(): void {
 function mistake(): void {
   errors.value++
   audio.playWrong()
-  // 再次朗读当前题，引导重试
-  window.setTimeout(speakCurrent, 300)
+  // 再次朗读当前题内容，引导重试
+  window.setTimeout(speakContent, 300)
 }
 
 function finish(): void {
@@ -124,7 +147,7 @@ function finish(): void {
 
     <div class="question-area">
       <div class="prompt-card">
-        <SpeakerButton :text="speakerText" auto />
+        <SpeakerButton :parts="speakerParts" auto />
         <p class="q-hint">{{ hintText }}</p>
       </div>
 

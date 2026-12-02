@@ -11,7 +11,7 @@ describe('共享视觉组件冒烟', () => {
   })
 
   it('SpeakerButton 渲染可点击喇叭按钮', async () => {
-    const w = mount(SpeakerButton, { props: { text: 'Hello' } })
+    const w = mount(SpeakerButton, { props: { parts: [{ text: 'Hello' }] } })
     const btn = w.find('button')
     expect(btn.exists()).toBe(true)
     expect(btn.find('svg').exists()).toBe(true)
