@@ -21,7 +21,6 @@ export interface AudioLike {
   onerror: (() => void) | null
   play(): Promise<void> | void
   pause(): void
-  removeAttribute?(name: string): void
 }
 
 export interface SpeechOptions {
@@ -41,21 +40,39 @@ export interface SpeechOptions {
 const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQQAAAAAAA=='
 
 let unlocked = false
+/** 全局复用一个 audio 元素：iOS Safari 的解锁只对该元素长期生效 */
+let sharedAudio: HTMLAudioElement | null = null
+
+function getSharedAudio(): HTMLAudioElement | null {
+  if (typeof Audio === 'undefined') return null
+  if (!sharedAudio) {
+    sharedAudio = new Audio()
+    sharedAudio.preload = 'auto'
+  }
+  return sharedAudio
+}
 
 /**
  * 解锁 iOS Safari 的媒体播放权限。
  * 需要在首个 pointerdown 等用户手势中调用一次；重复调用无副作用，失败也不阻断后续播放。
  */
 export function unlockAudio(): void {
-  if (unlocked || typeof Audio === 'undefined') return
+  if (unlocked) return
+  const audio = getSharedAudio()
+  if (!audio) return
   unlocked = true
   try {
-    const audio = new Audio(SILENT_WAV)
     audio.volume = 0
+    audio.src = SILENT_WAV
     const result = audio.play()
-    if (result && typeof result.catch === 'function') result.catch(() => {})
+    if (result && typeof result.then === 'function') {
+      void result.then(() => { audio.volume = 1 }).catch(() => { audio.volume = 1 })
+    } else {
+      audio.volume = 1
+    }
   } catch {
     // 解锁失败时后续配音仍会尝试播放，不做用户可见提示
+    audio.volume = 1
   }
 }
 
@@ -68,7 +85,13 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
   const map = options.map ?? (voiceMap as Record<string, string>)
   const baseUrl = options.baseUrl ?? import.meta.env.BASE_URL
   const tts = options.tts ?? useTTS()
-  const createAudio = options.createAudio ?? ((src: string) => new Audio(src))
+  const createAudio = options.createAudio ?? ((src: string) => {
+    // 复用同一元素，iOS 解锁后换 src 仍可自动播放
+    const audio = getSharedAudio()
+    if (!audio) throw new Error('audio unavailable')
+    audio.src = src
+    return audio
+  })
   const getVoice = options.getVoice ?? (() => useVoiceSetting().voice.value)
 
   /** 序列自增标记：新一次朗读开始后，旧序列的异步回调整体失效 */
@@ -97,10 +120,10 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
       const audio = current
       current = null
       try {
+        // 只暂停、不卸载 src：iOS 对已解锁元素的信任会随移除 src 丢失
         audio.pause()
-        audio.removeAttribute?.('src')
       } catch {
-        // 个别浏览器在卸载音频时会抛错，忽略即可
+        // 个别浏览器在暂停时会抛错，忽略即可
       }
     }
     abortCurrent?.()
@@ -111,7 +134,13 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
   /** 播放单个文件；正常结束返回 true，加载失败/被拦截返回 false */
   function playFile(src: string): Promise<boolean> {
     return new Promise<boolean>((resolve) => {
-      const audio = createAudio(src)
+      let audio: AudioLike
+      try {
+        audio = createAudio(src)
+      } catch {
+        resolve(false)
+        return
+      }
       current = audio
       let settled = false
       const finish = (ok: boolean): void => {
