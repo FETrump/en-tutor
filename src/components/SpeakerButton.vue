@@ -27,8 +27,8 @@ defineExpose({ play })
 
 <style scoped>
 .speaker-btn {
-  width: 108px;
-  height: 108px;
+  width: var(--speaker);
+  height: var(--speaker);
   border-radius: 50%;
   border: none;
   background: var(--primary);
@@ -44,7 +44,7 @@ defineExpose({ play })
   box-shadow: 0 1px 0 var(--primary-dark);
 }
 .speaker-btn svg {
-  width: 52px;
-  height: 52px;
+  width: calc(var(--speaker) * 0.48);
+  height: calc(var(--speaker) * 0.48);
 }
 </style>

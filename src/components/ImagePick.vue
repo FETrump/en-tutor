@@ -50,19 +50,14 @@ function choose(word: string): void {
 </template>
 
 <style scoped>
-.image-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(200px, 260px));
-  gap: 24px;
-  justify-content: center;
-}
 .image-card {
   position: relative;
-  min-height: 170px;
+  /* 卡片高度跟随图片尺寸，手机档自动收紧 */
+  min-height: calc(var(--img-size) + 50px);
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
-  padding: 16px;
+  padding: clamp(10px, 2vw, 16px);
   cursor: pointer;
   box-shadow: 0 4px 0 var(--border);
   transition: transform 0.08s ease, box-shadow 0.08s ease,
@@ -79,5 +74,5 @@ function choose(word: string): void {
   animation: correct-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .image-card.shake { border-color: var(--red); }
-.image-card img { width: 120px; height: 120px; pointer-events: none; }
+.image-card img { width: var(--img-size); height: var(--img-size); pointer-events: none; }
 </style>

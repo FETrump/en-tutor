@@ -50,8 +50,8 @@ function tap(): void {
 }
 .node {
   position: relative;
-  width: 104px;
-  height: 104px;
+  width: var(--node);
+  height: var(--node);
   border: none;
   border-radius: 50%;
   background: var(--primary);
@@ -69,9 +69,10 @@ function tap(): void {
   box-shadow: 0 7px 0 #d2d2d2;
 }
 .node.locked:active { box-shadow: 0 2px 0 #d2d2d2; }
-.node-go { font-size: 25px; font-weight: 900; letter-spacing: 1px; }
-.ico { width: 46px; height: 46px; }
-.ico.lock { width: 36px; height: 36px; }
+/* 图标与字号跟随节点直径，手机档自动等比缩小 */
+.node-go { font-size: calc(var(--node) * 0.24); font-weight: 900; letter-spacing: 1px; }
+.ico { width: calc(var(--node) * 0.44); height: calc(var(--node) * 0.44); }
+.ico.lock { width: calc(var(--node) * 0.35); height: calc(var(--node) * 0.35); }
 .badge {
   position: absolute;
   top: -8px;
@@ -89,7 +90,7 @@ function tap(): void {
   box-shadow: 0 2px 0 var(--yellow-dark);
 }
 .node-title {
-  font-size: 22px;
+  font-size: calc(var(--node) * 0.21);
   font-weight: 700;
   color: var(--ink-soft);
 }

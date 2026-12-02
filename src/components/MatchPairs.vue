@@ -72,17 +72,23 @@ function clickRight(low: string): void {
 <style scoped>
 .pairs-board {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  gap: 36px;
+  gap: calc(var(--gap) * 1.5);
 }
-.pairs-col { display: flex; flex-direction: column; gap: 20px; }
-.pairs-divider { width: 3px; height: 400px; background: var(--border); border-radius: 3px; }
+.pairs-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 2vh, 20px);
+}
+/* 分隔线随两列高度拉伸，短屏不再固定 400px */
+.pairs-divider { width: 3px; align-self: stretch; background: var(--border); border-radius: 3px; }
 .pair-card {
-  width: 150px;
-  height: 88px;
+  width: var(--pair-w);
+  height: var(--pair-h);
   font-family: inherit;
-  font-size: 52px;
+  font-size: var(--pair-font);
   font-weight: 800;
   border: 2px solid var(--border);
   border-radius: 16px;
