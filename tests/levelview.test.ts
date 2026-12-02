@@ -5,10 +5,16 @@ import LevelView from '../src/views/LevelView.vue'
 import content from '../src/content/units.json'
 import { STORAGE_KEY } from '../src/composables/useProgress'
 
-// 共享 spy：便于断言朗读内容（每次 useTTS() 返回同一实例）
+// 共享 spy：便于断言朗读内容（每次 useSpeech() 返回同一实例）
 const { speakSpy } = vi.hoisted(() => ({ speakSpy: vi.fn(() => true) }))
-vi.mock('../src/composables/useTTS', () => ({
-  useTTS: () => ({ speak: speakSpy, speakSequence: speakSpy, isAvailable: () => true }),
+vi.mock('../src/composables/useSpeech', () => ({
+  useSpeech: () => ({
+    speak: speakSpy,
+    speakSequence: speakSpy,
+    cancel: vi.fn(),
+    isAvailable: () => true,
+  }),
+  unlockAudio: vi.fn(),
 }))
 vi.mock('../src/composables/useAudio', () => ({
   useAudio: () => ({

@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import content from '../content/units.json'
+import prompts from '../content/prompts.json'
 import type { Level, Question, Unit } from '../types/content'
 import { useProgress } from '../composables/useProgress'
-import { useTTS } from '../composables/useTTS'
+import { useSpeech } from '../composables/useSpeech'
 import type { SpeechPart } from '../composables/useTTS'
 import { useAudio } from '../composables/useAudio'
 import { calcStars } from '../utils/stars'
@@ -18,7 +19,7 @@ import MatchPairs from '../components/MatchPairs.vue'
 const route = useRoute()
 const router = useRouter()
 const progress = useProgress()
-const tts = useTTS()
+const speech = useSpeech()
 const audio = useAudio()
 
 const units = content.units as Unit[]
@@ -40,21 +41,12 @@ const progressPct = computed(() =>
 )
 
 /**
- * 屏幕提示与朗读共用同一句中文，保证「听到的」和「看到的」完全一致。
- * 5 岁零基础孩子听不懂英文指令，所以每句英文后面都要跟中文解释。
+ * 屏幕提示与朗读共用 prompts.json，保证「听到的」「看到的」以及生成脚本的文案完全一致。
+ * 修改这里的文案后必须重跑 `npm run voice`，否则 voice-map 覆盖测试会失败。
  */
-const HINTS: Record<Question['type'], string> = {
-  'letter-pick': '听一听，选出正确的字母',
-  'image-pick': '听一听，选出正确的图片',
-  'match-pairs': '先点左边，再点右边，帮字母找到好朋友',
-}
-
-/** 题型英文指令，读完紧跟上面的中文解释 */
-const EN_INSTRUCTIONS: Record<Question['type'], string> = {
-  'letter-pick': 'Listen and choose the letter',
-  'image-pick': 'Listen and choose the picture',
-  'match-pairs': 'Match the pairs',
-}
+type PromptTable = Record<Question['type'], string>
+const EN_INSTRUCTIONS = prompts.en as PromptTable
+const HINTS = prompts.zh as PromptTable
 
 /** 题目内容：字母题读字母，图片题先念首字母再念单词 */
 function contentParts(q: Question): SpeechPart[] {
@@ -81,13 +73,13 @@ const hintText = computed(() => (question.value ? HINTS[question.value.type] : '
 function speakCurrent(): void {
   const q = question.value
   if (!q) return
-  tts.speakSequence(speechParts(q))
+  speech.speakSequence(speechParts(q))
 }
 
 /** 答错后的重听只读题目内容，反复念“听一听…”会变成噪音 */
 function speakContent(): void {
   const q = question.value
-  if (q) tts.speakSequence(contentParts(q))
+  if (q) speech.speakSequence(contentParts(q))
 }
 
 /** 选项题（选字母/选图）通用：答对推进，答错只计数并重播（不惩罚） */
@@ -138,6 +130,9 @@ function finish(): void {
   progress.recordResult(level.id, calcStars(errors.value))
   router.replace(`/result/${level.id}`)
 }
+
+// 离开关卡时立刻停掉音频，避免结算页还在念题
+onUnmounted(() => speech.cancel())
 </script>
 
 <template>

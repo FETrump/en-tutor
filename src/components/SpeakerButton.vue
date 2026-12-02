@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import { useTTS } from '../composables/useTTS'
+import { useSpeech } from '../composables/useSpeech'
 import type { SpeechPart } from '../composables/useTTS'
 
 const props = defineProps<{ parts: SpeechPart[]; auto?: boolean }>()
-const tts = useTTS()
+const speech = useSpeech()
 
 /** 点击朗读；按钮本身即用户手势，满足 iPad Safari 触发要求 */
 function play(): void {
-  tts.speakSequence(props.parts)
+  speech.speakSequence(props.parts)
 }
 
 // auto 模式：进题自动朗读一次（导航栈由用户点击触发，可正常发声）
