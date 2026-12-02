@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 /** Vite 构建与 Vitest 统一配置；PWA 产出可离线安装的横屏应用 */
 export default defineConfig({
   // 相对路径：本地预览、GitHub Pages 项目子路径（/en-tutor/）与自定义域名均可直接运行
-  base: './',
+  base: '/en-tutor/',
   server: {
     host: true,
     port: 26121,
@@ -16,8 +16,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: '快乐学英语',
-        short_name: '学英语',
+        name: 'EN Tutor',
+        short_name: 'en',
         lang: 'zh-CN',
         start_url: './',
         display: 'standalone',
