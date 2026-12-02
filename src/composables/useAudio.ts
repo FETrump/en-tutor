@@ -1,9 +1,18 @@
 export interface AudioFX {
   playCorrect(): void
   playWrong(): void
+  /** 通关：比单题更长更完整的上行和弦 */
+  playComplete(): void
   /** 结算页星星逐颗点亮音，step 从 0 起，音调递增 */
   playStar(step: number): void
 }
+
+/** 音名频率，统一用五声音阶内的明亮音，避免不协和 */
+const C5 = 523.25
+const E5 = 659.25
+const G5 = 783.99
+const C6 = 1046.5
+const E6 = 1318.5
 
 /**
  * Web Audio 合成提示音，零音频文件。
@@ -19,8 +28,15 @@ export function createAudio(): AudioFX {
     return ctx
   }
 
-  /** 发一个短音：freq 起音，endFreq 滑音终点 */
-  function tone(freq: number, endFreq: number, delaySec: number, durSec: number, type: OscillatorType): void {
+  /** 发一个短音：freq 起音，endFreq 滑音终点，peak 为峰值音量 */
+  function tone(
+    freq: number,
+    endFreq: number,
+    delaySec: number,
+    durSec: number,
+    type: OscillatorType,
+    peak = 0.2,
+  ): void {
     const c = getCtx()
     if (!c) return
     const t0 = c.currentTime + delaySec
@@ -29,7 +45,7 @@ export function createAudio(): AudioFX {
     osc.type = type
     osc.frequency.setValueAtTime(freq, t0)
     osc.frequency.exponentialRampToValueAtTime(Math.max(1, endFreq), t0 + durSec)
-    gain.gain.setValueAtTime(0.25, t0)
+    gain.gain.setValueAtTime(peak, t0)
     gain.gain.exponentialRampToValueAtTime(0.001, t0 + durSec)
     osc.connect(gain)
     gain.connect(c.destination)
@@ -38,14 +54,21 @@ export function createAudio(): AudioFX {
   }
 
   return {
-    // 答对：上行双音，明亮欢快
-    playCorrect: () => { tone(880, 880, 0, 0.1, 'sine'); tone(1320, 1320, 0.1, 0.18, 'sine') },
-    // 答错：低沉短噗声，不刺耳不吓人
-    playWrong: () => tone(220, 140, 0, 0.18, 'triangle'),
+    // 答对：C5–E5–G5–C6 上行琶音，明亮但不吵
+    playCorrect: () => {
+      [C5, E5, G5, C6].forEach((f, i) => tone(f, f, i * 0.08, 0.18, 'sine', 0.18))
+    },
+    // 答错：柔和下滑，不刺耳不吓人
+    playWrong: () => tone(300, 180, 0, 0.16, 'sine', 0.16),
+    // 通关：更长琶音 + 收尾和弦，强化完成感
+    playComplete: () => {
+      [C5, E5, G5, C6, E6].forEach((f, i) => tone(f, f, i * 0.09, 0.22, 'sine', 0.16))
+      tone(C6, C6, 0.46, 0.5, 'sine', 0.12)
+    },
     playStar: (step: number) => {
-      const scale = [523, 659, 784, 1046]
+      const scale = [C5, E5, G5, C6]
       const f = scale[Math.min(step, scale.length - 1)]
-      tone(f, f, 0, 0.22, 'sine')
+      tone(f, f, 0, 0.22, 'sine', 0.18)
     },
   }
 }

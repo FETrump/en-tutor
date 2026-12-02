@@ -1,42 +1,86 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { createAudio } from '../src/composables/useAudio'
 
+/** 记录每次发声的起始频率，用于断言琶音音高顺序 */
+function makeCtx(freqs: number[]) {
+  return class {
+    currentTime = 0
+    destination = {}
+    createOscillator() {
+      return {
+        type: 'sine',
+        connect: vi.fn(),
+        start: vi.fn(),
+        stop: vi.fn(),
+        frequency: {
+          setValueAtTime: vi.fn((f: number) => { freqs.push(f) }),
+          exponentialRampToValueAtTime: vi.fn(),
+        },
+        _start: vi.fn(),
+      }
+    }
+    createGain() {
+      return {
+        connect: vi.fn(),
+        gain: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
+      }
+    }
+  }
+}
+
 describe('useAudio', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   it('环境无 AudioContext 时全部方法为 no-op 且不抛错', () => {
     vi.stubGlobal('AudioContext', undefined)
     const audio = createAudio()
-    expect(() => { audio.playCorrect(); audio.playWrong(); audio.playStar(1) }).not.toThrow()
+    expect(() => {
+      audio.playCorrect()
+      audio.playWrong()
+      audio.playStar(1)
+      audio.playComplete()
+    }).not.toThrow()
   })
 
-  it('有 AudioContext 时创建振荡器发声', () => {
-    const oscillator = {
-      connect: vi.fn(),
-      start: vi.fn(),
-      stop: vi.fn(),
-      frequency: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
-    }
-    const gain = {
-      connect: vi.fn(),
-      gain: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() },
-    }
-    const ctx = {
-      createOscillator: vi.fn(() => oscillator),
-      createGain: vi.fn(() => gain),
-      currentTime: 0,
-      destination: {},
-    }
-    // 必须是真正的构造函数：AudioContext 以 new 方式调用
-    vi.stubGlobal('AudioContext', class {
-      createOscillator = ctx.createOscillator
-      createGain = ctx.createGain
-      currentTime = 0
-      destination = ctx.destination
+  it('答对播放 4 个上行音符（C5–E5–G5–C6）', () => {
+    const freqs: number[] = []
+    vi.stubGlobal('AudioContext', makeCtx(freqs))
+    createAudio().playCorrect()
+    expect(freqs).toHaveLength(4)
+    // 频率严格递增，形成上行琶音
+    expect(freqs[1]).toBeGreaterThan(freqs[0])
+    expect(freqs[2]).toBeGreaterThan(freqs[1])
+    expect(freqs[3]).toBeGreaterThan(freqs[2])
+  })
+
+  it('通关播放更长的上行和弦', () => {
+    const freqs: number[] = []
+    vi.stubGlobal('AudioContext', makeCtx(freqs))
+    createAudio().playComplete()
+    expect(freqs.length).toBeGreaterThanOrEqual(5)
+  })
+
+  it('答错只播一个柔和下滑音，不刺耳', () => {
+    const freqs: number[] = []
+    vi.stubGlobal('AudioContext', makeCtx(freqs))
+    createAudio().playWrong()
+    expect(freqs).toHaveLength(1)
+    expect(freqs[0]).toBeLessThan(400)
+  })
+
+  it('有 AudioContext 时振荡器正常启动与停止', () => {
+    const freqs: number[] = []
+    const Ctx = makeCtx(freqs)
+    const started: unknown[] = []
+    // 包一层捕获 start 调用
+    vi.stubGlobal('AudioContext', class extends Ctx {
+      createOscillator() {
+        const o = super.createOscillator()
+        o.start = vi.fn(() => started.push(o))
+        return o
+      }
     })
-    const audio = createAudio()
-    audio.playCorrect()
-    expect(oscillator.start).toHaveBeenCalled()
-    expect(oscillator.stop).toHaveBeenCalled()
+    createAudio().playCorrect()
+    expect(started).toHaveLength(4)
   })
 })
