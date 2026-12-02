@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "units": [
+    {
+      "id": "u1",
+      "title": "字母乐园",
+      "subtitle": "认识 ABCD",
+      "color": "#FFC93C",
+      "status": "active",
+      "levels": [
+        {
+          "id": "u1l1",
+          "title": "A – E",
+          "questions": [
+            { "type": "letter-pick", "speak": "A", "options": ["A", "E", "M", "S"], "answer": "A" },
+            { "type": "letter-pick", "speak": "B", "options": ["B", "D", "P", "R"], "answer": "B" },
+            { "type": "letter-pick", "speak": "C", "options": ["C", "G", "O", "Q"], "answer": "C" },
+            { "type": "letter-pick", "speak": "D", "options": ["D", "F", "L", "T"], "answer": "D" },
+            { "type": "letter-pick", "speak": "E", "options": ["E", "W", "M", "N"], "answer": "E" }
+          ]
+        },
+        {
+          "id": "u1l2",
+          "title": "F – J",
+          "questions": [
+            { "type": "letter-pick", "speak": "F", "options": ["F", "E", "P", "R"], "answer": "F" },
+            { "type": "letter-pick", "speak": "G", "options": ["G", "C", "Q", "O"], "answer": "G" },
+            { "type": "letter-pick", "speak": "H", "options": ["H", "N", "M", "U"], "answer": "H" },
+            { "type": "letter-pick", "speak": "I", "options": ["I", "J", "L", "T"], "answer": "I" },
+            { "type": "letter-pick", "speak": "J", "options": ["J", "U", "V", "Y"], "answer": "J" }
+          ]
+        },
+        {
+          "id": "u1l3",
+          "title": "K – O",
+          "questions": [
+            { "type": "letter-pick", "speak": "K", "options": ["K", "X", "R", "H"], "answer": "K" },
+            { "type": "letter-pick", "speak": "L", "options": ["L", "I", "T", "J"], "answer": "L" },
+            { "type": "letter-pick", "speak": "M", "options": ["M", "W", "N", "U"], "answer": "M" },
+            { "type": "letter-pick", "speak": "N", "options": ["N", "H", "Z", "R"], "answer": "N" },
+            { "type": "letter-pick", "speak": "O", "options": ["O", "C", "Q", "G"], "answer": "O" }
+          ]
+        },
+        {
+          "id": "u1l4",
+          "title": "P – T",
+          "questions": [
+            { "type": "letter-pick", "speak": "P", "options": ["P", "B", "R", "F"], "answer": "P" },
+            { "type": "letter-pick", "speak": "Q", "options": ["Q", "O", "G", "C"], "answer": "Q" },
+            { "type": "letter-pick", "speak": "R", "options": ["R", "B", "K", "X"], "answer": "R" },
+            { "type": "letter-pick", "speak": "S", "options": ["S", "C", "E", "Z"], "answer": "S" },
+            { "type": "letter-pick", "speak": "T", "options": ["T", "I", "F", "J"], "answer": "T" }
+          ]
+        },
+        {
+          "id": "u1l5",
+          "title": "U – Z",
+          "questions": [
+            { "type": "letter-pick", "speak": "U", "options": ["U", "V", "N", "W"], "answer": "U" },
+            { "type": "letter-pick", "speak": "V", "options": ["V", "U", "Y", "X"], "answer": "V" },
+            { "type": "letter-pick", "speak": "W", "options": ["W", "M", "E", "N"], "answer": "W" },
+            { "type": "letter-pick", "speak": "X", "options": ["X", "K", "Y", "Z"], "answer": "X" },
+            { "type": "letter-pick", "speak": "Y", "options": ["Y", "V", "X", "U"], "answer": "Y" },
+            { "type": "letter-pick", "speak": "Z", "options": ["Z", "N", "S", "X"], "answer": "Z" }
+          ]
+        },
+        {
+          "id": "u1l6",
+          "title": "大小写配对",
+          "questions": [
+            { "type": "match-pairs", "pairs": [["A", "a"], ["B", "b"], ["C", "c"], ["D", "d"]] },
+            { "type": "match-pairs", "pairs": [["E", "e"], ["F", "f"], ["G", "g"], ["H", "h"]] },
+            { "type": "match-pairs", "pairs": [["I", "i"], ["J", "j"], ["K", "k"], ["L", "l"]] },
+            { "type": "match-pairs", "pairs": [["M", "m"], ["N", "n"], ["O", "o"], ["P", "p"]] }
+          ]
+        },
+        {
+          "id": "u1l7",
+          "title": "字母大闯关",
+          "questions": [
+            { "type": "letter-pick", "speak": "q", "options": ["q", "p", "b", "d"], "answer": "q" },
+            { "type": "letter-pick", "speak": "R", "options": ["R", "B", "P", "K"], "answer": "R" },
+            { "type": "letter-pick", "speak": "s", "options": ["s", "c", "e", "o"], "answer": "s" },
+            { "type": "letter-pick", "speak": "T", "options": ["T", "F", "L", "I"], "answer": "T" },
+            { "type": "letter-pick", "speak": "u", "options": ["u", "v", "n", "m"], "answer": "u" },
+            { "type": "letter-pick", "speak": "W", "options": ["W", "M", "V", "U"], "answer": "W" }
+          ]
+        }
+      ]
+    },
+    { "id": "u2", "title": "单词主题乐园", "subtitle": "生活单词", "color": "#58CC72", "status": "planned", "levels": [] },
+    { "id": "u3", "title": "拼读与开口说", "subtitle": "自然拼读+句子", "color": "#4AC0FF", "status": "planned", "levels": [] },
+    { "id": "u4", "title": "进阶词汇", "subtitle": "敬请期待", "color": "#FF9630", "status": "planned", "levels": [] },
+    { "id": "u5", "title": "拼读进阶", "subtitle": "敬请期待", "color": "#CE82FF", "status": "planned", "levels": [] },
+    { "id": "u6", "title": "句子进阶", "subtitle": "敬请期待", "color": "#FF85A2", "status": "planned", "levels": [] },
+    { "id": "u7", "title": "小故事阅读", "subtitle": "敬请期待", "color": "#29B6F6", "status": "planned", "levels": [] },
+    { "id": "u8", "title": "半年总复习", "subtitle": "敬请期待", "color": "#A0A0A0", "status": "planned", "levels": [] }
+  ]
+}
