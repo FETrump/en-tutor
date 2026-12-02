@@ -22,15 +22,37 @@ function open(levelId: string): void {
   <div class="map-page">
     <SceneBackground />
     <header class="map-header">
-      <h1 class="app-title">快乐学英语</h1>
-      <span class="star-total">⭐ {{ totalStars }}</span>
-      <button class="gear-btn" aria-label="设置" @click="router.push('/settings')">⚙️</button>
+      <div class="brand">
+        <h1 class="app-title">快乐学英语</h1>
+        <p class="app-sub">每天几分钟，轻松闯一关</p>
+      </div>
+      <span class="star-total">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.2l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.3 6.1 20.4l1.2-6.6L2.4 9.2l6.7-.9z" fill="currentColor" />
+        </svg>
+        {{ totalStars }}
+      </span>
+      <button class="gear-btn" aria-label="设置" @click="router.push('/settings')">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
     </header>
 
-    <section v-for="unit in units" :key="unit.id" class="unit-block" :class="{ planned: unit.status === 'planned' }">
-      <div class="unit-banner" :style="{ background: unit.color }">
-        <span>{{ unit.title }}</span>
-        <small>{{ unit.status === 'planned' ? '敬请期待' : unit.subtitle }}</small>
+    <section
+      v-for="unit in units"
+      :key="unit.id"
+      class="unit-card"
+      :class="{ planned: unit.status === 'planned' }"
+    >
+      <div class="unit-head">
+        <span class="unit-dot" :style="{ background: unit.color }"></span>
+        <div class="unit-meta">
+          <h2>{{ unit.title }}</h2>
+          <p>{{ unit.status === 'planned' ? '敬请期待' : unit.subtitle }}</p>
+        </div>
+        <span v-if="unit.levels.length" class="unit-count">{{ unit.levels.length }} 关</span>
       </div>
 
       <div v-if="unit.levels.length" class="node-path">
@@ -44,66 +66,103 @@ function open(levelId: string): void {
           @open="open"
         />
       </div>
-      <div v-else class="planned-mask">🔒 敬请期待</div>
+      <div v-else class="planned-mask">新的冒险正在准备中</div>
     </section>
   </div>
 </template>
 
 <style scoped>
-.map-page { padding-bottom: 80px; }
+.map-page { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
 .map-header {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 24px 40px;
+  gap: 20px;
+  padding: 30px 6px 22px;
 }
-.app-title { font-size: 46px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,0.15); flex: 1; }
+.brand { flex: 1; }
+.app-title {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+.app-sub { font-size: 20px; color: var(--ink-soft); margin-top: 4px; }
 .star-total {
-  font-size: 34px;
-  background: #fff;
-  padding: 8px 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 2px solid var(--border);
   border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 24px;
+  font-weight: 900;
   color: #b8860b;
   box-shadow: var(--card-shadow);
 }
+.star-total svg { width: 24px; height: 24px; color: var(--yellow); }
 .gear-btn {
-  width: 80px;
-  height: 80px;
-  border: none;
-  border-radius: 50%;
-  background: #fff;
-  font-size: 36px;
-  box-shadow: var(--card-shadow);
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--ink-soft);
+  box-shadow: 0 4px 0 var(--border);
+  display: grid;
+  place-items: center;
   cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
-.unit-block { margin: 0 auto 56px; max-width: 900px; }
-.unit-block.planned { opacity: 0.75; }
-.unit-banner {
+.gear-btn:active { transform: translateY(4px); box-shadow: none; }
+.gear-btn svg { width: 30px; height: 30px; }
+.unit-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
   border-radius: 24px;
-  color: #fff;
-  padding: 18px 32px;
-  font-size: 36px;
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
+  padding: 24px 24px 32px;
+  margin-bottom: 28px;
   box-shadow: var(--card-shadow);
 }
-.unit-banner small { font-size: 22px; opacity: 0.95; }
+.unit-card.planned { opacity: 0.72; }
+.unit-head { display: flex; align-items: center; gap: 16px; }
+.unit-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; }
+.unit-meta { flex: 1; }
+.unit-meta h2 { font-size: 30px; font-weight: 900; color: var(--ink); }
+.unit-meta p { font-size: 19px; color: var(--ink-soft); margin-top: 2px; }
+.unit-count {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
 .node-path {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 40px;
-  padding-top: 40px;
+  gap: 26px;
+  padding: 30px 0 6px;
+}
+/* 纵向虚线路径，节点覆盖在线上形成多邻国式闯关路线 */
+.node-path::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 50%;
+  border-left: 4px dashed #dcdcdc;
+  transform: translateX(-2px);
 }
 .planned-mask {
-  margin-top: 24px;
-  background: rgba(255,255,255,0.7);
-  border: 4px dashed #b9b9b9;
-  border-radius: 24px;
+  margin-top: 18px;
+  border: 2px dashed var(--border);
+  border-radius: 16px;
   text-align: center;
-  padding: 36px;
-  font-size: 30px;
-  color: #8a8a8a;
+  padding: 34px;
+  font-size: 22px;
+  color: #a0a0a0;
 }
 </style>

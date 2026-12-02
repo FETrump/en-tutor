@@ -1,65 +1,52 @@
 <template>
   <div class="scene">
-    <div class="sun"></div>
-    <div class="cloud c1"></div>
-    <div class="cloud c2"></div>
-    <div class="cloud c3"></div>
-    <div class="grass"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
   </div>
 </template>
 
 <style scoped>
-/* 卡通场景：渐变天空 + 太阳 + 三朵飘云 + 草地，铺满全屏不随内容滚动 */
+/* 极简背景：浅灰底 + 顶部淡绿光 + 几个柔焦色斑，安静不抢内容 */
 .scene {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, #8fd7ff 0%, #d9f3ff 70%, #bdf0a5 70%, #8ede78 100%);
+  background: var(--bg);
   overflow: hidden;
 }
-.sun {
-  position: absolute;
-  top: 6%;
-  right: 8%;
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: #ffd93b;
-  box-shadow: 0 0 60px 20px rgba(255, 217, 59, 0.55);
-}
-.cloud {
-  position: absolute;
-  background: #fff;
-  border-radius: 50px;
-  opacity: 0.92;
-  animation: drift linear infinite;
-}
-.cloud::before,
-.cloud::after {
+.scene::before {
   content: '';
   position: absolute;
-  background: #fff;
-  border-radius: 50%;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(88, 204, 2, 0.1) 0%, rgba(88, 204, 2, 0) 42%);
 }
-.c1 { top: 12%; width: 150px; height: 46px; animation-duration: 46s; }
-.c1::before { width: 60px; height: 60px; top: -28px; left: 26px; }
-.c1::after { width: 44px; height: 44px; top: -18px; left: 78px; }
-.c2 { top: 30%; width: 110px; height: 36px; animation-duration: 64s; animation-delay: -20s; }
-.c2::before { width: 46px; height: 46px; top: -22px; left: 18px; }
-.c3 { top: 6%; width: 90px; height: 30px; animation-duration: 80s; animation-delay: -40s; }
-.c3::before { width: 38px; height: 38px; top: -18px; left: 14px; }
-.grass {
+.blob {
   position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 30%;
-  background:
-    radial-gradient(circle at 20% 0%, #7ce066 0 40%, transparent 41%),
-    radial-gradient(circle at 60% 0%, #6fd85b 0 35%, transparent 36%),
-    #8ede78;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
 }
-@keyframes drift {
-  from { left: -20%; }
-  to { left: 110%; }
+.b1 {
+  width: 520px;
+  height: 520px;
+  background: #cdf6ad;
+  top: -180px;
+  left: -140px;
+}
+.b2 {
+  width: 460px;
+  height: 460px;
+  background: #d8ecff;
+  bottom: -200px;
+  right: -120px;
+}
+.b3 {
+  width: 320px;
+  height: 320px;
+  background: #f2e4ff;
+  top: 42%;
+  left: 62%;
+  opacity: 0.35;
 }
 </style>

@@ -43,8 +43,16 @@ function requestReset(): void {
 
     <p class="tip">平板清空缓存导致进度丢失时，在这里把学过的关卡重新勾上即可恢复。</p>
 
-    <section v-for="unit in units" :key="unit.id" class="set-unit" :class="{ planned: unit.status === 'planned' }">
-      <h2 :style="{ color: unit.color }">{{ unit.title }}</h2>
+    <section
+      v-for="unit in units"
+      :key="unit.id"
+      class="set-unit"
+      :class="{ planned: unit.status === 'planned' }"
+    >
+      <div class="set-head">
+        <span class="unit-dot" :style="{ background: unit.color }"></span>
+        <h2>{{ unit.title }}</h2>
+      </div>
       <template v-if="unit.levels.length">
         <label v-for="lvl in unit.levels" :key="lvl.id" class="set-row">
           <input
@@ -52,14 +60,14 @@ function requestReset(): void {
             :checked="progress.getStars(lvl.id) >= 1"
             @change="toggle(lvl.id, ($event.target as HTMLInputElement).checked)"
           />
-          <span>{{ lvl.title }}</span>
-          <span class="row-stars">{{ '⭐'.repeat(progress.getStars(lvl.id)) }}</span>
+          <span class="row-title">{{ lvl.title }}</span>
+          <span class="row-stars">{{ '★'.repeat(progress.getStars(lvl.id)) }}</span>
         </label>
       </template>
       <p v-else class="planned-note">未解锁单元，敬请期待</p>
     </section>
 
-    <button class="candy-btn reset-btn" :class="{ danger: confirmReset }" @click="requestReset">
+    <button class="candy-btn secondary reset-btn" :class="{ danger: confirmReset }" @click="requestReset">
       {{ confirmReset ? '再点一次确认清空' : '清空全部进度' }}
     </button>
   </div>
@@ -67,42 +75,49 @@ function requestReset(): void {
 
 <style scoped>
 .settings-page { max-width: 860px; margin: 0 auto; padding-bottom: 80px; }
-.title { font-size: 42px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,0.15); flex: 1; text-align: center; }
-.spacer { width: 80px; }
+.title { font-size: 38px; font-weight: 900; color: var(--ink); flex: 1; text-align: center; }
+.spacer { width: 72px; flex: none; }
 .tip {
-  background: rgba(255,255,255,0.9);
-  border-radius: 20px;
-  padding: 18px 28px;
-  font-size: 24px;
-  color: #6b5b50;
-  margin: 0 32px 32px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 26px;
+  font-size: 21px;
+  color: var(--ink-soft);
+  margin: 8px 24px 28px;
+  box-shadow: var(--card-shadow);
 }
 .set-unit {
-  background: rgba(255,255,255,0.92);
-  border-radius: 28px;
-  margin: 0 32px 28px;
-  padding: 24px 36px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  margin: 0 24px 20px;
+  padding: 20px 30px;
+  box-shadow: var(--card-shadow);
 }
 .set-unit.planned { opacity: 0.7; }
-.set-unit h2 { font-size: 32px; margin-bottom: 14px; }
+.set-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.unit-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.set-unit h2 { font-size: 28px; font-weight: 900; color: var(--ink); }
 .set-row {
   display: flex;
   align-items: center;
-  gap: 20px;
-  font-size: 28px;
+  gap: 18px;
+  font-size: 24px;
   padding: 14px 0;
-  border-top: 2px solid #f0ece7;
+  border-top: 2px solid #f0f0f0;
   cursor: pointer;
 }
-.set-row input { width: 36px; height: 36px; accent-color: var(--candy-green); }
-.set-row .row-stars { margin-left: auto; letter-spacing: 3px; }
-.planned-note { font-size: 26px; color: #9a9a9a; }
+.set-row input { width: 32px; height: 32px; accent-color: var(--primary); }
+.row-title { font-weight: 700; }
+.set-row .row-stars { margin-left: auto; letter-spacing: 2px; color: var(--yellow-dark); font-size: 22px; }
+.planned-note { font-size: 22px; color: #a0a0a0; padding-top: 6px; }
 .reset-btn {
   display: block;
-  margin: 40px auto 0;
-  background: #fff;
-  color: #d24b4b;
-  padding: 0 44px;
+  margin: 36px auto 0;
+  padding: 0 40px;
+  color: var(--red);
+  border-color: var(--red-soft);
 }
-.reset-btn.danger { background: #d24b4b; color: #fff; }
+.reset-btn.danger { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 4px 0 var(--red-dark); }
 </style>

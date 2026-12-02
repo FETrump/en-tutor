@@ -1,10 +1,23 @@
 :root {
-  --candy-yellow: #ffc93c;
-  --candy-green: #58cc72;
-  --candy-blue: #4ac0ff;
-  --candy-orange: #ff9630;
+  /* 多邻国式浅色体系：浅灰底 + 白色卡片 + 亮绿主色 */
+  --bg: #f7f7f7;
+  --surface: #ffffff;
+  --border: #e5e5e5;
+  --primary: #58cc02;
+  --primary-dark: #46a302;
+  --primary-soft: #d7ffb8;
+  --blue: #1cb0f6;
+  --blue-dark: #1899d6;
+  --purple: #ce82ff;
+  --yellow: #ffc800;
+  --yellow-dark: #e6a800;
+  --red: #ff4b4b;
+  --red-dark: #d63a3a;
+  --red-soft: #ffdfe0;
   --ink: #3c3c3c;
-  --card-shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
+  --ink-soft: #777777;
+  --card-shadow: 0 2px 0 var(--border);
+  --btn-shadow: 0 4px 0 var(--primary-dark);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -19,37 +32,49 @@ html, body, #app {
 }
 
 body {
-  font-family: 'Baloo 2', 'PingFang SC', system-ui, sans-serif;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
+  background: var(--bg);
 }
 
-/* 大圆角糖果按钮基类，点击区不小于 80px */
+/* 3D 糖果按钮：底部实心投影，按下整体下沉 */
 .candy-btn {
   min-height: 80px;
   min-width: 80px;
   border: none;
-  border-radius: 24px;
+  border-radius: 16px;
   font-family: inherit;
   font-weight: 800;
   font-size: 28px;
   cursor: pointer;
-  box-shadow: var(--card-shadow);
-  transition: transform 0.1s;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: var(--btn-shadow);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
-.candy-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.12); }
+.candy-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--primary-dark);
+}
+/* 次级按钮：白底灰边，用于“回主页”等非主操作 */
+.candy-btn.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border);
+  box-shadow: 0 4px 0 var(--border);
+}
+.candy-btn.secondary:active { box-shadow: 0 0 0 var(--border); }
 
 /* iPad 竖屏时提示旋转，横屏正常使用 */
-.rotate-tip {
-  display: none;
-}
+.rotate-tip { display: none; }
 @media (orientation: portrait) {
   .rotate-tip {
     display: flex;
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: #4ac0ff;
+    background: var(--primary);
     color: #fff;
     flex-direction: column;
     align-items: center;
@@ -70,61 +95,129 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 28px;
-  padding: 24px;
+  padding: 24px 24px 60px;
 }
 .options-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(200px, 260px));
-  gap: 28px;
+  gap: 24px;
   justify-content: center;
 }
 .option-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 150px;
   min-width: 200px;
-  background: #fff;
-  border: 5px solid #e8e8e8;
-  border-radius: 28px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
   font-family: inherit;
-  font-size: 84px;
+  font-size: 80px;
   font-weight: 800;
   color: var(--ink);
   cursor: pointer;
-  box-shadow: var(--card-shadow);
-  transition: transform 0.1s;
+  box-shadow: 0 4px 0 var(--border);
+  transition: transform 0.08s ease, box-shadow 0.08s ease,
+    border-color 0.15s ease, background 0.15s ease;
 }
-.option-card:active { transform: translateY(4px); }
+.option-card:active { transform: translateY(4px); box-shadow: none; }
 .option-card.correct {
-  border-color: var(--candy-green);
-  background: #e8fbe9;
-  animation: pop-in 0.3s ease;
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  box-shadow: 0 4px 0 var(--primary-dark);
+  animation: correct-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-@keyframes pop-in {
+.option-card.shake { border-color: var(--red); }
+
+/* 答对时右上角浮出的白色对勾 */
+.check {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 2px 0 var(--primary-dark);
+  animation: check-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes correct-pop {
   0% { transform: scale(1); }
-  50% { transform: scale(1.12); }
-  100% { transform: scale(1.04); }
+  45% { transform: scale(1.07) rotate(-1.5deg); }
+  100% { transform: scale(1); }
+}
+@keyframes check-pop {
+  0% { transform: scale(0) rotate(-30deg); }
+  100% { transform: scale(1) rotate(0); }
 }
 
 /* 答错轻晃，配合再次朗读，不出现扣分等惩罚性文案 */
 .shake { animation: shake 0.4s ease; }
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-12px); }
-  75% { transform: translateX(12px); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
 }
 
 .page-topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 20px 32px;
+  gap: 24px;
+  padding: 24px 32px 8px;
 }
 .back-btn {
-  background: #fff;
-  border: none;
-  border-radius: 50%;
-  width: 80px;
-  height: 80px;
-  font-size: 36px;
-  box-shadow: var(--card-shadow);
+  flex: none;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  width: 72px;
+  height: 72px;
+  font-size: 30px;
+  color: var(--ink-soft);
+  box-shadow: 0 4px 0 var(--border);
   cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.back-btn:active { transform: translateY(4px); box-shadow: none; }
+
+/* 答题进度条：浅灰轨道 + 绿色填充，平滑前进 */
+.progress-track {
+  flex: 1;
+  height: 18px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.45s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.q-counter {
+  flex: none;
+  min-width: 90px;
+  text-align: right;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+/* 尊重系统“减少动态效果”设置 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

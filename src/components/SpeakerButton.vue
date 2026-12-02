@@ -16,16 +16,35 @@ defineExpose({ play })
 </script>
 
 <template>
-  <button class="speaker-btn candy-btn" aria-label="再听一遍" @click="play">🔊</button>
+  <button class="speaker-btn" aria-label="再听一遍" @click="play">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5v5a1.5 1.5 0 0 0 1.5 1.5H8l4.6 3.6a1 1 0 0 0 1.6-.8V5.2a1 1 0 0 0-1.6-.8L8 8H5.5A1.5 1.5 0 0 0 4 9.5z" fill="currentColor" />
+      <path d="M16.2 8.4a5 5 0 0 1 0 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M18.8 5.8a8.6 8.6 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  </button>
 </template>
 
 <style scoped>
 .speaker-btn {
-  background: var(--candy-green);
-  color: #fff;
-  font-size: 44px;
-  width: 110px;
-  height: 110px;
+  width: 108px;
+  height: 108px;
   border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--primary-dark);
+  display: grid;
+  place-items: center;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.speaker-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--primary-dark);
+}
+.speaker-btn svg {
+  width: 52px;
+  height: 52px;
 }
 </style>

@@ -44,40 +44,53 @@ function goNext(): void {
     <div class="result-card">
       <h1 class="done-title">学完啦！休息一会儿吧 👋</h1>
       <div class="big-stars">
-        <span v-for="i in 3" :key="i" class="big-star" :class="{ lit: i <= litCount }">⭐</span>
+        <span v-for="i in 3" :key="i" class="big-star" :class="{ lit: i <= litCount }"></span>
       </div>
-      <p class="sub">{{ stars >= 3 ? '太棒啦！满星通关！' : '继续加油，你可以拿满星！' }}</p>
+      <p class="sub">{{ stars >= 3 ? '太棒啦，满星通关！' : '继续加油，你可以拿满星！' }}</p>
       <div class="result-actions">
-        <button class="candy-btn home-btn" @click="router.replace('/')">🏠 主页</button>
-        <button v-if="nextLevel" class="candy-btn next-btn" @click="goNext">▶ 下一关</button>
+        <button class="candy-btn secondary home-btn" @click="router.replace('/')">回主页</button>
+        <button v-if="nextLevel" class="candy-btn next-btn" @click="goNext">下一关</button>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.result-page { min-height: 100%; display: flex; align-items: center; justify-content: center; }
+.result-page { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; }
 .result-card {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 40px;
-  padding: 60px 90px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 28px;
+  padding: 52px 76px;
   text-align: center;
-  box-shadow: 0 12px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 0 var(--border);
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 28px;
 }
-.done-title { font-size: 52px; color: var(--ink); }
-.big-stars { display: flex; gap: 24px; justify-content: center; }
-.big-star { font-size: 96px; filter: grayscale(1) opacity(0.4); transform: scale(0.9); transition: all 0.3s; }
-.big-star.lit { filter: none; transform: scale(1); animation: star-pop 0.4s ease; }
-.sub { font-size: 32px; color: #7a6a5f; }
-.result-actions { display: flex; gap: 32px; justify-content: center; }
-.home-btn { background: #fff; color: var(--ink); padding: 0 40px; }
-.next-btn { background: var(--candy-green); color: #fff; padding: 0 48px; }
+.done-title { font-size: 44px; font-weight: 900; color: var(--ink); }
+.big-stars { display: flex; gap: 22px; justify-content: center; }
+.big-star {
+  display: inline-block;
+  width: 88px;
+  height: 88px;
+  background: #e5e5e5;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  transform: scale(0.9);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.big-star.lit {
+  background: var(--yellow);
+  transform: scale(1);
+  animation: star-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sub { font-size: 26px; color: var(--ink-soft); }
+.result-actions { display: flex; gap: 24px; justify-content: center; }
+.home-btn { padding: 0 38px; }
+.next-btn { padding: 0 46px; }
 @keyframes star-pop {
   0% { transform: scale(0.3); }
-  60% { transform: scale(1.3); }
+  60% { transform: scale(1.25); }
   100% { transform: scale(1); }
 }
 </style>
