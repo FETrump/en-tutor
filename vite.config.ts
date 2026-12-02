@@ -4,6 +4,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 /** Vite 构建与 Vitest 统一配置；PWA 产出可离线安装的横屏应用 */
 export default defineConfig({
+  // 相对路径：本地预览、GitHub Pages 项目子路径（/en-tutor/）与自定义域名均可直接运行
+  base: './',
   plugins: [
     vue(),
     VitePWA({

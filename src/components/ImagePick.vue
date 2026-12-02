@@ -6,6 +6,14 @@ import { shuffle } from '../utils/shuffle'
 const props = defineProps<{ question: ImagePickQuestion; disabled: boolean }>()
 const emit = defineEmits<{ select: [word: string] }>()
 
+/**
+ * 解析 public 素材路径：数据里存 /emoji/x.svg，构建时 BASE_URL 为相对前缀，
+ * 这样部署到子路径（如 /en-tutor/）也能正确加载图片。
+ */
+function assetURL(src: string): string {
+  return `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`
+}
+
 // 卡片每次进题重新打乱，避免孩子记住位置
 const options = computed(() => shuffle(props.question.options))
 const shaking = ref('')
@@ -32,7 +40,7 @@ function choose(word: string): void {
       @click="choose(opt.word)"
     >
       <!-- alt 用中文释义：不显示英文，避免靠认字代替听音 -->
-      <img :src="opt.src" :alt="opt.alt" draggable="false" />
+      <img :src="assetURL(opt.src)" :alt="opt.alt" draggable="false" />
     </button>
   </div>
 </template>
