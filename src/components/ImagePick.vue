@@ -127,7 +127,7 @@ function readWord(word: string): void {
   /* 儿童点按区 ≥ 80px */
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
   min-width: 44px;
   min-height: 44px;
   border-radius: 10px;
