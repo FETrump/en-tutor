@@ -63,3 +63,68 @@ body {
   0%, 20% { transform: rotate(0deg); }
   60%, 100% { transform: rotate(90deg); }
 }
+
+/* 题目卡片与选项通用布局 */
+.question-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 24px;
+}
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 260px));
+  gap: 28px;
+  justify-content: center;
+}
+.option-card {
+  min-height: 150px;
+  min-width: 200px;
+  background: #fff;
+  border: 5px solid #e8e8e8;
+  border-radius: 28px;
+  font-family: inherit;
+  font-size: 84px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.1s;
+}
+.option-card:active { transform: translateY(4px); }
+.option-card.correct {
+  border-color: var(--candy-green);
+  background: #e8fbe9;
+  animation: pop-in 0.3s ease;
+}
+@keyframes pop-in {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1.04); }
+}
+
+/* 答错轻晃，配合再次朗读，不出现扣分等惩罚性文案 */
+.shake { animation: shake 0.4s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-12px); }
+  75% { transform: translateX(12px); }
+}
+
+.page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+}
+.back-btn {
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  font-size: 36px;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+}
