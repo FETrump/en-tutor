@@ -33,6 +33,7 @@ const errors = ref(0)
 const burst = ref(0)
 const reward = ref(false)
 const transitioning = ref(false)
+const lastLevelId = ref<string | null>(null) // 记录上一次朗读所在关卡，同关内切换卡片不重复念引导语
 const question = computed(() => level.questions[index.value])
 
 /** 进度条按当前题号推进，给孩子“走到哪了”的直觉 */
@@ -70,10 +71,17 @@ const speakerParts = computed(() => speechParts(question.value))
 const hintText = computed(() => (question.value ? HINTS[question.value.type] : ''))
 
 // 首题朗读交给 SpeakerButton 的 auto，避免同一题重复触发两次朗读
+// 引导语只在单元开始（切换关卡）时读一次，同关内切换卡片只读题目内容
 function speakCurrent(): void {
   const q = question.value
   if (!q) return
-  speech.speakSequence(speechParts(q))
+  const isNewLevel = lastLevelId.value !== level.id
+  lastLevelId.value = level.id
+  if (isNewLevel) {
+    speech.speakSequence(speechParts(q))
+  } else {
+    speech.speakSequence(contentParts(q))
+  }
 }
 
 /** 答错后的重听只读题目内容，反复念“听一听…”会变成噪音 */
