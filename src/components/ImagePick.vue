@@ -2,9 +2,11 @@
 import { computed, ref, watch } from 'vue'
 import type { ImagePickQuestion } from '../types/content'
 import { shuffle } from '../utils/shuffle'
+import { useSpeech } from '../composables/useSpeech'
 
 const props = defineProps<{ question: ImagePickQuestion; disabled: boolean }>()
 const emit = defineEmits<{ select: [word: string] }>()
+const speech = useSpeech()
 
 /**
  * 解析 public 素材路径：数据里存 /emoji/x.svg，构建时 BASE_URL 为相对前缀，
@@ -31,6 +33,12 @@ function choose(word: string): void {
   }
   emit('select', word)
 }
+
+/** 点击卡片上的音标标签，只朗读该单词，不触发选中 */
+function readWord(word: string): void {
+  if (props.disabled) return
+  speech.speakSequence([{ text: word }])
+}
 </script>
 
 <template>
@@ -45,6 +53,16 @@ function choose(word: string): void {
       <!-- alt 用中文释义：不显示英文，避免靠认字代替听音 -->
       <img :src="assetURL(opt.src)" :alt="opt.alt" draggable="false" />
       <span v-if="correct === opt.word" class="check">✓</span>
+      <div class="card-label">
+        <span class="card-word">{{ opt.word }}</span>
+        <button
+          class="card-phonics"
+          aria-label="朗读单词"
+          @click.stop="readWord(opt.word)"
+        >
+          {{ opt.word.charAt(0).toUpperCase() }}
+        </button>
+      </div>
     </button>
   </div>
 </template>
@@ -75,4 +93,42 @@ function choose(word: string): void {
 }
 .image-card.shake { border-color: var(--red); }
 .image-card img { width: var(--img-size); height: var(--img-size); pointer-events: none; }
+/* 卡片底部的单词与音标：单词供视觉建立字形印象，音标可点击朗读 */
+.card-label {
+  position: absolute;
+  bottom: clamp(8px, 1.5vw, 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.card-word {
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 900;
+  color: var(--ink);
+  pointer-events: auto;
+  user-select: none;
+}
+.card-phonics {
+  /* 儿童点按区 ≥ 80px */
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--primary);
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 900;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 3px 0 var(--border);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
+}
+.card-phonics:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border);
+}
+.card-phonics:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 </style>
