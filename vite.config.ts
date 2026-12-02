@@ -21,7 +21,7 @@ export default defineConfig({
         lang: 'zh-CN',
         start_url: './',
         display: 'standalone',
-        orientation: 'landscape',
+        orientation: 'any',
         // 与新版浅色主题一致：启动画面浅灰底、状态栏亮绿
         background_color: '#f7f7f7',
         theme_color: '#58cc02',
