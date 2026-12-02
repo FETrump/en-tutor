@@ -3,7 +3,7 @@
 ## 项目定位
 
 面向 5 岁儿童零基础英语闯关学习应用，iPad **横屏**使用（PWA），参考多邻国式点击闯关。
-当前已实现 U1「字母乐园」；U2–U8 为规划中的扩展单元。
+当前已实现 U1「字母乐园」与 U2「单词主题乐园」；U3–U8 为规划中的扩展单元。
 
 ## 技术栈与命令
 
@@ -66,8 +66,9 @@ docs/                    设计文档与实施计划（禁止提交 git）
 |---|---|---|
 | `letter-pick` | 听音选字母 | `speak`、`options[4]`、`answer` |
 | `match-pairs` | 大小写配对 | `pairs[4]`（左右各 4 个） |
+| `image-pick` | 听音选图 | `speak`、`phonics?`、`options[4]{word,src,alt}`、`answer` |
 
-> U2 计划新增 `image-pick`（听音选图）等题型时，先扩展类型与校验测试，再写数据。
+> 新增题型时，先扩展 `src/types/content.ts` 与 `tests/content.test.ts` 校验，再写数据。
 
 ## 实施进度账本（跨天续做）
 

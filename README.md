@@ -20,7 +20,7 @@ npm run build    # 构建到 dist/
 ## 扩容：新增学习单元
 
 只需向 `src/content/units.json` 追加单元数据（`status` 改 `active`、填入 `levels`），
-解锁链与地图自动接入，无需改 UI 代码。题型支持 `letter-pick` 与 `match-pairs`。
+解锁链与地图自动接入，无需改 UI 代码。题型支持 `letter-pick`、`match-pairs` 与 `image-pick`（听音选图）。
 
 ## 进度恢复
 
