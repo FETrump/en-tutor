@@ -5,8 +5,10 @@ import LevelView from '../src/views/LevelView.vue'
 import content from '../src/content/units.json'
 import { STORAGE_KEY } from '../src/composables/useProgress'
 
+// 共享 spy：便于断言朗读内容（每次 useTTS() 返回同一实例）
+const { speakSpy } = vi.hoisted(() => ({ speakSpy: vi.fn(() => true) }))
 vi.mock('../src/composables/useTTS', () => ({
-  useTTS: () => ({ speak: vi.fn(() => true), isAvailable: () => true }),
+  useTTS: () => ({ speak: speakSpy, isAvailable: () => true }),
 }))
 vi.mock('../src/composables/useAudio', () => ({
   useAudio: () => ({ playCorrect: vi.fn(), playWrong: vi.fn(), playStar: vi.fn() }),
@@ -26,8 +28,16 @@ async function mountLevel(levelId: string) {
   return mount(LevelView, { global: { plugins: [router] } })
 }
 
+/** 按中文释义定位图片卡片 */
+function findImage(w: Awaited<ReturnType<typeof mountLevel>>, alt: string) {
+  return w.findAll('.image-card').find((b) => b.find('img').attributes('alt') === alt)!
+}
+
 describe('LevelView 答题流程', () => {
-  beforeEach(() => localStorage.clear())
+  beforeEach(() => {
+    localStorage.clear()
+    speakSpy.mockClear()
+  })
 
   it('渲染第一题的 4 个字母选项与进度条', async () => {
     const w = await mountLevel('u1l1')
@@ -58,5 +68,32 @@ describe('LevelView 答题流程', () => {
     await flushPromises()
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
     expect(w.findAll('.option-card')).toHaveLength(4)
+  })
+
+  it('U2 听音选图：渲染 4 张图片，选对后推进到下一题', async () => {
+    const w = await mountLevel('u2l1')
+    expect(w.findAll('.image-card')).toHaveLength(4)
+    expect(w.find('.q-counter').text()).toBe('1 / 4')
+
+    await findImage(w, '猫').trigger('click')
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 700))
+    await flushPromises()
+
+    expect(w.find('.q-counter').text()).toBe('2 / 4')
+  })
+
+  it('U2 听音选图：朗读先念首字母再念单词（C, cat）', async () => {
+    await mountLevel('u2l1')
+    expect(speakSpy).toHaveBeenCalledWith('C, cat')
+  })
+
+  it('U2 选错图片不推进、不写进度，可重试', async () => {
+    const w = await mountLevel('u2l1')
+    await findImage(w, '狗').trigger('click')
+    await flushPromises()
+    expect(w.find('.q-counter').text()).toBe('1 / 4')
+    expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
+    expect(findImage(w, '狗').classes()).toContain('shake')
   })
 })

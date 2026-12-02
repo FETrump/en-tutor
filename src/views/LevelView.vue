@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import content from '../content/units.json'
-import type { Level, Unit } from '../types/content'
+import type { Level, Question, Unit } from '../types/content'
 import { useProgress } from '../composables/useProgress'
 import { useTTS } from '../composables/useTTS'
 import { useAudio } from '../composables/useAudio'
@@ -12,6 +12,7 @@ import SpeakerButton from '../components/SpeakerButton.vue'
 import StarBar from '../components/StarBar.vue'
 import Confetti from '../components/Confetti.vue'
 import LetterPick from '../components/LetterPick.vue'
+import ImagePick from '../components/ImagePick.vue'
 import MatchPairs from '../components/MatchPairs.vue'
 
 const route = useRoute()
@@ -32,16 +33,31 @@ const burst = ref(0)
 const transitioning = ref(false)
 const question = computed(() => level.questions[index.value])
 
+/** 当前题的朗读文本：图片题先念首字母，帮助孩子建立字母—单词联系 */
+function speechText(q: Question | undefined): string {
+  if (!q) return ''
+  if (q.type === 'letter-pick') return q.speak
+  if (q.type === 'image-pick') return q.phonics ? `${q.phonics}, ${q.speak}` : q.speak
+  return 'Match the pairs'
+}
+
+const speakerText = computed(() => speechText(question.value))
+
+const hintText = computed(() => {
+  if (question.value?.type === 'letter-pick') return '听一听，选出正确的字母'
+  if (question.value?.type === 'image-pick') return '听一听，选出正确的图片'
+  return '先点左边，再点右边，帮字母找到好朋友'
+})
+
 onMounted(() => speakCurrent())
 
 function speakCurrent(): void {
   const q = question.value
   if (!q) return
-  if (q.type === 'letter-pick') tts.speak(q.speak)
-  else tts.speak('Match the pairs')
+  tts.speak(speechText(q))
 }
 
-/** 听音选字母：答对推进，答错只计数并重播（不惩罚） */
+/** 选项题（选字母/选图）通用：答对推进，答错只计数并重播（不惩罚） */
 function handlePick(option: string): void {
   if (transitioning.value) return
   const q = question.value as { answer?: string }
@@ -96,11 +112,17 @@ function finish(): void {
     </div>
 
     <div class="question-area">
-      <SpeakerButton :text="question.type === 'letter-pick' ? question.speak : 'Match the pairs'" auto />
-      <p class="q-hint">{{ question.type === 'letter-pick' ? '听一听，选出正确的字母' : '先点左边，再点右边，帮字母找到好朋友' }}</p>
+      <SpeakerButton :text="speakerText" auto />
+      <p class="q-hint">{{ hintText }}</p>
 
       <LetterPick
         v-if="question.type === 'letter-pick'"
+        :question="question"
+        :disabled="transitioning"
+        @select="handlePick"
+      />
+      <ImagePick
+        v-else-if="question.type === 'image-pick'"
         :question="question"
         :disabled="transitioning"
         @select="handlePick"
