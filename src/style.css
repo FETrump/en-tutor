@@ -85,29 +85,6 @@ body {
 }
 .candy-btn.secondary:active { box-shadow: 0 0 0 var(--border); }
 
-/* iPad 竖屏时提示旋转，横屏正常使用 */
-.rotate-tip { display: none; }
-@media (orientation: portrait) {
-  .rotate-tip {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: var(--primary);
-    color: #fff;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    font-size: 36px;
-  }
-  .rotate-tip .phone-ico { font-size: 96px; animation: rotate-phone 1.6s ease-in-out infinite; }
-}
-@keyframes rotate-phone {
-  0%, 20% { transform: rotate(0deg); }
-  60%, 100% { transform: rotate(90deg); }
-}
-
 /* 题目卡片与选项通用布局 */
 .question-area {
   display: flex;
