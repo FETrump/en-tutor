@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { createTTS } from '../src/composables/useTTS'
+import type { SpeechPart } from '../src/composables/useTTS'
 
 function makeUtteranceClass() {
   return class {
@@ -33,10 +34,16 @@ function makeSynth(calls: string[] = [], initialVoices: SpeechSynthesisVoice[] =
 
 const enUS = { name: 'Samantha', lang: 'en-US' } as SpeechSynthesisVoice
 const enGB = { name: 'Daniel', lang: 'en-GB' } as SpeechSynthesisVoice
-const zhCN = { name: '小明', lang: 'zh-CN' } as SpeechSynthesisVoice
+const zhCN = { name: '婷婷', lang: 'zh-CN' } as SpeechSynthesisVoice
+const zhTW = { name: '美佳', lang: 'zh-TW' } as SpeechSynthesisVoice
+
+/** 取出本次 nest 里所有真正送进 synth.speak 的 utterance */
+function utterances(synth: ReturnType<typeof makeSynth>) {
+  return (synth.speak as ReturnType<typeof vi.fn>).mock.calls.map((c) => c[0])
+}
 
 function lastUtterance(synth: ReturnType<typeof makeSynth>) {
-  return (synth.speak as ReturnType<typeof vi.fn>).mock.calls[0][0]
+  return utterances(synth)[0]
 }
 
 describe('useTTS', () => {
@@ -110,5 +117,64 @@ describe('useTTS', () => {
   it('synth 为 null（不支持环境）时返回 false', () => {
     expect(createTTS(null).speak('C')).toBe(false)
     expect(createTTS(null).isAvailable()).toBe(false)
+    expect(createTTS(null).speakSequence([{ text: 'Match the pairs' }])).toBe(false)
+  })
+
+  it('speakSequence 按顺序排队英文与中文片段，不中途 cancel', () => {
+    const calls: string[] = []
+    const synth = makeSynth(calls)
+    const parts: SpeechPart[] = [
+      { text: 'Match the pairs' },
+      { text: '把大写和小写字母配对', lang: 'zh' },
+    ]
+    createTTS(synth as unknown as SpeechSynthesis).speakSequence(parts)
+    expect(calls).toEqual(['cancel', 'speak', 'speak'])
+    expect(synth.cancel).toHaveBeenCalledTimes(1)
+    const [en, zh] = utterances(synth)
+    expect(en.text).toBe('Match the pairs')
+    expect(en.lang).toBe('en-US')
+    expect(zh.text).toBe('把大写和小写字母配对')
+    expect(zh.lang).toBe('zh-CN')
+  })
+
+  it('英文片段选 en-US、中文片段选 zh-CN 语音', () => {
+    const synth = makeSynth([], [enGB, enUS, zhTW, zhCN])
+    createTTS(synth as unknown as SpeechSynthesis).speakSequence([
+      { text: 'Listen and choose the letter' },
+      { text: '听一听，选出正确的字母', lang: 'zh' },
+    ])
+    const [en, zh] = utterances(synth)
+    expect(en.voice).toEqual(enUS)
+    expect(zh.voice).toEqual(zhCN)
+  })
+
+  it('中文片段语速比英文更接近常速，且不套单字母句点', () => {
+    const synth = makeSynth()
+    createTTS(synth as unknown as SpeechSynthesis).speakSequence([
+      { text: 'A' },
+      { text: 'A', lang: 'zh' },
+    ])
+    const [en, zh] = utterances(synth)
+    expect(en.text).toBe('A.')
+    expect(zh.text).toBe('A')
+    expect(zh.rate).toBeGreaterThan(en.rate)
+    expect(zh.pitch).toBeLessThanOrEqual(en.pitch)
+  })
+
+  it('没有中文语音时不把英文语音赋给中文片段', () => {
+    const synth = makeSynth([], [enUS])
+    createTTS(synth as unknown as SpeechSynthesis).speakSequence([
+      { text: '把字母配对', lang: 'zh' },
+    ])
+    expect(lastUtterance(synth).voice).toBeNull()
+    expect(lastUtterance(synth).lang).toBe('zh-CN')
+  })
+
+  it('空序列与空白片段不发声', () => {
+    const synth = makeSynth()
+    const tts = createTTS(synth as unknown as SpeechSynthesis)
+    expect(tts.speakSequence([])).toBe(false)
+    expect(tts.speakSequence([{ text: '   ' }])).toBe(false)
+    expect(synth.speak).not.toHaveBeenCalled()
   })
 })
