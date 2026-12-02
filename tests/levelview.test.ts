@@ -114,11 +114,11 @@ describe('LevelView 答题流程', () => {
     ])
   })
 
-  it('配对题：朗读英文指令和中文解释，没有单词内容', async () => {
+  it('配对题：朗读英文指令和屏幕上的同一句中文提示', async () => {
     await mountLevel('u1l6')
     expect(speakSpy).toHaveBeenCalledWith([
       { text: 'Match the pairs' },
-      { text: '把大写和小写字母配对', lang: 'zh' },
+      { text: '先点左边，再点右边，帮字母找到好朋友', lang: 'zh' },
     ])
   })
 

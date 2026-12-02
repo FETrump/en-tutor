@@ -40,13 +40,20 @@ const progressPct = computed(() =>
 )
 
 /**
- * 三种题型的英文指令与中文解释。
- * 5 岁零基础孩子听不懂英文指令，所以每句英文后面都要跟中文，先听音再理解玩法。
+ * 屏幕提示与朗读共用同一句中文，保证「听到的」和「看到的」完全一致。
+ * 5 岁零基础孩子听不懂英文指令，所以每句英文后面都要跟中文解释。
  */
-const INSTRUCTIONS: Record<Question['type'], { en: string; zh: string }> = {
-  'letter-pick': { en: 'Listen and choose the letter', zh: '听一听，选出正确的字母' },
-  'image-pick': { en: 'Listen and choose the picture', zh: '听一听，选出正确的图片' },
-  'match-pairs': { en: 'Match the pairs', zh: '把大写和小写字母配对' },
+const HINTS: Record<Question['type'], string> = {
+  'letter-pick': '听一听，选出正确的字母',
+  'image-pick': '听一听，选出正确的图片',
+  'match-pairs': '先点左边，再点右边，帮字母找到好朋友',
+}
+
+/** 题型英文指令，读完紧跟上面的中文解释 */
+const EN_INSTRUCTIONS: Record<Question['type'], string> = {
+  'letter-pick': 'Listen and choose the letter',
+  'image-pick': 'Listen and choose the picture',
+  'match-pairs': 'Match the pairs',
 }
 
 /** 题目内容：字母题读字母，图片题先念首字母再念单词 */
@@ -59,17 +66,16 @@ function contentParts(q: Question): SpeechPart[] {
 /** 完整朗读：英文指令 → 中文解释 → 题目内容 */
 function speechParts(q: Question | undefined): SpeechPart[] {
   if (!q) return []
-  const hint = INSTRUCTIONS[q.type]
-  return [{ text: hint.en }, { text: hint.zh, lang: 'zh' }, ...contentParts(q)]
+  return [
+    { text: EN_INSTRUCTIONS[q.type] },
+    { text: HINTS[q.type], lang: 'zh' },
+    ...contentParts(q),
+  ]
 }
 
 const speakerParts = computed(() => speechParts(question.value))
 
-const hintText = computed(() => {
-  if (question.value?.type === 'letter-pick') return '听一听，选出正确的字母'
-  if (question.value?.type === 'image-pick') return '听一听，选出正确的图片'
-  return '先点左边，再点右边，帮字母找到好朋友'
-})
+const hintText = computed(() => (question.value ? HINTS[question.value.type] : ''))
 
 // 首题朗读交给 SpeakerButton 的 auto，避免同一题重复触发两次朗读
 function speakCurrent(): void {
