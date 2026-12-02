@@ -11,7 +11,12 @@ vi.mock('../src/composables/useTTS', () => ({
   useTTS: () => ({ speak: speakSpy, isAvailable: () => true }),
 }))
 vi.mock('../src/composables/useAudio', () => ({
-  useAudio: () => ({ playCorrect: vi.fn(), playWrong: vi.fn(), playStar: vi.fn() }),
+  useAudio: () => ({
+    playCorrect: vi.fn(),
+    playWrong: vi.fn(),
+    playComplete: vi.fn(),
+    playStar: vi.fn(),
+  }),
 }))
 
 async function mountLevel(levelId: string) {
@@ -42,7 +47,15 @@ describe('LevelView 答题流程', () => {
   it('渲染第一题的 4 个字母选项与进度条', async () => {
     const w = await mountLevel('u1l1')
     expect(w.findAll('.option-card')).toHaveLength(4)
-    expect(w.find('.starbar').exists()).toBe(true)
+    expect(w.find('.progress-track').exists()).toBe(true)
+    expect(w.find('.progress-fill').attributes('style')).toContain('20%')
+  })
+
+  it('答对后立即显示 +1 奖励浮层', async () => {
+    const w = await mountLevel('u1l1')
+    await w.findAll('.option-card').find((b) => b.text() === 'A')!.trigger('click')
+    await flushPromises()
+    expect(w.find('.reward').exists()).toBe(true)
   })
 
   it('答对全部题目后记录 3 星', async () => {

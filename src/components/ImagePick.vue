@@ -17,14 +17,17 @@ function assetURL(src: string): string {
 // 卡片每次进题重新打乱，避免孩子记住位置
 const options = computed(() => shuffle(props.question.options))
 const shaking = ref('')
-watch(() => props.question, () => { shaking.value = '' })
+const correct = ref('')
+watch(() => props.question, () => { shaking.value = ''; correct.value = '' })
 
 function choose(word: string): void {
   if (props.disabled) return
-  // 错误只做视觉提示（轻晃），是否推进由父组件裁决
+  // 错误轻晃；正确立即高亮，是否推进由父组件裁决
   if (word !== props.question.answer) {
     shaking.value = word
     window.setTimeout(() => { if (shaking.value === word) shaking.value = '' }, 450)
+  } else {
+    correct.value = word
   }
   emit('select', word)
 }
@@ -36,11 +39,12 @@ function choose(word: string): void {
       v-for="opt in options"
       :key="opt.word"
       class="image-card"
-      :class="{ shake: shaking === opt.word }"
+      :class="{ shake: shaking === opt.word, correct: correct === opt.word }"
       @click="choose(opt.word)"
     >
       <!-- alt 用中文释义：不显示英文，避免靠认字代替听音 -->
       <img :src="assetURL(opt.src)" :alt="opt.alt" draggable="false" />
+      <span v-if="correct === opt.word" class="check">✓</span>
     </button>
   </div>
 </template>
@@ -49,22 +53,31 @@ function choose(word: string): void {
 .image-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(200px, 260px));
-  gap: 28px;
+  gap: 24px;
   justify-content: center;
 }
 .image-card {
+  position: relative;
   min-height: 170px;
-  background: #fff;
-  border: 5px solid #e8e8e8;
-  border-radius: 28px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
   padding: 16px;
   cursor: pointer;
-  box-shadow: var(--card-shadow);
-  transition: transform 0.1s;
+  box-shadow: 0 4px 0 var(--border);
+  transition: transform 0.08s ease, box-shadow 0.08s ease,
+    border-color 0.15s ease, background 0.15s ease;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.image-card:active { transform: translateY(4px); }
+.image-card:active { transform: translateY(4px); box-shadow: none; }
+.image-card.correct {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 4px 0 var(--primary-dark);
+  animation: correct-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.image-card.shake { border-color: var(--red); }
 .image-card img { width: 120px; height: 120px; pointer-events: none; }
 </style>

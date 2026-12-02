@@ -39,4 +39,12 @@ describe('LetterPick 听音选字母', () => {
     const right = w.findAll('button').find((b) => b.text() === 'A')!
     expect(right.classes()).not.toContain('shake')
   })
+
+  it('点对选项立即加 correct 类，提供正向反馈', async () => {
+    const w = mount(LetterPick, { props: { question, disabled: false } })
+    const right = w.findAll('button').find((b) => b.text() === 'A')!
+    await right.trigger('click')
+    expect(right.classes()).toContain('correct')
+    expect(right.classes()).not.toContain('shake')
+  })
 })

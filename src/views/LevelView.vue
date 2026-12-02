@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import content from '../content/units.json'
 import type { Level, Question, Unit } from '../types/content'
@@ -9,7 +9,6 @@ import { useAudio } from '../composables/useAudio'
 import { calcStars } from '../utils/stars'
 import SceneBackground from '../components/SceneBackground.vue'
 import SpeakerButton from '../components/SpeakerButton.vue'
-import StarBar from '../components/StarBar.vue'
 import Confetti from '../components/Confetti.vue'
 import LetterPick from '../components/LetterPick.vue'
 import ImagePick from '../components/ImagePick.vue'
@@ -30,8 +29,14 @@ const level = (found ?? { id: '', title: '', questions: [] }) as Level
 const index = ref(0)
 const errors = ref(0)
 const burst = ref(0)
+const reward = ref(false)
 const transitioning = ref(false)
 const question = computed(() => level.questions[index.value])
+
+/** 进度条按当前题号推进，给孩子“走到哪了”的直觉 */
+const progressPct = computed(() =>
+  level.questions.length ? ((index.value + 1) / level.questions.length) * 100 : 0,
+)
 
 /** 当前题的朗读文本：图片题先念首字母，帮助孩子建立字母—单词联系 */
 function speechText(q: Question | undefined): string {
@@ -49,8 +54,7 @@ const hintText = computed(() => {
   return '先点左边，再点右边，帮字母找到好朋友'
 })
 
-onMounted(() => speakCurrent())
-
+// 首题朗读交给 SpeakerButton 的 auto，避免同一题重复触发两次朗读
 function speakCurrent(): void {
   const q = question.value
   if (!q) return
@@ -76,12 +80,17 @@ function handlePairComplete(): void {
 }
 
 function advance(): void {
-  audio.playCorrect()
+  const isLast = index.value + 1 >= level.questions.length
+  // 最后一题用更完整的通关和弦，普通题用短琶音
+  if (isLast) audio.playComplete()
+  else audio.playCorrect()
   burst.value++
+  reward.value = true
   transitioning.value = true
   window.setTimeout(() => {
+    reward.value = false
     transitioning.value = false
-    if (index.value + 1 >= level.questions.length) finish()
+    if (isLast) finish()
     else {
       index.value++
       speakCurrent()
@@ -106,14 +115,18 @@ function finish(): void {
   <div v-if="question" class="level-page">
     <SceneBackground />
     <div class="page-topbar">
-      <button class="back-btn" aria-label="返回" @click="router.push('/')">←</button>
-      <StarBar :total="level.questions.length" :filled="index" />
+      <button class="back-btn" aria-label="返回" @click="router.push('/')">✕</button>
+      <div class="progress-track" role="progressbar" :aria-valuenow="index + 1" aria-valuemin="1" :aria-valuemax="level.questions.length">
+        <div class="progress-fill" :style="{ width: progressPct + '%' }"></div>
+      </div>
       <span class="q-counter">{{ index + 1 }} / {{ level.questions.length }}</span>
     </div>
 
     <div class="question-area">
-      <SpeakerButton :text="speakerText" auto />
-      <p class="q-hint">{{ hintText }}</p>
+      <div class="prompt-card">
+        <SpeakerButton :text="speakerText" auto />
+        <p class="q-hint">{{ hintText }}</p>
+      </div>
 
       <LetterPick
         v-if="question.type === 'letter-pick'"
@@ -136,12 +149,53 @@ function finish(): void {
       />
     </div>
 
+    <transition name="reward">
+      <div v-if="reward" class="reward">+1 <span class="reward-star">★</span></div>
+    </transition>
     <Confetti :burst="burst" />
   </div>
 </template>
 
 <style scoped>
 .level-page { min-height: 100%; }
-.q-counter { font-size: 30px; color: #5b4a3f; min-width: 110px; text-align: right; }
-.q-hint { font-size: 30px; color: #5b4a3f; background: rgba(255, 255, 255, 0.85); padding: 12px 32px; border-radius: 999px; }
+.question-area { animation: q-in 0.3s ease; }
+.prompt-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 14px 30px 14px 14px;
+  box-shadow: var(--card-shadow);
+}
+.q-hint { font-size: 27px; font-weight: 700; color: var(--ink); }
+.reward {
+  position: fixed;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  pointer-events: none;
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--primary);
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  padding: 8px 28px;
+  box-shadow: 0 4px 0 var(--primary-dark);
+}
+.reward-star { color: var(--yellow); }
+.reward-enter-active { animation: reward-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.reward-leave-active { transition: opacity 0.2s ease, transform 0.2s ease; }
+.reward-leave-to { opacity: 0; transform: translateX(-50%) translateY(-16px); }
+@keyframes reward-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(18px) scale(0.8); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+@keyframes q-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 </style>

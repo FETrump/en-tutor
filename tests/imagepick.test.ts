@@ -55,4 +55,11 @@ describe('ImagePick 听音选图', () => {
     expect(wrong.classes()).toContain('shake')
     expect(findCard(w, '猫')!.classes()).not.toContain('shake')
   })
+
+  it('点对图片立即加 correct 类，提供正向反馈', async () => {
+    const w = mount(ImagePick, { props: { question, disabled: false } })
+    const right = findCard(w, '猫')!
+    await right.trigger('click')
+    expect(right.classes()).toContain('correct')
+  })
 })
