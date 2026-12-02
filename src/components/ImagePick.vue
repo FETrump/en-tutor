@@ -75,8 +75,8 @@ function readWord(word: string): void {
 <style scoped>
 .image-card {
   position: relative;
-  /* 卡片高度跟随图片尺寸，手机档自动收紧 */
-  min-height: calc(var(--img-size) + 50px);
+  /* 卡片高度跟随图片与下方文字自适应，手机档自动收紧 */
+  min-height: calc(var(--img-size) + 90px);
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
@@ -86,8 +86,10 @@ function readWord(word: string): void {
   transition: transform 0.08s ease, box-shadow 0.08s ease,
     border-color 0.15s ease, background 0.15s ease;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: clamp(8px, 1.5vw, 12px);
 }
 .image-card:active { transform: translateY(4px); box-shadow: none; }
 .image-card.correct {
@@ -98,16 +100,22 @@ function readWord(word: string): void {
 }
 .image-card.shake { border-color: var(--red); }
 .image-card img { width: var(--img-size); height: var(--img-size); pointer-events: none; }
-/* 卡片底部的单词与音标：单词供视觉建立字形印象，音标可点击朗读 */
-.card-label {
+/* 答对勾选定位到卡片右上角，不遮挡图片与文字 */
+.check {
   position: absolute;
-  bottom: clamp(8px, 1.5vw, 12px);
-  left: 50%;
-  transform: translateX(-50%);
+  top: clamp(8px, 1.5vw, 12px);
+  right: clamp(8px, 1.5vw, 12px);
+  font-size: clamp(20px, 2.5vw, 28px);
+  color: var(--primary);
+  pointer-events: none;
+}
+/* 单词与音标排列在图片下方，不覆盖图片 */
+.card-label {
   display: flex;
   align-items: center;
   gap: 6px;
-  pointer-events: none;
+  justify-content: center;
+  width: 100%;
 }
 .card-word {
   font-size: clamp(16px, 2vw, 20px);
