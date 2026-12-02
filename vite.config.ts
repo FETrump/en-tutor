@@ -1,9 +1,34 @@
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
+import { VitePWA } from 'vite-plugin-pwa'
 
-/** Vite 构建与 Vitest 测试统一配置 */
+/** Vite 构建与 Vitest 统一配置；PWA 产出可离线安装的横屏应用 */
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [
+    vue(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      manifest: {
+        name: '快乐学英语',
+        short_name: '学英语',
+        lang: 'zh-CN',
+        start_url: './',
+        display: 'standalone',
+        orientation: 'landscape',
+        background_color: '#8fd7ff',
+        theme_color: '#4ac0ff',
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+      },
+    }),
+  ],
   test: {
     environment: 'jsdom',
     globals: true,
