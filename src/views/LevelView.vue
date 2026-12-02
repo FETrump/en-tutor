@@ -162,14 +162,16 @@ function finish(): void {
 .prompt-card {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: clamp(14px, 2vw, 22px);
+  /* 手机窄屏时让说明文字换行，而不是把卡片撑出屏幕 */
+  max-width: 100%;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
-  padding: 14px 30px 14px 14px;
+  padding: clamp(8px, 1vw, 14px) clamp(18px, 2.5vw, 30px) clamp(8px, 1vw, 14px) clamp(8px, 1vw, 14px);
   box-shadow: var(--card-shadow);
 }
-.q-hint { font-size: 27px; font-weight: 700; color: var(--ink); }
+.q-hint { font-size: var(--hint); font-weight: 700; color: var(--ink); }
 .reward {
   position: fixed;
   top: 22%;
@@ -177,13 +179,13 @@ function finish(): void {
   transform: translateX(-50%);
   z-index: 60;
   pointer-events: none;
-  font-size: 38px;
+  font-size: clamp(28px, 3vw, 38px);
   font-weight: 900;
   color: var(--primary);
   background: var(--surface);
   border: 2px solid var(--primary);
   border-radius: 999px;
-  padding: 8px 28px;
+  padding: 6px 22px;
   box-shadow: 0 4px 0 var(--primary-dark);
 }
 .reward-star { color: var(--yellow); }

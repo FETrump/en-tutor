@@ -72,35 +72,43 @@ function open(levelId: string): void {
 </template>
 
 <style scoped>
-.map-page { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+.map-page {
+  max-width: 860px;
+  margin: 0 auto;
+  /* 安全区取较大值：刘海屏竖屏也不贴边 */
+  padding-right: max(var(--page-pad), env(safe-area-inset-right));
+  padding-bottom: 80px;
+  padding-left: max(var(--page-pad), env(safe-area-inset-left));
+}
 .map-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
-  padding: 30px 6px 22px;
+  gap: clamp(12px, 2vw, 20px);
+  padding: clamp(16px, 3vh, 30px) 6px 22px;
 }
-.brand { flex: 1; }
+.brand { flex: 1; min-width: 0; }
 .app-title {
-  font-size: 42px;
+  font-size: var(--page-title);
   font-weight: 900;
   letter-spacing: -1px;
   color: var(--ink);
 }
-.app-sub { font-size: 20px; color: var(--ink-soft); margin-top: 4px; }
+.app-sub { font-size: clamp(16px, 2vw, 20px); color: var(--ink-soft); margin-top: 4px; }
 .star-total {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: clamp(4px, 1vw, 8px);
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 999px;
-  padding: 10px 20px;
-  font-size: 24px;
+  padding: clamp(6px, 1vw, 10px) clamp(14px, 2vw, 20px);
+  font-size: clamp(20px, 2.2vw, 24px);
   font-weight: 900;
   color: #b8860b;
   box-shadow: var(--card-shadow);
 }
-.star-total svg { width: 24px; height: 24px; color: var(--yellow); }
+.star-total svg { width: clamp(20px, 2.2vw, 24px); height: clamp(20px, 2.2vw, 24px); color: var(--yellow); }
 .gear-btn {
   width: 64px;
   height: 64px;
@@ -120,31 +128,31 @@ function open(levelId: string): void {
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 24px;
-  padding: 24px 24px 32px;
-  margin-bottom: 28px;
+  padding: clamp(16px, 2.5vw, 24px) clamp(16px, 2.5vw, 24px) clamp(24px, 3vw, 32px);
+  margin-bottom: clamp(18px, 2.5vw, 28px);
   box-shadow: var(--card-shadow);
 }
 .unit-card.planned { opacity: 0.72; }
 .unit-head { display: flex; align-items: center; gap: 16px; }
 .unit-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; }
-.unit-meta { flex: 1; }
-.unit-meta h2 { font-size: 30px; font-weight: 900; color: var(--ink); }
-.unit-meta p { font-size: 19px; color: var(--ink-soft); margin-top: 2px; }
+.unit-meta { flex: 1; min-width: 0; }
+.unit-meta h2 { font-size: var(--h2); font-weight: 900; color: var(--ink); }
+.unit-meta p { font-size: clamp(16px, 1.8vw, 19px); color: var(--ink-soft); margin-top: 2px; }
 .unit-count {
-  font-size: 18px;
+  font-size: clamp(15px, 1.7vw, 18px);
   font-weight: 700;
   color: var(--ink-soft);
   background: var(--bg);
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 4px 10px;
 }
 .node-path {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
-  padding: 30px 0 6px;
+  gap: clamp(18px, 2.5vh, 26px);
+  padding: clamp(20px, 3vh, 30px) 0 6px;
 }
 /* 纵向虚线路径，节点覆盖在线上形成多邻国式闯关路线 */
 .node-path::before {
@@ -161,8 +169,12 @@ function open(levelId: string): void {
   border: 2px dashed var(--border);
   border-radius: 16px;
   text-align: center;
-  padding: 34px;
-  font-size: 22px;
+  padding: clamp(24px, 3vw, 34px);
+  font-size: clamp(18px, 2vw, 22px);
   color: #a0a0a0;
+}
+/* 手机竖屏：副标题占位太贵，直接隐藏，保留标题 + 星标 + 设置 */
+@media (max-width: 599px) {
+  .app-sub { display: none; }
 }
 </style>

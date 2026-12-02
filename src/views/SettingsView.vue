@@ -74,43 +74,50 @@ function requestReset(): void {
 </template>
 
 <style scoped>
-.settings-page { max-width: 860px; margin: 0 auto; padding-bottom: 80px; }
-.title { font-size: 38px; font-weight: 900; color: var(--ink); flex: 1; text-align: center; }
-.spacer { width: 72px; flex: none; }
+.settings-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+  padding-right: max(var(--page-pad), env(safe-area-inset-right));
+  padding-left: max(var(--page-pad), env(safe-area-inset-left));
+}
+.title { font-size: var(--title-sm); font-weight: 900; color: var(--ink); flex: 1; text-align: center; }
+/* 与返回按钮同宽，保证标题真正居中 */
+.spacer { width: var(--tap); flex: none; }
 .tip {
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 16px;
-  padding: 18px 26px;
-  font-size: 21px;
+  padding: clamp(14px, 2vw, 18px) clamp(18px, 2.6vw, 26px);
+  font-size: clamp(17px, 2vw, 21px);
   color: var(--ink-soft);
-  margin: 8px 24px 28px;
+  margin: 8px 0 clamp(20px, 3vw, 28px);
   box-shadow: var(--card-shadow);
 }
 .set-unit {
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
-  margin: 0 24px 20px;
-  padding: 20px 30px;
+  margin: 0 0 clamp(14px, 2vw, 20px);
+  padding: clamp(16px, 2.4vw, 20px) clamp(16px, 3vw, 30px);
   box-shadow: var(--card-shadow);
 }
 .set-unit.planned { opacity: 0.7; }
 .set-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .unit-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
-.set-unit h2 { font-size: 28px; font-weight: 900; color: var(--ink); }
+.set-unit h2 { font-size: var(--h2); font-weight: 900; color: var(--ink); }
 .set-row {
   display: flex;
   align-items: center;
-  gap: 18px;
-  font-size: 24px;
-  padding: 14px 0;
+  gap: clamp(12px, 2vw, 18px);
+  font-size: clamp(18px, 2.2vw, 24px);
+  padding: clamp(10px, 1.8vh, 14px) 0;
   border-top: 2px solid #f0f0f0;
   cursor: pointer;
 }
-.set-row input { width: 32px; height: 32px; accent-color: var(--primary); }
+.set-row input { width: clamp(26px, 3vw, 32px); height: clamp(26px, 3vw, 32px); accent-color: var(--primary); }
 .row-title { font-weight: 700; }
-.set-row .row-stars { margin-left: auto; letter-spacing: 2px; color: var(--yellow-dark); font-size: 22px; }
+.set-row .row-stars { margin-left: auto; letter-spacing: 2px; color: var(--yellow-dark); font-size: clamp(18px, 2.2vw, 22px); }
 .planned-note { font-size: 22px; color: #a0a0a0; padding-top: 6px; }
 .reset-btn {
   display: block;
@@ -120,4 +127,7 @@ function requestReset(): void {
   border-color: var(--red-soft);
 }
 .reset-btn.danger { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 4px 0 var(--red-dark); }
+@media (max-width: 599px) {
+  .reset-btn { font-size: 24px; padding: 0 28px; }
+}
 </style>
