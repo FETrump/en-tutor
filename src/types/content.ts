@@ -12,7 +12,26 @@ export interface MatchPairsQuestion {
   pairs: [string, string][]
 }
 
-export type Question = LetterPickQuestion | MatchPairsQuestion
+/** 听音选图题的一个图片选项 */
+export interface ImagePickOption {
+  /** 唯一标识，同时是正确答案匹配值 */
+  word: string
+  /** 本地图片路径，如 /emoji/cat.svg */
+  src: string
+  /** 中文释义，用于无障碍朗读与测试定位 */
+  alt: string
+}
+
+/** 听音选图题：朗读 speak（可先念首字母 phonics），从 4 张图中点选 */
+export interface ImagePickQuestion {
+  type: 'image-pick'
+  speak: string
+  phonics?: string
+  options: ImagePickOption[]
+  answer: string
+}
+
+export type Question = LetterPickQuestion | MatchPairsQuestion | ImagePickQuestion
 
 export interface Level {
   id: string
