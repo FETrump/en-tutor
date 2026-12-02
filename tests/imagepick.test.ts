@@ -40,7 +40,8 @@ describe('ImagePick 听音选图', () => {
     expect(w.findAll('.image-card')).toHaveLength(4)
     expect(w.findAll('img')).toHaveLength(4)
     expect(w.findAll('.card-word').map((e) => e.text()).sort()).toEqual(['bird', 'cat', 'dog', 'fish'].sort())
-    expect(w.findAll('.card-phonics').map((e) => e.text()).sort()).toEqual(['B', 'C', 'D', 'F'].sort())
+    // 音标区域只保留喇叭图标，不再显示字母
+    expect(w.findAll('.card-phonics').map((e) => e.text().trim())).toEqual(['', '', '', ''])
     expect(w.findAll('.phonics-icon')).toHaveLength(4)
   })
 
