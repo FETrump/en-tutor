@@ -2,17 +2,72 @@ import { mkdir, writeFile } from 'node:fs/promises'
 
 /** 从 jdecked/twemoji（CC-BY 4.0）下载 SVG 到 public/emoji，保证离线可用 */
 const FILES = {
+  // 通用装饰
   'star.svg': '1f31f',
   'lock.svg': '1f512',
   'trophy.svg': '1f3c6',
   'abc.svg': '1f520',
+  // 动物
+  'cat.svg': '1f408',
+  'dog.svg': '1f436',
+  'bird.svg': '1f426',
+  'fish.svg': '1f41f',
+  'duck.svg': '1f986',
+  'rabbit.svg': '1f430',
+  'tiger.svg': '1f42f',
+  'monkey.svg': '1f435',
+  'elephant.svg': '1f418',
+  // 水果
+  'apple.svg': '1f34e',
+  'banana.svg': '1f34c',
+  'orange.svg': '1f34a',
+  'grape.svg': '1f347',
+  'pear.svg': '1f350',
+  'strawberry.svg': '1f353',
+  'watermelon.svg': '1f349',
+  // 颜色
+  'red.svg': '1f534',
+  'blue.svg': '1f535',
+  'yellow.svg': '1f7e1',
+  'green.svg': '1f7e2',
+  'pink.svg': '1f496',
+  'black.svg': '26ab',
+  // 数字 1–6（keycap 序列；文件名不补前导零）
+  'one.svg': '31-20e3',
+  'two.svg': '32-20e3',
+  'three.svg': '33-20e3',
+  'four.svg': '34-20e3',
+  'five.svg': '35-20e3',
+  'six.svg': '36-20e3',
+  // 身体
+  'eye.svg': '1f441',
+  'ear.svg': '1f442',
+  'nose.svg': '1f443',
+  'mouth.svg': '1f444',
+  'hand.svg': '270b',
+  'foot.svg': '1f9b6',
+  // 家庭
+  'baby.svg': '1f476',
+  'boy.svg': '1f466',
+  'girl.svg': '1f467',
+  'man.svg': '1f468',
+  'woman.svg': '1f469',
 }
 const BASE = 'https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg'
 
 await mkdir('public/emoji', { recursive: true })
+const failed = []
 for (const [name, code] of Object.entries(FILES)) {
   const res = await fetch(`${BASE}/${code}.svg`)
-  if (!res.ok) throw new Error(`下载失败 ${code}: ${res.status}`)
+  if (!res.ok) {
+    // 单个素材失败不中断，最后汇总报错便于一次性修正码点
+    failed.push(`${name}(${code}): HTTP ${res.status}`)
+    continue
+  }
   await writeFile(`public/emoji/${name}`, await res.text())
   console.log('已下载', name)
+}
+if (failed.length) {
+  console.error('下载失败：', failed.join('; '))
+  process.exitCode = 1
 }
