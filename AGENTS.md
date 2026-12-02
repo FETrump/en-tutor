@@ -9,15 +9,17 @@
 
 - Vite 8 + Vue 3（Composition API + TypeScript）+ vue-router 5（hash 模式）
 - 测试：Vitest 4（jsdom）+ @vue/test-utils
-- 离线：vite-plugin-pwa（Service Worker 预缓存）
-- 朗读：浏览器 `speechSynthesis`（en-US，语速 0.85）；音效：Web Audio 合成，无音频文件
+- 离线：vite-plugin-pwa（Service Worker 预缓存，含 `mp3`）
+- 朗读：预生成神经语音（Edge TTS，离线 mp3）优先，浏览器 `speechSynthesis` 兜底；
+  音效：Web Audio 合成，无音频文件
 
 ```powershell
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:26121
 npm test         # 全部单测，提交前必须全绿
 npm run build    # 产出 dist/（含 manifest、sw.js）
 npm run preview  # 构建产物预览
+npm run voice    # 重新生成离线朗读音频（需 pip install edge-tts，生成时联网）
 ```
 
 ## 目录结构
@@ -25,15 +27,18 @@ npm run preview  # 构建产物预览
 ```
 src/
   content/units.json     关卡数据（唯一扩容入口）
+  content/prompts.json   英文引导语与中文解释（必须成对维护）
+  content/voice-map.json 朗读文本 → 音频映射（由脚本生成，禁止手改）
   types/content.ts       内容类型定义
-  composables/           useProgress / useTTS / useAudio
+  composables/           useProgress / useSpeech / useTTS / useVoiceSetting / useAudio
   components/            题型与视觉组件
   views/                 HomeView(地图) LevelView(答题) ResultView(结算) SettingsView(设置)
   utils/                 shuffle / stars
 public/
   emoji/                 本地 Twemoji SVG（CC-BY 4.0）
+  voice/                 预生成神经语音 mp3（由脚本生成）
   icon*.png              PWA 图标（由 scripts/make-icons.mjs 生成）
-scripts/                 download-emoji.mjs / make-icons.mjs
+scripts/                 make_voice.py / download-emoji.mjs / make-icons.mjs
 tests/                   单测
 docs/                    设计文档与实施计划（禁止提交 git）
 ```
@@ -51,6 +56,8 @@ docs/                    设计文档与实施计划（禁止提交 git）
 7. **测试**：新增逻辑必须有单测；`npm test` 全绿才算完成；视觉组件可用挂载冒烟测试
 8. **素材**：不得依赖网络图片；所有插图下载到 `public/` 或 `src/assets/`，CC-BY 素材需在
    `public/credits.html` 署名。
+9. **双语引导（强制）**：任何英文引导语/指令后面必须紧跟同一含义的中文解释，二者成对写入
+   `src/content/prompts.json` 的 `en` / `zh`；新增或修改后必须重跑 `npm run voice`。
 
 ## 如何扩展新单元（最重要）
 
@@ -59,6 +66,7 @@ docs/                    设计文档与实施计划（禁止提交 git）
 1. 在 `src/content/units.json` 中把目标单元的 `status` 改为 `active`，填入 `levels`
 2. 每关 4–6 题，题目类型见 `src/types/content.ts`
 3. 解锁链、地图、设置页、结算页会自动接入
+4. 若新增英文指令或题目朗读文本，按「语音与朗读规范」成对补中文并重跑 `npm run voice`
 
 已支持题型：
 
@@ -69,6 +77,71 @@ docs/                    设计文档与实施计划（禁止提交 git）
 | `image-pick` | 听音选图 | `speak`、`phonics?`、`options[4]{word,src,alt}`、`answer` |
 
 > 新增题型时，先扩展 `src/types/content.ts` 与 `tests/content.test.ts` 校验，再写数据。
+
+## 语音与朗读规范（新增文案必读）
+
+### 1. 铁律：英文引导语后必须紧跟中文解释
+
+5 岁零基础孩子听不懂英文指令，所以**只出现英文而不给中文解释视为 bug**。
+
+- 引导语统一维护在 `src/content/prompts.json`：`en` 与 `zh` 用相同的 key（目前是题型名），
+  增删必须成对，不允许只改一边
+- 朗读顺序固定：**英文指令 → 中文解释 → 题目内容**
+- 题目内容（字母、单词、拼读 `C, cat`）是孩子要学的东西，**不翻译**
+- 答错自动重听只读题目内容；点喇叭「再听一遍」完整重播三段
+- 屏幕上的提示文字必须直接取 `prompts.json` 的 `zh`，不得在组件里另写一份，避免听到和看到不一致
+
+新增/修改引导语的完整流程：
+
+1. 改 `src/content/prompts.json`（`en`、`zh` 同时改）
+2. 若涉及新题型，在 `src/types/content.ts` 加类型，在 `LevelView` 接题型组件
+3. 跑 `npm run voice` 生成对应音频
+4. `npm test` 全绿（`tests/voice-map.test.ts` 会校验每条文本都有音频）
+
+### 2. 音频生成与文件约定
+
+| 项 | 约定 |
+|---|---|
+| 英文音色 | `en-US-JennyNeural`，语速 `-10%` |
+| 中文女声 | `zh-CN-XiaoyiNeural`，语速 `-5%`（默认） |
+| 中文男声 | `zh-CN-YunxiNeural`，语速 `-5%` |
+| 音频位置 | `public/voice/<sha1(key)[:12]>.mp3` |
+| 映射文件 | `src/content/voice-map.json`，键 `en:<文本>`、`zh:<音色>:<文本>` |
+| 生成脚本 | `scripts/make_voice.py`，命令 `npm run voice` |
+
+- 依赖 `pip install edge-tts`；**只在生成时需要联网**，运行时完全离线
+- 脚本幂等：已存在的音频跳过，只补新增文案
+- 改了 `units.json` 的 `speak` / `phonics` 或 `prompts.json` 后**必须重跑**，否则测试失败
+- `voice-map.json` 由脚本写入，不要手改；音色标识 `xiaoyi` / `yunxi` 与 `useVoiceSetting.VOICE_ID` 保持一致
+
+### 3. 运行时朗读链路
+
+- **统一入口 `useSpeech()`**：`LevelView`、`SpeakerButton` 等只调用它，不要直接调 `useTTS`
+- 每段依次尝试：当前音色音频 → 另一中文音色音频 → 系统 `speechSynthesis`
+- `useTTS` 只做兜底；调用 `speakSequence(parts)` 时中文片段必须标 `lang: 'zh'`，缺省按英文
+- 新一次朗读会暂停当前音频并丢弃旧序列；离开关卡时调用 `cancel()`
+- **iOS Safari**：`App.vue` 在首个 `pointerdown` 调 `unlockAudio()`；全局**复用同一个 `<audio>` 元素**，
+  不要每段 `new Audio()`，否则自动朗读会被拦截
+- PWA `vite.config.ts` 的 `globPatterns` 必须包含 `mp3`，否则离线时没有声音
+
+### 4. 音色设置
+
+- localStorage key `en-tutor-voice-v1`，值 `female` / `male`，默认 `female`，非法值回落默认
+- 与进度 key `en-tutor-progress-v1` 完全独立，切换音色不得影响进度
+- 设置页试听句固定使用 `prompts.zh['letter-pick']`，保证与关卡内听到的一致
+- 新增音色要同步三处：`useVoiceSetting.VOICE_ID`、`scripts/make_voice.py` 的 `ZH_VOICES`、
+  `SettingsView` 的 `VOICE_OPTIONS`
+
+### 5. 语音相关测试
+
+| 测试 | 覆盖内容 |
+|---|---|
+| `tests/voice-map.test.ts` | 每条朗读文本都有映射与音频文件；中英文案各有男女声 |
+| `tests/speech.test.ts` | 音频优先、音色回退、系统 TTS 兜底、打断旧序列 |
+| `tests/voice-setting.test.ts` | 默认女声、持久化、非法值回落、与进度隔离 |
+| `tests/settings.test.ts` | 设置页选项渲染、切换落盘、点击试听 |
+| `tests/levelview.test.ts` | 三种题型的朗读序列、答错只读内容、喇叭完整重播 |
+| `tests/tts.test.ts` | 中英文选音、链式朗读、`cancel()` |
 
 ## 实施进度账本（跨天续做）
 
