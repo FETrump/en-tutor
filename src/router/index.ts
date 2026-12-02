@@ -8,5 +8,6 @@ export default createRouter({
   routes: [
     { path: '/', name: 'home', component: HomeView },
     { path: '/level/:id', name: 'level', component: LevelView },
+    { path: '/result/:id', name: 'result', component: () => import('../views/ResultView.vue') },
   ],
 })

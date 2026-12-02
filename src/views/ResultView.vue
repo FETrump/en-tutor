@@ -1,0 +1,83 @@
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import content from '../content/units.json'
+import type { Unit } from '../types/content'
+import { useProgress } from '../composables/useProgress'
+import { useAudio } from '../composables/useAudio'
+import SceneBackground from '../components/SceneBackground.vue'
+
+const route = useRoute()
+const router = useRouter()
+const progress = useProgress()
+const audio = useAudio()
+
+const units = content.units as Unit[]
+const allLevels = units.flatMap((u) => u.levels)
+const levelId = String(route.params.id)
+const levelIndex = allLevels.findIndex((l) => l.id === levelId)
+if (levelIndex < 0) router.replace('/')
+
+const stars = progress.getStars(levelId)
+const litCount = ref(0)
+const nextLevel = computed(() => (levelIndex >= 0 ? allLevels[levelIndex + 1] : undefined))
+
+onMounted(() => {
+  // 逐颗点亮 + 递增音阶，营造奖励感
+  for (let i = 0; i < stars; i++) {
+    window.setTimeout(() => {
+      litCount.value++
+      audio.playStar(i)
+    }, 400 * (i + 1))
+  }
+})
+
+function goNext(): void {
+  if (nextLevel.value) router.replace(`/level/${nextLevel.value.id}`)
+  else router.replace('/')
+}
+</script>
+
+<template>
+  <div class="result-page">
+    <SceneBackground />
+    <div class="result-card">
+      <h1 class="done-title">学完啦！休息一会儿吧 👋</h1>
+      <div class="big-stars">
+        <span v-for="i in 3" :key="i" class="big-star" :class="{ lit: i <= litCount }">⭐</span>
+      </div>
+      <p class="sub">{{ stars >= 3 ? '太棒啦！满星通关！' : '继续加油，你可以拿满星！' }}</p>
+      <div class="result-actions">
+        <button class="candy-btn home-btn" @click="router.replace('/')">🏠 主页</button>
+        <button v-if="nextLevel" class="candy-btn next-btn" @click="goNext">▶ 下一关</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.result-page { min-height: 100%; display: flex; align-items: center; justify-content: center; }
+.result-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 40px;
+  padding: 60px 90px;
+  text-align: center;
+  box-shadow: 0 12px 0 rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.done-title { font-size: 52px; color: var(--ink); }
+.big-stars { display: flex; gap: 24px; justify-content: center; }
+.big-star { font-size: 96px; filter: grayscale(1) opacity(0.4); transform: scale(0.9); transition: all 0.3s; }
+.big-star.lit { filter: none; transform: scale(1); animation: star-pop 0.4s ease; }
+.sub { font-size: 32px; color: #7a6a5f; }
+.result-actions { display: flex; gap: 32px; justify-content: center; }
+.home-btn { background: #fff; color: var(--ink); padding: 0 40px; }
+.next-btn { background: var(--candy-green); color: #fff; padding: 0 48px; }
+@keyframes star-pop {
+  0% { transform: scale(0.3); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+</style>
