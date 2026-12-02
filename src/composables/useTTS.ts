@@ -26,6 +26,8 @@ export interface TTS {
    * 每段等上一段结束再发，避免部分引擎在队列中切换音色时沿用上一段的声音。
    */
   speakSequence(parts: SpeechPart[]): boolean
+  /** 立刻停止当前朗读并丢弃排队中的片段，用于音频与系统语音互相接管 */
+  cancel(): void
   isAvailable(): boolean
 }
 
@@ -131,9 +133,16 @@ export function createTTS(synth: SpeechSynthesis | null): TTS {
     return true
   }
 
+  /** 取消同时让序列号失效，旧序列迟到的 onend 不会再继续发声 */
+  function cancel(): void {
+    sequenceId++
+    synth?.cancel()
+  }
+
   return {
     speak: (text: string) => speakSequence([{ text }]),
     speakSequence,
+    cancel,
     isAvailable: () => synth !== null,
   }
 }

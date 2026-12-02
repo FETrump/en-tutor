@@ -220,6 +220,16 @@ describe('useTTS', () => {
     expect(utterances(synth).map((u) => u.text)).toEqual(['A.', 'C.'])
   })
 
+  it('cancel 停止朗读并让旧序列不再继续', () => {
+    const synth = makeSynth()
+    const tts = createTTS(synth as unknown as SpeechSynthesis)
+    tts.speakSequence([{ text: 'A' }, { text: 'B' }])
+    tts.cancel()
+    finish(synth, 0)
+    expect(utterances(synth).map((u) => u.text)).toEqual(['A.'])
+    expect(synth.cancel).toHaveBeenCalled()
+  })
+
   it('空序列与空白片段不发声', () => {
     const synth = makeSynth()
     const tts = createTTS(synth as unknown as SpeechSynthesis)
