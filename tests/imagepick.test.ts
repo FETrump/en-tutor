@@ -41,6 +41,7 @@ describe('ImagePick 听音选图', () => {
     expect(w.findAll('img')).toHaveLength(4)
     expect(w.findAll('.card-word').map((e) => e.text()).sort()).toEqual(['bird', 'cat', 'dog', 'fish'].sort())
     expect(w.findAll('.card-phonics').map((e) => e.text()).sort()).toEqual(['B', 'C', 'D', 'F'].sort())
+    expect(w.findAll('.phonics-icon')).toHaveLength(4)
   })
 
   it('图片 alt 使用中文释义便于无障碍朗读', () => {
@@ -86,10 +87,18 @@ describe('ImagePick 听音选图', () => {
     expect(speakSpy).toHaveBeenCalledWith([{ text: 'cat' }])
   })
 
-  it('disabled 时点击音标不朗读', async () => {
+  it('点击音标旁的喇叭图标也能朗读该单词', async () => {
+    const w = mount(ImagePick, { props: { question, disabled: false } })
+    const card = findCard(w, '猫')!
+    await card.find('.phonics-icon').trigger('click')
+    expect(w.emitted('select')).toBeUndefined()
+    expect(speakSpy).toHaveBeenCalledWith([{ text: 'cat' }])
+  })
+
+  it('disabled 时点击音标和喇叭图标都不朗读', async () => {
     const w = mount(ImagePick, { props: { question, disabled: true } })
     const card = findCard(w, '猫')!
-    await card.find('.card-phonics').trigger('click')
+    await card.find('.phonics-icon').trigger('click')
     expect(speakSpy).not.toHaveBeenCalled()
   })
 })

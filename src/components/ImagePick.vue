@@ -60,7 +60,12 @@ function readWord(word: string): void {
           aria-label="朗读单词"
           @click.stop="readWord(opt.word)"
         >
-          {{ opt.word.charAt(0).toUpperCase() }}
+          <span class="phonics-letter">{{ opt.word.charAt(0).toUpperCase() }}</span>
+          <svg class="phonics-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5a1.5 1.5 0 0 0 1.5 1.5H8l4.6 3.6a1 1 0 0 0 1.6-.8V5.2a1 1 0 0 0-1.6-.8L8 8H5.5A1.5 1.5 0 0 0 4 9.5z" fill="currentColor" />
+            <path d="M16.2 8.4a5 5 0 0 1 0 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M18.8 5.8a8.6 8.6 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
         </button>
       </div>
     </button>
@@ -113,6 +118,9 @@ function readWord(word: string): void {
 }
 .card-phonics {
   /* 儿童点按区 ≥ 80px */
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   min-width: 44px;
   min-height: 44px;
   border-radius: 10px;
@@ -125,6 +133,12 @@ function readWord(word: string): void {
   pointer-events: auto;
   box-shadow: 0 3px 0 var(--border);
   transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
+}
+.phonics-letter { flex-shrink: 0; }
+.phonics-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 .card-phonics:active {
   transform: translateY(3px);
