@@ -6,6 +6,10 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   // 相对路径：本地预览、GitHub Pages 项目子路径（/en-tutor/）与自定义域名均可直接运行
   base: './',
+  server: {
+    host: true,
+    port: 26121,
+  },
   plugins: [
     vue(),
     VitePWA({
