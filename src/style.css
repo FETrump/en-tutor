@@ -18,6 +18,24 @@
   --ink-soft: #777777;
   --card-shadow: 0 2px 0 var(--border);
   --btn-shadow: 0 4px 0 var(--primary-dark);
+
+  /* 布局尺寸令牌：基线为 iPad 横屏；手机档在文件末尾媒体查询整组覆盖 */
+  --tap: 80px;
+  --page-pad: 24px;
+  --gap: 24px;
+  --opt-w: 260px;
+  --opt-h: 150px;
+  --opt-font: 80px;
+  --img-size: 120px;
+  --pair-w: 150px;
+  --pair-h: 88px;
+  --pair-font: 52px;
+  --node: 104px;
+  --speaker: 108px;
+  --page-title: 42px;
+  --title-sm: 38px;
+  --hint: 27px;
+  --h2: 30px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,8 +58,9 @@ body {
 
 /* 3D 糖果按钮：底部实心投影，按下整体下沉 */
 .candy-btn {
-  min-height: 80px;
-  min-width: 80px;
+  /* 儿童点按区硬下限：任何断点都不缩小 */
+  min-height: var(--tap);
+  min-width: var(--tap);
   border: none;
   border-radius: 16px;
   font-family: inherit;
@@ -94,27 +113,34 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
-  padding: 24px 24px 60px;
+  gap: clamp(18px, 3vh, 28px);
+  padding: var(--page-pad) var(--page-pad) 60px;
 }
-.options-grid {
+/*
+ * 选项卡 / 图片卡网格：两列等分 + max-width 限制。
+ * iPad 上保持 260px 观感，手机上自动压到屏幕宽度内，永不横向溢出。
+ */
+.options-grid,
+.image-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(200px, 260px));
-  gap: 24px;
-  justify-content: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  width: 100%;
+  max-width: calc(var(--opt-w) * 2 + var(--gap));
+  margin: 0 auto;
 }
 .option-card {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 150px;
-  min-width: 200px;
+  min-height: var(--opt-h);
+  min-width: 0;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
   font-family: inherit;
-  font-size: 80px;
+  font-size: var(--opt-font);
   font-weight: 800;
   color: var(--ink);
   cursor: pointer;
@@ -172,16 +198,20 @@ body {
 .page-topbar {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 24px 32px 8px;
+  gap: var(--gap);
+  /* max() 保证刘海屏横竖屏都不被安全区裁切 */
+  padding-top: max(var(--page-pad), env(safe-area-inset-top));
+  padding-right: max(calc(var(--page-pad) + 8px), env(safe-area-inset-right));
+  padding-bottom: 8px;
+  padding-left: max(calc(var(--page-pad) + 8px), env(safe-area-inset-left));
 }
 .back-btn {
   flex: none;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 16px;
-  width: 72px;
-  height: 72px;
+  width: var(--tap);
+  height: var(--tap);
   font-size: 30px;
   color: var(--ink-soft);
   box-shadow: 0 4px 0 var(--border);
@@ -211,6 +241,41 @@ body {
   font-size: 26px;
   font-weight: 800;
   color: var(--ink-soft);
+}
+
+/*
+ * 手机竖屏档：整组令牌降档。
+ * 断点只按宽度判断，横竖屏都能连续适配；点按区 --tap 保持 80px 不缩。
+ */
+@media (max-width: 599px) {
+  :root {
+    --page-pad: 16px;
+    --gap: 14px;
+    --opt-w: 160px;
+    --opt-h: clamp(88px, 12vh, 120px);
+    --opt-font: clamp(52px, 8vw, 64px);
+    --img-size: clamp(84px, 22vw, 104px);
+    --pair-w: clamp(96px, 29vw, 130px);
+    --pair-h: 80px;
+    --pair-font: clamp(38px, 11vw, 48px);
+    --node: 88px;
+    --speaker: 84px;
+    --page-title: 28px;
+    --title-sm: 28px;
+    --hint: 20px;
+    --h2: 24px;
+  }
+  .question-area { gap: 18px; padding-bottom: 40px; }
+  .page-topbar { gap: 12px; padding-bottom: 4px; }
+  .back-btn { font-size: 26px; border-radius: 14px; }
+  .progress-track { height: 14px; }
+  .q-counter { min-width: 62px; font-size: 20px; }
+  .check { width: 36px; height: 36px; top: -10px; right: -10px; font-size: 20px; }
+}
+
+/* 竖屏平板：页头允许换行，避免标题与星标相互挤压 */
+@media (orientation: portrait) and (min-width: 600px) {
+  .map-header { flex-wrap: wrap; }
 }
 
 /* 尊重系统“减少动态效果”设置 */
