@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import content from '../src/content/units.json'
-import type { LetterPickQuestion, MatchPairsQuestion, Unit } from '../src/types/content'
+import type { LetterPickQuestion, MatchPairsQuestion, ImagePickQuestion, Unit } from '../src/types/content'
 
 const units = content.units as Unit[]
 
@@ -9,9 +11,9 @@ describe('关卡数据校验', () => {
     expect(units.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8'])
   })
 
-  it('首期只有 u1 为 active，其余单元 planned 且无关卡', () => {
+  it('首期 u1、u2 为 active，其余单元 planned 且无关卡', () => {
     const active = units.filter((u) => u.status === 'active')
-    expect(active.map((u) => u.id)).toEqual(['u1'])
+    expect(active.map((u) => u.id)).toEqual(['u1', 'u2'])
     units.filter((u) => u.status === 'planned').forEach((u) => {
       expect(u.levels).toEqual([])
     })
@@ -56,11 +58,60 @@ describe('关卡数据校验', () => {
       level.questions.forEach((q) => {
         if (q.type === 'letter-pick') {
           letters.add(q.answer.toUpperCase())
-        } else {
+        } else if (q.type === 'match-pairs') {
           q.pairs.forEach(([left]) => letters.add(left.toUpperCase()))
         }
       })
     })
     expect([...letters].sort().join('')).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
+  })
+})
+
+describe('U2 听音选图数据校验', () => {
+  const u2 = units.find((u) => u.id === 'u2')!
+  const picks = u2.levels
+    .flatMap((l) => l.questions)
+    .filter((q) => q.type === 'image-pick') as ImagePickQuestion[]
+
+  it('u2 共 8 关且每关 4–6 题', () => {
+    expect(u2.levels).toHaveLength(8)
+    u2.levels.forEach((l) => {
+      expect(l.questions.length).toBeGreaterThanOrEqual(4)
+      expect(l.questions.length).toBeLessThanOrEqual(6)
+    })
+  })
+
+  it('每题 4 个图片选项、word 唯一、answer 命中选项、朗读文本非空', () => {
+    expect(picks.length).toBeGreaterThan(0)
+    picks.forEach((q) => {
+      expect(q.options).toHaveLength(4)
+      expect(new Set(q.options.map((o) => o.word)).size).toBe(4)
+      expect(q.options.map((o) => o.word)).toContain(q.answer)
+      expect(q.speak.length).toBeGreaterThan(0)
+      expect(typeof q.phonics).toBe('string')
+      expect((q.phonics ?? '').length).toBeGreaterThan(0)
+    })
+  })
+
+  it('所有图片路径都指向存在的本地文件', () => {
+    picks.forEach((q) => {
+      q.options.forEach((o) => {
+        expect(o.src.startsWith('/emoji/')).toBe(true)
+        const file = join(process.cwd(), 'public', o.src)
+        expect(existsSync(file), `缺少图片 ${o.src}`).toBe(true)
+      })
+    })
+  })
+
+  it('U2 覆盖全部主题词（动物/水果/颜色/数字/身体/家庭）', () => {
+    const answers = new Set(picks.map((q) => q.answer))
+    for (const word of ['cat', 'dog', 'bird', 'fish', 'duck', 'rabbit', 'tiger', 'monkey', 'elephant',
+      'apple', 'banana', 'orange', 'grape', 'pear', 'strawberry', 'watermelon',
+      'red', 'blue', 'yellow', 'green', 'pink', 'black',
+      'one', 'two', 'three', 'four', 'five', 'six',
+      'eye', 'ear', 'nose', 'mouth', 'hand', 'foot',
+      'baby', 'boy', 'girl', 'man', 'woman']) {
+      expect(answers.has(word), `缺少主题词 ${word}`).toBe(true)
+    }
   })
 })

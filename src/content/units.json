@@ -88,7 +88,251 @@
         }
       ]
     },
-    { "id": "u2", "title": "单词主题乐园", "subtitle": "生活单词", "color": "#58CC72", "status": "planned", "levels": [] },
+    {
+      "id": "u2",
+      "title": "单词主题乐园",
+      "subtitle": "动物·水果·颜色",
+      "color": "#58CC72",
+      "status": "active",
+      "levels": [
+        { "id": "u2l1", "title": "动物 1", "questions": [
+          { "type": "image-pick", "speak": "cat", "phonics": "C", "answer": "cat", "options": [
+            { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫" },
+            { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗" },
+            { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟" },
+            { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼" } ] },
+          { "type": "image-pick", "speak": "dog", "phonics": "D", "answer": "dog", "options": [
+            { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗" },
+            { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫" },
+            { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼" },
+            { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟" } ] },
+          { "type": "image-pick", "speak": "bird", "phonics": "B", "answer": "bird", "options": [
+            { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟" },
+            { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗" },
+            { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫" },
+            { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼" } ] },
+          { "type": "image-pick", "speak": "fish", "phonics": "F", "answer": "fish", "options": [
+            { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼" },
+            { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟" },
+            { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫" },
+            { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗" } ] }
+        ]},
+        { "id": "u2l2", "title": "动物 2", "questions": [
+          { "type": "image-pick", "speak": "duck", "phonics": "D", "answer": "duck", "options": [
+            { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子" },
+            { "word": "rabbit", "src": "/emoji/rabbit.svg", "alt": "兔子" },
+            { "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎" },
+            { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子" } ] },
+          { "type": "image-pick", "speak": "rabbit", "phonics": "R", "answer": "rabbit", "options": [
+            { "word": "rabbit", "src": "/emoji/rabbit.svg", "alt": "兔子" },
+            { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子" },
+            { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子" },
+            { "word": "elephant", "src": "/emoji/elephant.svg", "alt": "大象" } ] },
+          { "type": "image-pick", "speak": "tiger", "phonics": "T", "answer": "tiger", "options": [
+            { "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎" },
+            { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子" },
+            { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子" },
+            { "word": "rabbit", "src": "/emoji/rabbit.svg", "alt": "兔子" } ] },
+          { "type": "image-pick", "speak": "monkey", "phonics": "M", "answer": "monkey", "options": [
+            { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子" },
+            { "word": "elephant", "src": "/emoji/elephant.svg", "alt": "大象" },
+            { "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎" },
+            { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子" } ] },
+          { "type": "image-pick", "speak": "elephant", "phonics": "E", "answer": "elephant", "options": [
+            { "word": "elephant", "src": "/emoji/elephant.svg", "alt": "大象" },
+            { "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎" },
+            { "word": "rabbit", "src": "/emoji/rabbit.svg", "alt": "兔子" },
+            { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子" } ] }
+        ]},
+        { "id": "u2l3", "title": "水果", "questions": [
+          { "type": "image-pick", "speak": "apple", "phonics": "A", "answer": "apple", "options": [
+            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果" },
+            { "word": "banana", "src": "/emoji/banana.svg", "alt": "香蕉" },
+            { "word": "orange", "src": "/emoji/orange.svg", "alt": "橙子" },
+            { "word": "grape", "src": "/emoji/grape.svg", "alt": "葡萄" } ] },
+          { "type": "image-pick", "speak": "banana", "phonics": "B", "answer": "banana", "options": [
+            { "word": "banana", "src": "/emoji/banana.svg", "alt": "香蕉" },
+            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果" },
+            { "word": "pear", "src": "/emoji/pear.svg", "alt": "梨" },
+            { "word": "orange", "src": "/emoji/orange.svg", "alt": "橙子" } ] },
+          { "type": "image-pick", "speak": "orange", "phonics": "O", "answer": "orange", "options": [
+            { "word": "orange", "src": "/emoji/orange.svg", "alt": "橙子" },
+            { "word": "grape", "src": "/emoji/grape.svg", "alt": "葡萄" },
+            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果" },
+            { "word": "banana", "src": "/emoji/banana.svg", "alt": "香蕉" } ] },
+          { "type": "image-pick", "speak": "grape", "phonics": "G", "answer": "grape", "options": [
+            { "word": "grape", "src": "/emoji/grape.svg", "alt": "葡萄" },
+            { "word": "pear", "src": "/emoji/pear.svg", "alt": "梨" },
+            { "word": "orange", "src": "/emoji/orange.svg", "alt": "橙子" },
+            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果" } ] },
+          { "type": "image-pick", "speak": "pear", "phonics": "P", "answer": "pear", "options": [
+            { "word": "pear", "src": "/emoji/pear.svg", "alt": "梨" },
+            { "word": "grape", "src": "/emoji/grape.svg", "alt": "葡萄" },
+            { "word": "banana", "src": "/emoji/banana.svg", "alt": "香蕉" },
+            { "word": "strawberry", "src": "/emoji/strawberry.svg", "alt": "草莓" } ] },
+          { "type": "image-pick", "speak": "strawberry", "phonics": "S", "answer": "strawberry", "options": [
+            { "word": "strawberry", "src": "/emoji/strawberry.svg", "alt": "草莓" },
+            { "word": "watermelon", "src": "/emoji/watermelon.svg", "alt": "西瓜" },
+            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果" },
+            { "word": "pear", "src": "/emoji/pear.svg", "alt": "梨" } ] }
+        ]},
+        { "id": "u2l4", "title": "颜色", "questions": [
+          { "type": "image-pick", "speak": "red", "phonics": "R", "answer": "red", "options": [
+            { "word": "red", "src": "/emoji/red.svg", "alt": "红色" },
+            { "word": "blue", "src": "/emoji/blue.svg", "alt": "蓝色" },
+            { "word": "yellow", "src": "/emoji/yellow.svg", "alt": "黄色" },
+            { "word": "green", "src": "/emoji/green.svg", "alt": "绿色" } ] },
+          { "type": "image-pick", "speak": "blue", "phonics": "B", "answer": "blue", "options": [
+            { "word": "blue", "src": "/emoji/blue.svg", "alt": "蓝色" },
+            { "word": "red", "src": "/emoji/red.svg", "alt": "红色" },
+            { "word": "green", "src": "/emoji/green.svg", "alt": "绿色" },
+            { "word": "pink", "src": "/emoji/pink.svg", "alt": "粉色" } ] },
+          { "type": "image-pick", "speak": "yellow", "phonics": "Y", "answer": "yellow", "options": [
+            { "word": "yellow", "src": "/emoji/yellow.svg", "alt": "黄色" },
+            { "word": "green", "src": "/emoji/green.svg", "alt": "绿色" },
+            { "word": "blue", "src": "/emoji/blue.svg", "alt": "蓝色" },
+            { "word": "black", "src": "/emoji/black.svg", "alt": "黑色" } ] },
+          { "type": "image-pick", "speak": "green", "phonics": "G", "answer": "green", "options": [
+            { "word": "green", "src": "/emoji/green.svg", "alt": "绿色" },
+            { "word": "yellow", "src": "/emoji/yellow.svg", "alt": "黄色" },
+            { "word": "pink", "src": "/emoji/pink.svg", "alt": "粉色" },
+            { "word": "red", "src": "/emoji/red.svg", "alt": "红色" } ] },
+          { "type": "image-pick", "speak": "pink", "phonics": "P", "answer": "pink", "options": [
+            { "word": "pink", "src": "/emoji/pink.svg", "alt": "粉色" },
+            { "word": "black", "src": "/emoji/black.svg", "alt": "黑色" },
+            { "word": "blue", "src": "/emoji/blue.svg", "alt": "蓝色" },
+            { "word": "yellow", "src": "/emoji/yellow.svg", "alt": "黄色" } ] },
+          { "type": "image-pick", "speak": "black", "phonics": "B", "answer": "black", "options": [
+            { "word": "black", "src": "/emoji/black.svg", "alt": "黑色" },
+            { "word": "pink", "src": "/emoji/pink.svg", "alt": "粉色" },
+            { "word": "red", "src": "/emoji/red.svg", "alt": "红色" },
+            { "word": "green", "src": "/emoji/green.svg", "alt": "绿色" } ] }
+        ]},
+        { "id": "u2l5", "title": "数字 1–6", "questions": [
+          { "type": "image-pick", "speak": "one", "phonics": "O", "answer": "one", "options": [
+            { "word": "one", "src": "/emoji/one.svg", "alt": "一" },
+            { "word": "two", "src": "/emoji/two.svg", "alt": "二" },
+            { "word": "three", "src": "/emoji/three.svg", "alt": "三" },
+            { "word": "four", "src": "/emoji/four.svg", "alt": "四" } ] },
+          { "type": "image-pick", "speak": "two", "phonics": "T", "answer": "two", "options": [
+            { "word": "two", "src": "/emoji/two.svg", "alt": "二" },
+            { "word": "one", "src": "/emoji/one.svg", "alt": "一" },
+            { "word": "three", "src": "/emoji/three.svg", "alt": "三" },
+            { "word": "five", "src": "/emoji/five.svg", "alt": "五" } ] },
+          { "type": "image-pick", "speak": "three", "phonics": "T", "answer": "three", "options": [
+            { "word": "three", "src": "/emoji/three.svg", "alt": "三" },
+            { "word": "four", "src": "/emoji/four.svg", "alt": "四" },
+            { "word": "six", "src": "/emoji/six.svg", "alt": "六" },
+            { "word": "two", "src": "/emoji/two.svg", "alt": "二" } ] },
+          { "type": "image-pick", "speak": "four", "phonics": "F", "answer": "four", "options": [
+            { "word": "four", "src": "/emoji/four.svg", "alt": "四" },
+            { "word": "five", "src": "/emoji/five.svg", "alt": "五" },
+            { "word": "one", "src": "/emoji/one.svg", "alt": "一" },
+            { "word": "three", "src": "/emoji/three.svg", "alt": "三" } ] },
+          { "type": "image-pick", "speak": "five", "phonics": "F", "answer": "five", "options": [
+            { "word": "five", "src": "/emoji/five.svg", "alt": "五" },
+            { "word": "six", "src": "/emoji/six.svg", "alt": "六" },
+            { "word": "two", "src": "/emoji/two.svg", "alt": "二" },
+            { "word": "four", "src": "/emoji/four.svg", "alt": "四" } ] },
+          { "type": "image-pick", "speak": "six", "phonics": "S", "answer": "six", "options": [
+            { "word": "six", "src": "/emoji/six.svg", "alt": "六" },
+            { "word": "five", "src": "/emoji/five.svg", "alt": "五" },
+            { "word": "three", "src": "/emoji/three.svg", "alt": "三" },
+            { "word": "one", "src": "/emoji/one.svg", "alt": "一" } ] }
+        ]},
+        { "id": "u2l6", "title": "身体", "questions": [
+          { "type": "image-pick", "speak": "eye", "phonics": "E", "answer": "eye", "options": [
+            { "word": "eye", "src": "/emoji/eye.svg", "alt": "眼睛" },
+            { "word": "ear", "src": "/emoji/ear.svg", "alt": "耳朵" },
+            { "word": "nose", "src": "/emoji/nose.svg", "alt": "鼻子" },
+            { "word": "mouth", "src": "/emoji/mouth.svg", "alt": "嘴巴" } ] },
+          { "type": "image-pick", "speak": "ear", "phonics": "E", "answer": "ear", "options": [
+            { "word": "ear", "src": "/emoji/ear.svg", "alt": "耳朵" },
+            { "word": "eye", "src": "/emoji/eye.svg", "alt": "眼睛" },
+            { "word": "hand", "src": "/emoji/hand.svg", "alt": "手" },
+            { "word": "foot", "src": "/emoji/foot.svg", "alt": "脚" } ] },
+          { "type": "image-pick", "speak": "nose", "phonics": "N", "answer": "nose", "options": [
+            { "word": "nose", "src": "/emoji/nose.svg", "alt": "鼻子" },
+            { "word": "mouth", "src": "/emoji/mouth.svg", "alt": "嘴巴" },
+            { "word": "eye", "src": "/emoji/eye.svg", "alt": "眼睛" },
+            { "word": "ear", "src": "/emoji/ear.svg", "alt": "耳朵" } ] },
+          { "type": "image-pick", "speak": "mouth", "phonics": "M", "answer": "mouth", "options": [
+            { "word": "mouth", "src": "/emoji/mouth.svg", "alt": "嘴巴" },
+            { "word": "nose", "src": "/emoji/nose.svg", "alt": "鼻子" },
+            { "word": "hand", "src": "/emoji/hand.svg", "alt": "手" },
+            { "word": "foot", "src": "/emoji/foot.svg", "alt": "脚" } ] },
+          { "type": "image-pick", "speak": "hand", "phonics": "H", "answer": "hand", "options": [
+            { "word": "hand", "src": "/emoji/hand.svg", "alt": "手" },
+            { "word": "foot", "src": "/emoji/foot.svg", "alt": "脚" },
+            { "word": "mouth", "src": "/emoji/mouth.svg", "alt": "嘴巴" },
+            { "word": "eye", "src": "/emoji/eye.svg", "alt": "眼睛" } ] },
+          { "type": "image-pick", "speak": "foot", "phonics": "F", "answer": "foot", "options": [
+            { "word": "foot", "src": "/emoji/foot.svg", "alt": "脚" },
+            { "word": "hand", "src": "/emoji/hand.svg", "alt": "手" },
+            { "word": "ear", "src": "/emoji/ear.svg", "alt": "耳朵" },
+            { "word": "mouth", "src": "/emoji/mouth.svg", "alt": "嘴巴" } ] }
+        ]},
+        { "id": "u2l7", "title": "家人", "questions": [
+          { "type": "image-pick", "speak": "baby", "phonics": "B", "answer": "baby", "options": [
+            { "word": "baby", "src": "/emoji/baby.svg", "alt": "宝宝" },
+            { "word": "boy", "src": "/emoji/boy.svg", "alt": "男孩" },
+            { "word": "girl", "src": "/emoji/girl.svg", "alt": "女孩" },
+            { "word": "man", "src": "/emoji/man.svg", "alt": "男人" } ] },
+          { "type": "image-pick", "speak": "boy", "phonics": "B", "answer": "boy", "options": [
+            { "word": "boy", "src": "/emoji/boy.svg", "alt": "男孩" },
+            { "word": "girl", "src": "/emoji/girl.svg", "alt": "女孩" },
+            { "word": "baby", "src": "/emoji/baby.svg", "alt": "宝宝" },
+            { "word": "woman", "src": "/emoji/woman.svg", "alt": "女人" } ] },
+          { "type": "image-pick", "speak": "girl", "phonics": "G", "answer": "girl", "options": [
+            { "word": "girl", "src": "/emoji/girl.svg", "alt": "女孩" },
+            { "word": "boy", "src": "/emoji/boy.svg", "alt": "男孩" },
+            { "word": "man", "src": "/emoji/man.svg", "alt": "男人" },
+            { "word": "woman", "src": "/emoji/woman.svg", "alt": "女人" } ] },
+          { "type": "image-pick", "speak": "man", "phonics": "M", "answer": "man", "options": [
+            { "word": "man", "src": "/emoji/man.svg", "alt": "男人" },
+            { "word": "woman", "src": "/emoji/woman.svg", "alt": "女人" },
+            { "word": "boy", "src": "/emoji/boy.svg", "alt": "男孩" },
+            { "word": "baby", "src": "/emoji/baby.svg", "alt": "宝宝" } ] },
+          { "type": "image-pick", "speak": "woman", "phonics": "W", "answer": "woman", "options": [
+            { "word": "woman", "src": "/emoji/woman.svg", "alt": "女人" },
+            { "word": "man", "src": "/emoji/man.svg", "alt": "男人" },
+            { "word": "girl", "src": "/emoji/girl.svg", "alt": "女孩" },
+            { "word": "baby", "src": "/emoji/baby.svg", "alt": "宝宝" } ] }
+        ]},
+        { "id": "u2l8", "title": "单词大复习", "questions": [
+          { "type": "image-pick", "speak": "cat", "phonics": "C", "answer": "cat", "options": [
+            { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫" },
+            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果" },
+            { "word": "red", "src": "/emoji/red.svg", "alt": "红色" },
+            { "word": "eye", "src": "/emoji/eye.svg", "alt": "眼睛" } ] },
+          { "type": "image-pick", "speak": "apple", "phonics": "A", "answer": "apple", "options": [
+            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果" },
+            { "word": "watermelon", "src": "/emoji/watermelon.svg", "alt": "西瓜" },
+            { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子" },
+            { "word": "three", "src": "/emoji/three.svg", "alt": "三" } ] },
+          { "type": "image-pick", "speak": "blue", "phonics": "B", "answer": "blue", "options": [
+            { "word": "blue", "src": "/emoji/blue.svg", "alt": "蓝色" },
+            { "word": "pink", "src": "/emoji/pink.svg", "alt": "粉色" },
+            { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟" },
+            { "word": "girl", "src": "/emoji/girl.svg", "alt": "女孩" } ] },
+          { "type": "image-pick", "speak": "four", "phonics": "F", "answer": "four", "options": [
+            { "word": "four", "src": "/emoji/four.svg", "alt": "四" },
+            { "word": "five", "src": "/emoji/five.svg", "alt": "五" },
+            { "word": "pear", "src": "/emoji/pear.svg", "alt": "梨" },
+            { "word": "hand", "src": "/emoji/hand.svg", "alt": "手" } ] },
+          { "type": "image-pick", "speak": "dog", "phonics": "D", "answer": "dog", "options": [
+            { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗" },
+            { "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎" },
+            { "word": "banana", "src": "/emoji/banana.svg", "alt": "香蕉" },
+            { "word": "woman", "src": "/emoji/woman.svg", "alt": "女人" } ] },
+          { "type": "image-pick", "speak": "watermelon", "phonics": "W", "answer": "watermelon", "options": [
+            { "word": "watermelon", "src": "/emoji/watermelon.svg", "alt": "西瓜" },
+            { "word": "strawberry", "src": "/emoji/strawberry.svg", "alt": "草莓" },
+            { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼" },
+            { "word": "foot", "src": "/emoji/foot.svg", "alt": "脚" } ] }
+        ]}
+      ]
+    },
     { "id": "u3", "title": "拼读与开口说", "subtitle": "自然拼读+句子", "color": "#4AC0FF", "status": "planned", "levels": [] },
     { "id": "u4", "title": "进阶词汇", "subtitle": "敬请期待", "color": "#FF9630", "status": "planned", "levels": [] },
     { "id": "u5", "title": "拼读进阶", "subtitle": "敬请期待", "color": "#CE82FF", "status": "planned", "levels": [] },
