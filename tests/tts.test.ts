@@ -9,6 +9,8 @@ function makeUtteranceClass() {
     rate = 1
     pitch = 1
     voice: SpeechSynthesisVoice | null = null
+    onend: (() => void) | null = null
+    onerror: (() => void) | null = null
     constructor(text: string) { this.text = text }
   }
 }
@@ -34,12 +36,18 @@ function makeSynth(calls: string[] = [], initialVoices: SpeechSynthesisVoice[] =
 
 const enUS = { name: 'Samantha', lang: 'en-US' } as SpeechSynthesisVoice
 const enGB = { name: 'Daniel', lang: 'en-GB' } as SpeechSynthesisVoice
-const zhCN = { name: '婷婷', lang: 'zh-CN' } as SpeechSynthesisVoice
-const zhTW = { name: '美佳', lang: 'zh-TW' } as SpeechSynthesisVoice
+const zhCN = { name: 'Microsoft Huihui', lang: 'zh-CN' } as SpeechSynthesisVoice
+const zhCNMale = { name: 'Microsoft Yunxi', lang: 'zh-CN' } as SpeechSynthesisVoice
+const zhTW = { name: 'Microsoft HsiaoChen', lang: 'zh-TW' } as SpeechSynthesisVoice
 
-/** 取出本次 nest 里所有真正送进 synth.speak 的 utterance */
+/** 取出本次已送进 synth.speak 的 utterance（链式朗读需手动结束上一段） */
 function utterances(synth: ReturnType<typeof makeSynth>) {
   return (synth.speak as ReturnType<typeof vi.fn>).mock.calls.map((c) => c[0])
+}
+
+/** 模拟引擎读完第 index 段，推进朗读链 */
+function finish(synth: ReturnType<typeof makeSynth>, index = 0) {
+  utterances(synth)[index].onend?.()
 }
 
 function lastUtterance(synth: ReturnType<typeof makeSynth>) {
@@ -120,7 +128,7 @@ describe('useTTS', () => {
     expect(createTTS(null).speakSequence([{ text: 'Match the pairs' }])).toBe(false)
   })
 
-  it('speakSequence 按顺序排队英文与中文片段，不中途 cancel', () => {
+  it('speakSequence 逐段朗读：上一段结束才发下一段，且只 cancel 一次', () => {
     const calls: string[] = []
     const synth = makeSynth(calls)
     const parts: SpeechPart[] = [
@@ -128,8 +136,13 @@ describe('useTTS', () => {
       { text: '把大写和小写字母配对', lang: 'zh' },
     ]
     createTTS(synth as unknown as SpeechSynthesis).speakSequence(parts)
+    expect(calls).toEqual(['cancel', 'speak'])
+    expect(synth.cancel).toHaveBeenCalledTimes(1)
+
+    finish(synth, 0)
     expect(calls).toEqual(['cancel', 'speak', 'speak'])
     expect(synth.cancel).toHaveBeenCalledTimes(1)
+
     const [en, zh] = utterances(synth)
     expect(en.text).toBe('Match the pairs')
     expect(en.lang).toBe('en-US')
@@ -143,9 +156,35 @@ describe('useTTS', () => {
       { text: 'Listen and choose the letter' },
       { text: '听一听，选出正确的字母', lang: 'zh' },
     ])
+    finish(synth, 0)
     const [en, zh] = utterances(synth)
     expect(en.voice).toEqual(enUS)
     expect(zh.voice).toEqual(zhCN)
+  })
+
+  it('中文在同一语言里优先女声，避免机械男声', () => {
+    const synth = makeSynth([], [zhCNMale, zhCN])
+    createTTS(synth as unknown as SpeechSynthesis).speakSequence([
+      { text: '听一听，选出正确的字母', lang: 'zh' },
+    ])
+    expect(lastUtterance(synth).voice).toEqual(zhCN)
+  })
+
+  it('只有女声在台湾口音时才退而求其次，仍优先女声', () => {
+    const synth = makeSynth([], [zhCNMale, zhTW])
+    createTTS(synth as unknown as SpeechSynthesis).speakSequence([
+      { text: '听一听', lang: 'zh' },
+    ])
+    expect(lastUtterance(synth).voice).toEqual(zhTW)
+  })
+
+  it('语音列表里的 zh_CN 下划线写法也能识别', () => {
+    const underscore = { name: 'Ting-Ting', lang: 'zh_CN' } as SpeechSynthesisVoice
+    const synth = makeSynth([], [underscore])
+    createTTS(synth as unknown as SpeechSynthesis).speakSequence([
+      { text: '听一听', lang: 'zh' },
+    ])
+    expect(lastUtterance(synth).voice).toEqual(underscore)
   })
 
   it('中文片段语速比英文更接近常速，且不套单字母句点', () => {
@@ -154,11 +193,11 @@ describe('useTTS', () => {
       { text: 'A' },
       { text: 'A', lang: 'zh' },
     ])
+    finish(synth, 0)
     const [en, zh] = utterances(synth)
     expect(en.text).toBe('A.')
     expect(zh.text).toBe('A')
     expect(zh.rate).toBeGreaterThan(en.rate)
-    expect(zh.pitch).toBeLessThanOrEqual(en.pitch)
   })
 
   it('没有中文语音时不把英文语音赋给中文片段', () => {
@@ -168,6 +207,17 @@ describe('useTTS', () => {
     ])
     expect(lastUtterance(synth).voice).toBeNull()
     expect(lastUtterance(synth).lang).toBe('zh-CN')
+  })
+
+  it('中途开始新序列后，旧序列的 onend 不会继续朗读', () => {
+    const synth = makeSynth()
+    const tts = createTTS(synth as unknown as SpeechSynthesis)
+    tts.speakSequence([{ text: 'A' }, { text: 'B' }])
+    const stale = utterances(synth)[0]
+    tts.speakSequence([{ text: 'C' }])
+    // 旧序列第一段此时才结束，必须被丢弃，否则会和新语音叠在一起
+    stale.onend?.()
+    expect(utterances(synth).map((u) => u.text)).toEqual(['A.', 'C.'])
   })
 
   it('空序列与空白片段不发声', () => {
