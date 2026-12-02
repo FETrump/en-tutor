@@ -16,6 +16,36 @@ const totalStars = units.flatMap((u) => u.levels).reduce((sum, l) => sum + progr
 function open(levelId: string): void {
   router.push(`/level/${levelId}`)
 }
+
+/**
+ * 蜿蜒小路：横向位置用正弦错位，纵向按关卡序号均分容器高度。
+ * 节点与 SVG 路线共用这两个函数，保证线和圆钮永远对齐。
+ */
+function nodeX(i: number): number {
+  return 50 + Math.sin((i * Math.PI) / 2 + 0.9) * 20
+}
+
+function nodeTop(i: number, total: number): number {
+  return ((i + 0.5) / total) * 100
+}
+
+/** 竖直切线三次贝塞尔：节点之间自然弯曲，形成多邻国式小路 */
+function trailPath(total: number): string {
+  let d = ''
+  for (let i = 0; i < total; i++) {
+    const x = nodeX(i)
+    const y = nodeTop(i, total)
+    if (i === 0) {
+      d = `M ${x.toFixed(2)} ${y.toFixed(2)}`
+      continue
+    }
+    const mid = (nodeTop(i - 1, total) + y) / 2
+    d +=
+      ` C ${nodeX(i - 1).toFixed(2)} ${mid.toFixed(2)},` +
+      ` ${x.toFixed(2)} ${mid.toFixed(2)}, ${x.toFixed(2)} ${y.toFixed(2)}`
+  }
+  return d
+}
 </script>
 
 <template>
@@ -55,10 +85,20 @@ function open(levelId: string): void {
         <span v-if="unit.levels.length" class="unit-count">{{ unit.levels.length }} 关</span>
       </div>
 
-      <div v-if="unit.levels.length" class="node-path">
+      <div
+        v-if="unit.levels.length"
+        class="node-path"
+        :style="{ '--n': unit.levels.length }"
+      >
+        <svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="trail-road" :d="trailPath(unit.levels.length)" />
+          <path class="trail-steps" :d="trailPath(unit.levels.length)" />
+        </svg>
         <LevelNode
-          v-for="lvl in unit.levels"
+          v-for="(lvl, i) in unit.levels"
           :key="lvl.id"
+          class="slot"
+          :style="{ '--x': nodeX(i), '--p': nodeTop(i, unit.levels.length) }"
           :level-id="lvl.id"
           :title="lvl.title"
           :stars="progress.getStars(lvl.id)"
@@ -130,11 +170,18 @@ function open(levelId: string): void {
   border-radius: 24px;
   padding: clamp(16px, 2.5vw, 24px) clamp(16px, 2.5vw, 24px) clamp(24px, 3vw, 32px);
   margin-bottom: clamp(18px, 2.5vw, 28px);
-  box-shadow: var(--card-shadow);
+  box-shadow: 0 3px 0 var(--border), 0 10px 24px rgba(60, 60, 60, 0.05);
 }
 .unit-card.planned { opacity: 0.72; }
 .unit-head { display: flex; align-items: center; gap: 16px; }
-.unit-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; }
+/* 单元标记：从色点升级为带高光的圆角徽章 */
+.unit-dot {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  flex: none;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.14), 0 3px 0 rgba(0, 0, 0, 0.08);
+}
 .unit-meta { flex: 1; min-width: 0; }
 .unit-meta h2 { font-size: var(--h2); font-weight: 900; color: var(--ink); }
 .unit-meta p { font-size: clamp(16px, 1.8vw, 19px); color: var(--ink-soft); margin-top: 2px; }
@@ -143,26 +190,40 @@ function open(levelId: string): void {
   font-weight: 700;
   color: var(--ink-soft);
   background: var(--bg);
+  border: 2px solid var(--border);
   border-radius: 999px;
-  padding: 4px 10px;
+  padding: 4px 12px;
 }
+/* 关卡小路：高度随关卡数增长，节点用百分比定位，路线用同坐标的 SVG 曲线 */
 .node-path {
+  --row: clamp(148px, 16.5vh, 176px);
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(18px, 2.5vh, 26px);
-  padding: clamp(20px, 3vh, 30px) 0 6px;
+  height: calc(var(--n) * var(--row));
+  margin-top: clamp(12px, 2vh, 20px);
 }
-/* 纵向虚线路径，节点覆盖在线上形成多邻国式闯关路线 */
-.node-path::before {
-  content: '';
+.trail {
   position: absolute;
-  top: 18px;
-  bottom: 18px;
-  left: 50%;
-  border-left: 4px dashed #dcdcdc;
-  transform: translateX(-2px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.trail path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* 非等比拉伸下仍保持线宽，路线不会被压扁 */
+  vector-effect: non-scaling-stroke;
+}
+.trail-road { stroke: #eef6e4; stroke-width: 26; }
+.trail-steps { stroke: #cbe3ae; stroke-width: 5; stroke-dasharray: 0 2.4; }
+/* 子组件根节点：圆心对齐到路线上的百分比坐标 */
+.slot {
+  position: absolute;
+  top: calc(var(--p) * 1%);
+  left: calc(var(--x) * 1%);
+  transform: translate(-50%, calc(var(--node) / -2));
+  z-index: 1;
 }
 .planned-mask {
   margin-top: 18px;
