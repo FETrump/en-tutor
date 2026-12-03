@@ -1,6 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
+import type { Ref } from 'vue'
 import ImagePick from '../src/components/ImagePick.vue'
+import { useSpeech } from '../src/composables/useSpeech'
+import type { SpeechPart } from '../src/composables/useTTS'
 import type { ImagePickQuestion } from '../src/types/content'
 
 const question: ImagePickQuestion = {
@@ -17,14 +21,29 @@ const question: ImagePickQuestion = {
 }
 
 const { speakSpy } = vi.hoisted(() => ({ speakSpy: vi.fn(() => true) }))
-vi.mock('../src/composables/useSpeech', () => ({
-  useSpeech: () => ({
+vi.mock('../src/composables/useSpeech', async () => {
+  const { ref, shallowRef } = await import('vue')
+  // 用真实 ref 模拟播放状态，测试按钮动画的开关时机与来源归属
+  const speaking = ref(false)
+  // 来源必须保留对象身份，与生产实现的 shallowRef 行为一致
+  const source = shallowRef<object | null>(null)
+  const speech = {
     speak: speakSpy,
-    speakSequence: speakSpy,
+    speakSequence: (parts: SpeechPart[], from?: object) => {
+      speakSpy(parts)
+      speaking.value = true
+      source.value = from ?? null
+      return true
+    },
     cancel: vi.fn(),
     isAvailable: () => true,
-  }),
-}))
+    speaking,
+    source,
+  }
+  return { useSpeech: () => speech }
+})
+
+const speech = useSpeech() as unknown as { speaking: Ref<boolean>; source: Ref<object | null> }
 
 /** 按中文释义定位整张图片项（图片按钮 + 下方单词/音标） */
 function findItem(w: ReturnType<typeof mount>, alt: string) {
@@ -38,6 +57,8 @@ function findCard(w: ReturnType<typeof mount>, alt: string) {
 
 beforeEach(() => {
   speakSpy.mockClear()
+  speech.speaking.value = false
+  speech.source.value = null
 })
 
 describe('ImagePick 听音选图', () => {
@@ -120,6 +141,29 @@ describe('ImagePick 听音选图', () => {
     await item.find('.phonics-icon').trigger('click')
     expect(w.emitted('select')).toBeUndefined()
     expect(speakSpy).toHaveBeenCalledWith([{ text: 'cat' }])
+  })
+
+  it('其他位置发起朗读时不跟着加动画', async () => {
+    const w = mount(ImagePick, { props: { question, disabled: false } })
+    // 例如上方大喇叭发起朗读：这张卡片没有点过，不能跟着动
+    speech.speaking.value = true
+    speech.source.value = {}
+    await nextTick()
+    expect(w.find('.card-phonics').classes()).not.toContain('playing')
+  })
+
+  it('正在朗读的单词喇叭图标加 playing 动画，读完自动收起', async () => {
+    const w = mount(ImagePick, { props: { question, disabled: false } })
+    const item = findItem(w, '猫')!
+    await item.find('.card-phonics').trigger('click')
+
+    expect(item.find('.card-phonics').classes()).toContain('playing')
+    // 只有被点击的单词在播放，其他卡片不跟着动
+    expect(findItem(w, '狗')!.find('.card-phonics').classes()).not.toContain('playing')
+
+    speech.speaking.value = false
+    await nextTick()
+    expect(item.find('.card-phonics').classes()).not.toContain('playing')
   })
 
   it('disabled 时点击音标和喇叭图标都不朗读', async () => {

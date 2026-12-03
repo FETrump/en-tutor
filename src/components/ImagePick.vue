@@ -13,7 +13,13 @@ const speech = useSpeech()
 const options = computed(() => shuffle(props.question.options))
 const shaking = ref('')
 const correct = ref('')
+// 正在朗读的单词 + 播放归属：只有本组件发起的播放才让卡片喇叭动，
+// 避免点音标时上方大喇叭也跟着动
+const playingWord = ref('')
+const owner = {}
+const playing = computed(() => Boolean(speech.speaking?.value) && speech.source?.value === owner)
 watch(() => props.question, () => { shaking.value = ''; correct.value = '' })
+watch(playing, (on) => { if (!on) playingWord.value = '' })
 
 function choose(word: string): void {
   if (props.disabled) return
@@ -30,7 +36,7 @@ function choose(word: string): void {
 /** 点击卡片上的音标标签，只朗读该单词，不触发选中 */
 function readWord(word: string): void {
   if (props.disabled) return
-  speech.speakSequence([{ text: word }])
+  if (speech.speakSequence([{ text: word }], owner)) playingWord.value = word
 }
 </script>
 
@@ -51,6 +57,7 @@ function readWord(word: string): void {
         <span class="card-word">{{ opt.word }}</span>
         <button
           class="card-phonics"
+          :class="{ playing: playing && playingWord === opt.word }"
           aria-label="朗读单词"
           @click="readWord(opt.word)"
         >
@@ -154,6 +161,19 @@ function readWord(word: string): void {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
+}
+/* 正在朗读该单词：喇叭轻轻跳动，音标标签同步高亮 */
+.card-phonics.playing { border-color: var(--primary); }
+.card-phonics.playing .phonics-icon {
+  animation: phonics-pulse 0.7s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes phonics-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-phonics.playing .phonics-icon { animation: none; }
 }
 .card-phonics:active {
   transform: translateY(3px);

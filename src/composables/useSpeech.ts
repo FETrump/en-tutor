@@ -1,18 +1,30 @@
+import { ref, shallowRef } from 'vue'
+import type { Ref } from 'vue'
 import voiceMap from '../content/voice-map.json'
 import { useTTS } from './useTTS'
 import type { SpeechPart, TTS } from './useTTS'
 import { VOICE_ID, useVoiceSetting } from './useVoiceSetting'
 import type { VoiceGender } from './useVoiceSetting'
 
+/**
+ * 朗读发起者标识。由按钮传入自己的对象标识，界面据此只让被点击的按钮播动画；
+ * 不传表示自动朗读（如进关自动念题）。
+ */
+export type SpeechSource = object
+
 /** 朗读门面：优先播放预生成的神经语音，缺失时回退系统 TTS */
 export interface Speech {
   /** 按顺序朗读多段文本，返回 false 表示没有可读内容 */
-  speakSequence(parts: SpeechPart[]): boolean
+  speakSequence(parts: SpeechPart[], source?: SpeechSource): boolean
   /** 朗读单段文本（缺省英文） */
-  speak(text: string): boolean
+  speak(text: string, source?: SpeechSource): boolean
   /** 立刻停止音频与系统语音，用于离开关卡或切换题目 */
   cancel(): void
   isAvailable(): boolean
+  /** 是否正在朗读：播放按钮据此展示图标动画 */
+  speaking: Ref<boolean>
+  /** 当前朗读的发起者；null 表示自动朗读 */
+  source: Ref<SpeechSource | null>
 }
 
 /** 播放器最小接口，便于单测注入假实现 */
@@ -52,11 +64,39 @@ function getSharedAudio(): HTMLAudioElement | null {
   return sharedAudio
 }
 
+let speechUnlocked = false
+/**
+ * 预热系统语音：iOS 的 speechSynthesis 同样要求首次 speak() 发生在用户手势内，
+ * 否则之后的自动朗读（如进关后自动念单词）会被静默丢弃、没有声音也没有事件。
+ * 这里播一段静音占位，把手势“信任”留给整个会话；重复调用无副作用。
+ */
+export function unlockSpeech(): void {
+  if (speechUnlocked) return
+  if (typeof window === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') return
+  const synth = window.speechSynthesis
+  if (!synth) return
+  speechUnlocked = true
+  try {
+    const utter = new SpeechSynthesisUtterance(' ')
+    utter.volume = 0
+    utter.rate = 2
+    synth.speak(utter)
+    // 占位仅用于借手势解除限制：立刻清空队列，避免它停留在 speaking 状态，
+    // 导致首次真正朗读单词时先 cancel 再 speak，新语音被引擎吞掉。
+    synth.cancel()
+  } catch {
+    // 预热失败不阻断后续朗读，交给运行时回退
+    speechUnlocked = false
+  }
+}
+
 /**
  * 解锁 iOS Safari 的媒体播放权限。
  * 需要在首个 pointerdown 等用户手势中调用一次；重复调用无副作用，失败也不阻断后续播放。
+ * 音频与系统语音共用这一次手势解锁，避免单词朗读被 iOS 静音拦截。
  */
 export function unlockAudio(): void {
+  unlockSpeech()
   if (unlocked) return
   const audio = getSharedAudio()
   if (!audio) return
@@ -100,6 +140,18 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
   let playToken = 0
   let current: AudioLike | null = null
   let abortCurrent: (() => void) | null = null
+  /** 全局播放状态：组件据此让喇叭图标在朗读期间动起来 */
+  const speaking = ref(false)
+  /**
+   * 本次朗读的发起者：只有点击的那个按钮才播放动画，避免多个按钮一起动。
+   * 用 shallowRef 保留对象身份，组件才能用 === 判断“是不是我发起的”。
+   */
+  const source = shallowRef<SpeechSource | null>(null)
+
+  /** 只有当前序列才能结束播放状态，避免旧序列的迟到回调熄灭新一次的动画 */
+  function finishSpeaking(id: number): void {
+    if (id === sequenceId) speaking.value = false
+  }
 
   function resolveSrc(key: string): string | null {
     const path = map[key]
@@ -131,6 +183,8 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
     abortCurrent?.()
     abortCurrent = null
     tts.cancel()
+    speaking.value = false
+    source.value = null
   }
 
   /** 播放单个文件；正常结束返回 true，加载失败/被拦截返回 false */
@@ -186,28 +240,34 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
       }
       if (played) continue
       // 当前段音频缺失或被拦截：把本段及剩余内容交给系统语音，保证题目不会静音
-      tts.speakSequence(parts.slice(i))
+      // 系统语音没有可靠的结束事件，读完后由回调收起动画
+      if (!tts.speakSequence(parts.slice(i), () => finishSpeaking(id))) finishSpeaking(id)
       return
     }
+    finishSpeaking(id)
   }
 
-  function speakSequence(parts: SpeechPart[]): boolean {
+  function speakSequence(parts: SpeechPart[], from?: SpeechSource): boolean {
     const readable = parts.filter((p) => p.text.trim().length > 0)
     if (!readable.length) return false
     stop()
     const id = ++sequenceId
+    source.value = from ?? null
+    speaking.value = true
     void run(id, readable)
     return true
   }
 
   return {
-    speak: (text: string) => speakSequence([{ text }]),
+    speak: (text: string, from?: SpeechSource) => speakSequence([{ text }], from),
     speakSequence,
     cancel: () => {
       sequenceId++
       stop()
     },
     isAvailable: () => typeof Audio !== 'undefined' || tts.isAvailable(),
+    speaking,
+    source,
   }
 }
 

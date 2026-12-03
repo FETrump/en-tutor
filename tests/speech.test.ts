@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
-import { createSpeech } from '../src/composables/useSpeech'
+import { createSpeech, unlockSpeech } from '../src/composables/useSpeech'
 import type { AudioLike } from '../src/composables/useSpeech'
-import type { TTS } from '../src/composables/useTTS'
+import type { SpeechPart, TTS } from '../src/composables/useTTS'
 import type { VoiceGender } from '../src/composables/useVoiceSetting'
 
 /** 可手动触发 ended / error 的假播放器 */
@@ -40,7 +40,7 @@ const tick = () => new Promise((resolve) => setTimeout(resolve, 0))
 function fakeTTS() {
   return {
     speak: vi.fn(() => true),
-    speakSequence: vi.fn(() => true),
+    speakSequence: vi.fn((_parts: SpeechPart[], _onEnd?: () => void) => true),
     cancel: vi.fn(),
     isAvailable: () => true,
   } satisfies TTS
@@ -73,6 +73,39 @@ function setup(overrides: {
   })
   return { speech, audios, tts, setVoice: (next: VoiceGender) => { voice = next } }
 }
+
+describe('iOS 系统语音解锁', () => {
+  it('环境不支持时不报错，也不占用解锁机会', () => {
+    const speak = vi.fn()
+    Object.defineProperty(window, 'speechSynthesis', { value: { speak }, configurable: true })
+    expect(() => unlockSpeech()).not.toThrow()
+    expect(speak).not.toHaveBeenCalled()
+  })
+
+  it('首个用户手势内播一次静音占位并立即清空，后续自动朗读才不被 iOS 丢弃', () => {
+    const speak = vi.fn()
+    const cancel = vi.fn()
+    class FakeUtterance {
+      text: string
+      volume = 1
+      rate = 1
+      constructor(text: string) { this.text = text }
+    }
+    vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
+    Object.defineProperty(window, 'speechSynthesis', { value: { speak, cancel }, configurable: true })
+
+    unlockSpeech()
+    unlockSpeech()
+
+    expect(speak).toHaveBeenCalledTimes(1)
+    const utter = speak.mock.calls[0][0] as FakeUtterance
+    // 让孩子听不到占位音，只借这次手势完成解锁
+    expect(utter.volume).toBe(0)
+    // 占位不能留在队列里，否则首次朗读会被 cancel + speak 的竞态吞掉
+    expect(cancel).toHaveBeenCalledTimes(1)
+    vi.unstubAllGlobals()
+  })
+})
 
 describe('useSpeech 预生成音频优先', () => {
   it('按顺序播放命中的音频，上一段结束才播下一段', async () => {
@@ -127,7 +160,7 @@ describe('useSpeech 预生成音频优先', () => {
     audios[1].fail()
     await tick()
 
-    expect(tts.speakSequence).toHaveBeenCalledWith([{ text: '你好', lang: 'zh' }])
+    expect(tts.speakSequence).toHaveBeenCalledWith([{ text: '你好', lang: 'zh' }], expect.any(Function))
   })
 
   it('某段音频缺失时把该段及后续整段交给系统 TTS', async () => {
@@ -138,7 +171,7 @@ describe('useSpeech 预生成音频优先', () => {
     audios[0].finish()
     await tick()
 
-    expect(tts.speakSequence).toHaveBeenCalledWith([{ text: '你好', lang: 'zh' }])
+    expect(tts.speakSequence).toHaveBeenCalledWith([{ text: '你好', lang: 'zh' }], expect.any(Function))
   })
 
   it('新一次朗读会暂停当前音频并丢弃旧序列', async () => {
@@ -178,6 +211,79 @@ describe('useSpeech 预生成音频优先', () => {
     expect(audios[0].paused).toBe(true)
   })
 
+  it('播放状态：开始朗读置 true，音频播完恢复 false', async () => {
+    const { speech, audios } = setup()
+    expect(speech.speaking.value).toBe(false)
+
+    speech.speakSequence([{ text: 'Hi' }])
+    expect(speech.speaking.value).toBe(true)
+
+    audios[0].finish()
+    await tick()
+    expect(speech.speaking.value).toBe(false)
+  })
+
+  it('播放状态：多段朗读要等最后一段结束才恢复', async () => {
+    const { speech, audios } = setup()
+    speech.speakSequence([{ text: 'Hi' }, { text: 'Bye' }])
+
+    audios[0].finish()
+    await tick()
+    expect(speech.speaking.value).toBe(true)
+
+    audios[1].finish()
+    await tick()
+    expect(speech.speaking.value).toBe(false)
+  })
+
+  it('播放归属：只有发起朗读的按钮拿到来源，取消后清空', () => {
+    const { speech } = setup()
+    const owner = {}
+
+    speech.speakSequence([{ text: 'Hi' }], owner)
+    expect(speech.source.value).toBe(owner)
+
+    speech.cancel()
+    expect(speech.source.value).toBeNull()
+  })
+
+  it('播放归属：自动朗读没有来源，切到按钮的朗读后来源更新', () => {
+    const { speech } = setup()
+    speech.speakSequence([{ text: 'Hi' }])
+    expect(speech.source.value).toBeNull()
+
+    const owner = {}
+    speech.speakSequence([{ text: 'Bye' }], owner)
+    expect(speech.source.value).toBe(owner)
+  })
+
+  it('播放状态：cancel 立刻恢复，供按钮收起动画', () => {
+    const { speech } = setup()
+    speech.speakSequence([{ text: 'Hi' }])
+    expect(speech.speaking.value).toBe(true)
+
+    speech.cancel()
+    expect(speech.speaking.value).toBe(false)
+  })
+
+  it('播放状态：回退系统语音时由读完回调恢复', () => {
+    const { speech, tts } = setup({ map: {} })
+    speech.speakSequence([{ text: 'Hi' }])
+    expect(speech.speaking.value).toBe(true)
+
+    // 系统语音没有结束事件，由门面传入回调，读完通知门面
+    const onEnd = tts.speakSequence.mock.calls[0][1]
+    onEnd?.()
+    expect(speech.speaking.value).toBe(false)
+  })
+
+  it('播放状态：系统语音不可用时不残留播放动画', () => {
+    const { speech, tts } = setup({ map: {} })
+    tts.speakSequence.mockReturnValue(false)
+    speech.speakSequence([{ text: 'Hi' }])
+    expect(speech.speaking.value).toBe(false)
+  })
+
   it('播放被浏览器拦截时回退系统 TTS', async () => {
     const tts = fakeTTS()
     const audios: FakeAudio[] = []
@@ -195,6 +301,6 @@ describe('useSpeech 预生成音频优先', () => {
     })
     speech.speakSequence([{ text: '你好', lang: 'zh' }])
     await tick()
-    expect(tts.speakSequence).toHaveBeenCalledWith([{ text: '你好', lang: 'zh' }])
+    expect(tts.speakSequence).toHaveBeenCalledWith([{ text: '你好', lang: 'zh' }], expect.any(Function))
   })
 })

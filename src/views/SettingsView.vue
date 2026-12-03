@@ -17,7 +17,7 @@ const units = content.units as Unit[]
 const { voice, setVoice } = useVoiceSetting()
 const speech = useSpeech()
 
-/** 试听句与关卡里实际朗读的中文提示一致，家长听到的就是孩子听到的 */
+/** 引导语已不出声，试听句只用于让家长听音色，统一走系统语音 */
 const SAMPLE_TEXT = prompts.zh['letter-pick']
 
 const VOICE_OPTIONS: { value: VoiceGender; name: string; desc: string }[] = [

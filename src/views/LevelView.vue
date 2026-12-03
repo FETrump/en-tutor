@@ -33,7 +33,6 @@ const errors = ref(0)
 const burst = ref(0)
 const reward = ref(false)
 const transitioning = ref(false)
-const lastLevelId = ref<string | null>(null) // 记录上一次朗读所在关卡，同关内切换卡片不重复念引导语
 const question = computed(() => level.questions[index.value])
 
 /** 进度条按当前题号推进，给孩子“走到哪了”的直觉 */
@@ -42,15 +41,14 @@ const progressPct = computed(() =>
 )
 
 /**
- * 屏幕提示与朗读共用 prompts.json，保证「听到的」「看到的」以及生成脚本的文案完全一致。
- * 修改这里的文案后必须重跑 `npm run voice`，否则 voice-map 覆盖测试会失败。
+ * 引导语只在屏幕上显示，不朗读（已删除引导语音频）。
+ * 文案仍统一取自 prompts.json，避免组件里另写一份。
  */
 type PromptTable = Record<Question['type'], string>
-const EN_INSTRUCTIONS = prompts.en as PromptTable
 const HINTS = prompts.zh as PromptTable
 
 /**
- * 题目内容：字母题读字母，图片题只读单词。
+ * 题目内容：字母题读字母，图片题只读单词，配对题没有可读内容。
  * 图片题不预生成单词音频（后续单词会持续增加），统一交给系统语音；
  * 自动切题与手动点音标都读同一个单词，才能保证听到的是同一个音色。
  */
@@ -59,45 +57,20 @@ function contentParts(q: Question): SpeechPart[] {
   return [{ text: q.speak }]
 }
 
-/** 完整朗读：英文指令 → 中文解释 → 题目内容 */
-function speechParts(q: Question | undefined): SpeechPart[] {
-  if (!q) return []
-  return [
-    { text: EN_INSTRUCTIONS[q.type] },
-    { text: HINTS[q.type], lang: 'zh' },
-    ...contentParts(q),
-  ]
-}
-
-/**
- * 喇叭按钮只重读要学的单词/字母，不重复引导语，也不念图片题的拼读字母。
- * 配对题没有可读的字母/单词，回退到引导语，避免按钮点了没反应。
- */
-function replayParts(q: Question): SpeechPart[] {
-  if (q.type === 'match-pairs') return speechParts(q)
-  return [{ text: q.speak }]
-}
-
-const speakerParts = computed(() => (question.value ? replayParts(question.value) : []))
+const speakerParts = computed(() => (question.value ? contentParts(question.value) : []))
 
 const hintText = computed(() => (question.value ? HINTS[question.value.type] : ''))
 
-/** 引导语只在进入关卡时读一次，同关内切换卡片只读题目内容 */
+/** 进关与切题都只读题目内容；引导语只在屏幕上显示 */
 function speakCurrent(): void {
   const q = question.value
   if (!q) return
-  const isNewLevel = lastLevelId.value !== level.id
-  lastLevelId.value = level.id
-  speech.speakSequence(isNewLevel ? speechParts(q) : contentParts(q))
+  const parts = contentParts(q)
+  // 配对题没有可读内容，不发空朗读
+  if (parts.length) speech.speakSequence(parts)
 }
 
-/** 答错后的重听只读题目内容，反复念“听一听…”会变成噪音 */
-function speakContent(): void {
-  const q = question.value
-  if (q) speech.speakSequence(contentParts(q))
-}
-
-// 进入关卡自动朗读一次完整引导语；后续切题由 advance() 调 speakCurrent()
+// 进入关卡自动朗读当前题内容（字母/单词）；后续切题由 advance() 调 speakCurrent()
 onMounted(speakCurrent)
 
 /** 选项题（选字母/选图）通用：答对推进，答错只计数并重播（不惩罚） */
@@ -140,8 +113,8 @@ function advance(): void {
 function mistake(): void {
   errors.value++
   audio.playWrong()
-  // 再次朗读当前题内容，引导重试
-  window.setTimeout(speakContent, 300)
+  // 答错也只重读当前题内容，引导重试
+  window.setTimeout(speakCurrent, 300)
 }
 
 function finish(): void {
@@ -166,7 +139,7 @@ onUnmounted(() => speech.cancel())
 
     <div class="question-area">
       <div class="prompt-card">
-        <SpeakerButton :parts="speakerParts" />
+        <SpeakerButton v-if="speakerParts.length" :parts="speakerParts" />
         <p class="q-hint">{{ hintText }}</p>
       </div>
 

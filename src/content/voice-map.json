@@ -11,10 +11,7 @@
   "en:J": "voice/8c2e2dffef27.mp3",
   "en:K": "voice/c1002c4eeee5.mp3",
   "en:L": "voice/80789ef121ff.mp3",
-  "en:Listen and choose the letter": "voice/a0fe0ecb990e.mp3",
-  "en:Listen and choose the picture": "voice/1c38bb3e26e9.mp3",
   "en:M": "voice/7a94573babec.mp3",
-  "en:Match the pairs": "voice/865bcf6127e8.mp3",
   "en:N": "voice/b0f44ca1fe89.mp3",
   "en:O": "voice/1d92f0667645.mp3",
   "en:P": "voice/42bc84bf815f.mp3",
@@ -30,11 +27,5 @@
   "en:Z": "voice/3bf670dd5878.mp3",
   "en:q": "voice/3d4f793e85af.mp3",
   "en:s": "voice/77fd28f8f577.mp3",
-  "en:u": "voice/1b448ef402e4.mp3",
-  "zh:xiaoyi:先点左边，再点右边，帮字母找到好朋友": "voice/af8523012a5c.mp3",
-  "zh:xiaoyi:听一听，选出正确的图片": "voice/b213c4b30598.mp3",
-  "zh:xiaoyi:听一听，选出正确的字母": "voice/638de594d932.mp3",
-  "zh:yunxi:先点左边，再点右边，帮字母找到好朋友": "voice/296f15c7f2eb.mp3",
-  "zh:yunxi:听一听，选出正确的图片": "voice/696641f4ec81.mp3",
-  "zh:yunxi:听一听，选出正确的字母": "voice/5a18cfdace1e.mp3"
+  "en:u": "voice/1b448ef402e4.mp3"
 }

@@ -24,8 +24,9 @@ export interface TTS {
   /**
    * 按顺序朗读多段文本（如英文指令 + 中文解释 + 题目内容）。
    * 每段等上一段结束再发，避免部分引擎在队列中切换音色时沿用上一段的声音。
+   * @param onEnd 全部读完后回调，供播放按钮收起「正在播放」动画
    */
-  speakSequence(parts: SpeechPart[]): boolean
+  speakSequence(parts: SpeechPart[], onEnd?: () => void): boolean
   /** 立刻停止当前朗读并丢弃排队中的片段，用于音频与系统语音互相接管 */
   cancel(): void
   isAvailable(): boolean
@@ -152,7 +153,7 @@ export function createTTS(synth: SpeechSynthesis | null): TTS {
   /** 序列自增标记：新序列开始后，旧序列迟到的 onend 必须失效，否则会叠音 */
   let sequenceId = 0
 
-  function speakSequence(parts: SpeechPart[]): boolean {
+  function speakSequence(parts: SpeechPart[], onEnd?: () => void): boolean {
     if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return false
     const readable = parts.filter((p) => p.text.trim().length > 0)
     if (!readable.length) return false
@@ -162,7 +163,11 @@ export function createTTS(synth: SpeechSynthesis | null): TTS {
 
     function speakAt(index: number): void {
       // 序列已被新朗读取代，丢弃剩余片段
-      if (id !== sequenceId || index >= readable.length) return
+      if (id !== sequenceId) return
+      if (index >= readable.length) {
+        onEnd?.()
+        return
+      }
       const part = readable[index]
       const lang = part.lang ?? 'en'
       // 单字母补句点只用于英文，中文片段保持原样

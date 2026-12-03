@@ -2,7 +2,8 @@
 
 运行前需安装依赖：`pip install edge-tts`
 生成阶段需要联网一次，产物写入 public/voice/，之后运行时完全离线。
-修改 prompts.json 或字母题的 speak 后必须重跑：`npm run voice`。
+引导语只在屏幕上显示、不再朗读，因此只预生成字母题的内容音频。
+修改字母题的 speak 后必须重跑：`npm run voice`。
 """
 
 from __future__ import annotations
@@ -44,9 +45,9 @@ def collect_entries() -> list[tuple[str, str, str, str]]:
 
     键规则与 useSpeech 保持一致：英文 `en:<文本>`，中文 `zh:<音色>:<文本>`。
     同一文本只生成一次，避免重复文件。
+    引导语（英文指令与中文解释）不朗读，因此不生成对应音频。
     """
     content = load_json(CONTENT_DIR / "units.json")
-    prompts = load_json(CONTENT_DIR / "prompts.json")
     entries: list[tuple[str, str, str, str]] = []
     seen: set[str] = set()
 
@@ -55,13 +56,6 @@ def collect_entries() -> list[tuple[str, str, str, str]]:
             return
         seen.add(key)
         entries.append((key, text, voice, rate))
-
-    # 教师指令与中文解释
-    for text in prompts["en"].values():
-        add(f"en:{text}", text, EN_VOICE, EN_RATE)
-    for text in prompts["zh"].values():
-        for voice_id, voice_name in ZH_VOICES.items():
-            add(f"zh:{voice_id}:{text}", text, voice_name, ZH_RATE)
 
     # 题目内容只预生成字母题的单字母；图片题单词统一走系统语音，
     # 这样新增单词不必重跑脚本，也能保证自动切题与手动点音标是同一个音色。

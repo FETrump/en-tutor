@@ -102,30 +102,22 @@ describe('LevelView 答题流程', () => {
     expect(w.find('.q-counter').text()).toBe('2 / 4')
   })
 
-  it('U2 听音选图：朗读先念英文指令、中文解释，再念单词', async () => {
+  it('U2 听音选图：进关只朗读单词，不念引导语', async () => {
     await mountLevel('u2l1')
-    expect(speakSpy).toHaveBeenCalledWith([
-      { text: 'Listen and choose the picture' },
-      { text: '听一听，选出正确的图片', lang: 'zh' },
-      { text: 'cat' },
-    ])
+    expect(speakSpy).toHaveBeenCalledWith([{ text: 'cat' }])
   })
 
-  it('字母题：朗读英文指令、中文解释和字母', async () => {
+  it('字母题：进关只朗读字母，不念引导语', async () => {
     await mountLevel('u1l1')
-    expect(speakSpy).toHaveBeenCalledWith([
-      { text: 'Listen and choose the letter' },
-      { text: '听一听，选出正确的字母', lang: 'zh' },
-      { text: 'A' },
-    ])
+    expect(speakSpy).toHaveBeenCalledWith([{ text: 'A' }])
   })
 
-  it('配对题：朗读英文指令和屏幕上的同一句中文提示', async () => {
-    await mountLevel('u1l6')
-    expect(speakSpy).toHaveBeenCalledWith([
-      { text: 'Match the pairs' },
-      { text: '先点左边，再点右边，帮字母找到好朋友', lang: 'zh' },
-    ])
+  it('配对题：没有可读内容，进关不朗读，也不显示喇叭按钮', async () => {
+    const w = await mountLevel('u1l6')
+    expect(speakSpy).not.toHaveBeenCalled()
+    expect(w.find('.speaker-btn').exists()).toBe(false)
+    // 屏幕提示仍在，引导语只是不再朗读
+    expect(w.find('.q-hint').text()).toContain('帮字母找到好朋友')
   })
 
   it('答错后只重读题目内容，不重复指令', async () => {
@@ -137,7 +129,7 @@ describe('LevelView 答题流程', () => {
     expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'A' }])
   })
 
-  it('同一关卡切到下一题时只读题目内容，不再重复引导语', async () => {
+  it('同一关卡切到下一题时只读题目内容', async () => {
     const w = await mountLevel('u1l1')
     speakSpy.mockClear()
     await w.findAll('.option-card').find((b) => b.text() === 'A')!.trigger('click')
@@ -148,7 +140,7 @@ describe('LevelView 答题流程', () => {
     expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'B' }])
   })
 
-  it('U2 切到下一张卡片时只读题目内容，不再重复引导语', async () => {
+  it('U2 切到下一张卡片时只读单词', async () => {
     const w = await mountLevel('u2l1')
     speakSpy.mockClear()
     await findImage(w, '猫').trigger('click')
@@ -161,28 +153,18 @@ describe('LevelView 答题流程', () => {
     expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'dog' }])
   })
 
-  it('点喇叭「再听一遍」只重读题目内容，不重复引导语', async () => {
+  it('点喇叭「再听一遍」重读题目内容', async () => {
     const w = await mountLevel('u1l1')
     speakSpy.mockClear()
     await w.find('.speaker-btn').trigger('click')
-    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'A' }])
+    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'A' }], expect.any(Object))
   })
 
-  it('U2 点喇叭只重读单词，不念拼读字母和引导语', async () => {
+  it('U2 点喇叭只重读单词，不念拼读字母', async () => {
     const w = await mountLevel('u2l1')
     speakSpy.mockClear()
     await w.find('.speaker-btn').trigger('click')
-    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'cat' }])
-  })
-
-  it('配对题点喇叭仍重读引导语（没有题目单词可读）', async () => {
-    const w = await mountLevel('u1l6')
-    speakSpy.mockClear()
-    await w.find('.speaker-btn').trigger('click')
-    expect(speakSpy).toHaveBeenLastCalledWith([
-      { text: 'Match the pairs' },
-      { text: '先点左边，再点右边，帮字母找到好朋友', lang: 'zh' },
-    ])
+    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'cat' }], expect.any(Object))
   })
 
   it('U2 选错图片不推进、不写进度，可重试', async () => {

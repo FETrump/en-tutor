@@ -242,6 +242,32 @@ describe('useTTS', () => {
     expect(utterances(synth).map((u) => u.text)).toEqual(['A.', 'C.'])
   })
 
+  it('全部读完才回调 onEnd，供播放按钮收起动画', () => {
+    const synth = makeSynth()
+    const onEnd = vi.fn()
+    createTTS(synth as unknown as SpeechSynthesis).speakSequence(
+      [{ text: 'A' }, { text: 'B' }],
+      onEnd,
+    )
+    expect(onEnd).not.toHaveBeenCalled()
+
+    finish(synth, 0)
+    expect(onEnd).not.toHaveBeenCalled()
+
+    finish(synth, 1)
+    expect(onEnd).toHaveBeenCalledTimes(1)
+  })
+
+  it('序列被 cancel 或取代后不回调 onEnd', () => {
+    const synth = makeSynth()
+    const tts = createTTS(synth as unknown as SpeechSynthesis)
+    const onEnd = vi.fn()
+    tts.speakSequence([{ text: 'A' }, { text: 'B' }], onEnd)
+    tts.cancel()
+    finish(synth, 0)
+    expect(onEnd).not.toHaveBeenCalled()
+  })
+
   it('cancel 停止朗读并让旧序列不再继续', () => {
     const synth = makeSynth()
     const tts = createTTS(synth as unknown as SpeechSynthesis)
