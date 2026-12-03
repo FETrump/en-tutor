@@ -17,6 +17,11 @@ function open(levelId: string): void {
   router.push(`/level/${levelId}`)
 }
 
+/** 图标以 / 开头视为本地图片，其余按短文本渲染 */
+function iconIsImage(icon?: string): boolean {
+  return !!icon && icon.startsWith('/')
+}
+
 /**
  * 蜿蜒小路：横向位置用正弦错位，纵向按关卡序号均分容器高度。
  * 节点与 SVG 路线共用这两个函数，保证线和圆钮永远对齐。
@@ -77,7 +82,17 @@ function trailPath(total: number): string {
       :class="{ planned: unit.status === 'planned' }"
     >
       <div class="unit-head">
-        <span class="unit-dot" :style="{ background: unit.color }"></span>
+        <span v-if="unit.icon" class="unit-badge" :style="{ '--unit': unit.color }">
+          <img
+            v-if="iconIsImage(unit.icon)"
+            class="unit-badge-img"
+            :src="unit.icon"
+            alt=""
+            draggable="false"
+          />
+          <span v-else class="unit-badge-text" aria-hidden="true">{{ unit.icon.slice(0, 2) }}</span>
+        </span>
+        <span v-else class="unit-dot" :style="{ background: unit.color }"></span>
         <div class="unit-meta">
           <h2>{{ unit.title }}</h2>
           <p>{{ unit.status === 'planned' ? '敬请期待' : unit.subtitle }}</p>
@@ -101,6 +116,8 @@ function trailPath(total: number): string {
           :style="{ '--x': nodeX(i), '--p': nodeTop(i, unit.levels.length) }"
           :level-id="lvl.id"
           :title="lvl.title"
+          :icon="lvl.icon"
+          :unit-color="unit.color"
           :stars="progress.getStars(lvl.id)"
           :unlocked="progress.isUnlocked(lvl.id)"
           @open="open"
@@ -174,7 +191,31 @@ function trailPath(total: number): string {
 }
 .unit-card.planned { opacity: 0.72; }
 .unit-head { display: flex; align-items: center; gap: 16px; }
-/* 单元标记：从色点升级为带高光的圆角徽章 */
+/* 单元标记：有图标时用彩色徽章 + 白色内圈，planned 单元保留色点 */
+.unit-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--unit);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--unit) 62%, #ffffff) 0%,
+    var(--unit) 100%
+  );
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.14), 0 3px 0 rgba(0, 0, 0, 0.08);
+}
+.unit-badge-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 50%;
+  padding: 2px;
+}
+.unit-badge-text { font-size: 24px; font-weight: 900; color: #ffffff; }
 .unit-dot {
   width: 42px;
   height: 42px;
