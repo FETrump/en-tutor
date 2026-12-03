@@ -1,0 +1,65 @@
+import { describe, it, expect, afterEach, vi } from 'vitest'
+import { mount } from '@vue/test-utils'
+import LevelNode from '../src/components/LevelNode.vue'
+
+const base = {
+  levelId: 'u1l1',
+  title: 'A – E',
+  icon: 'A',
+  unitColor: '#FFC93C',
+  stars: 0,
+  unlocked: true,
+}
+
+afterEach(() => {
+  vi.useRealTimers()
+})
+
+describe('LevelNode 图标与状态', () => {
+  it('文本图标渲染为最多 2 个字符的大字', () => {
+    const w = mount(LevelNode, { props: { ...base, icon: 'Abc' } })
+    expect(w.find('.node-text').text()).toBe('Ab')
+    expect(w.find('img').exists()).toBe(false)
+  })
+
+  it('图片图标渲染 img 且 alt 为空（标题已提供语义）', () => {
+    const w = mount(LevelNode, { props: { ...base, icon: '/emoji/cat.svg' } })
+    const img = w.find('img')
+    expect(img.attributes('src')).toBe('/emoji/cat.svg')
+    expect(img.attributes('alt')).toBe('')
+  })
+
+  it('未解锁时图标仍显示，并带小锁徽章', () => {
+    const w = mount(LevelNode, { props: { ...base, unlocked: false } })
+    expect(w.find('.node-icon').exists()).toBe(true)
+    expect(w.find('.lock-badge').exists()).toBe(true)
+    expect(w.find('.node').classes()).toContain('locked')
+  })
+
+  it('已通关显示对勾徽章与对应星数', () => {
+    const w = mount(LevelNode, { props: { ...base, stars: 2 } })
+    expect(w.find('.tick-badge').exists()).toBe(true)
+    expect(w.findAll('.badge-star.on')).toHaveLength(2)
+    expect(w.find('.lock-badge').exists()).toBe(false)
+  })
+
+  it('节点写入单元色 CSS 变量', () => {
+    const w = mount(LevelNode, { props: base })
+    expect(w.find('.node').attributes('style')).toContain('--unit')
+  })
+
+  it('解锁关卡点击发出 open，锁定关卡不发出并轻晃后复位', async () => {
+    vi.useFakeTimers()
+    const unlocked = mount(LevelNode, { props: base })
+    await unlocked.find('.node').trigger('click')
+    expect(unlocked.emitted('open')).toEqual([['u1l1']])
+
+    const locked = mount(LevelNode, { props: { ...base, unlocked: false } })
+    await locked.find('.node').trigger('click')
+    expect(locked.emitted('open')).toBeUndefined()
+    expect(locked.find('.node').classes()).toContain('shake')
+    vi.advanceTimersByTime(500)
+    await locked.vm.$nextTick()
+    expect(locked.find('.node').classes()).not.toContain('shake')
+  })
+})

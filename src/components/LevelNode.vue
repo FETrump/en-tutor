@@ -1,10 +1,42 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, shallowRef } from 'vue'
 
-/** 关卡地图节点：绿色 3D 圆钮，完成显示对勾与星数，锁定显示锁 */
-const props = defineProps<{ levelId: string; title: string; stars: number; unlocked: boolean }>()
+/**
+ * 关卡地图节点：单元色 3D 糖果钮，中间显示关卡图标。
+ * 未解锁时图标灰调并带小锁徽章；已通关显示对勾与星数。
+ */
+const props = defineProps<{
+  levelId: string
+  title: string
+  /** /emoji/*.svg 本地图片，或 "A"、"Aa" 这类短文本 */
+  icon: string
+  /** 所属单元主色，驱动节点渐变与光圈 */
+  unitColor: string
+  stars: number
+  unlocked: boolean
+}>()
 const emit = defineEmits<{ open: [levelId: string] }>()
-const shaking = ref(false)
+const shaking = shallowRef(false)
+
+/** 以 / 开头视为图片路径，其余按短文本图标渲染 */
+const isImageIcon = computed(() => props.icon.startsWith('/'))
+const iconText = computed(() => props.icon.slice(0, 2))
+
+/**
+ * 浅色单元底下白色文字对比度不足，改用深色字。
+ * 用 sRGB 感知亮度判断，阈值 186 覆盖黄色、浅绿等主色。
+ */
+const iconInk = computed(() => (isLightColor(props.unitColor) ? '#3c3c3c' : '#ffffff'))
+
+function isLightColor(hex: string): boolean {
+  const match = /^#?([0-9a-f]{6})$/i.exec(hex)
+  if (!match) return false
+  const value = Number.parseInt(match[1], 16)
+  const r = (value >> 16) & 0xff
+  const g = (value >> 8) & 0xff
+  const b = value & 0xff
+  return 0.299 * r + 0.587 * g + 0.114 * b > 186
+}
 
 function tap(): void {
   if (props.unlocked) {
@@ -22,17 +54,25 @@ function tap(): void {
     <button
       class="node"
       :class="{ done: stars > 0, locked: !unlocked, next: unlocked && stars === 0, shake: shaking }"
+      :style="{ '--unit': unitColor, '--icon-ink': iconInk }"
       :aria-label="unlocked ? title : `${title}（未解锁）`"
       @click="tap"
     >
-      <svg v-if="!unlocked" class="ico lock" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-        <rect x="5" y="10" width="14" height="10" rx="3.5" fill="currentColor" />
-      </svg>
-      <svg v-else-if="stars > 0" class="ico tick" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <span v-else class="node-go">GO</span>
+      <span class="node-icon" :class="{ 'image-icon': isImageIcon }">
+        <img v-if="isImageIcon" class="node-img" :src="icon" alt="" draggable="false" />
+        <span v-else class="node-text" aria-hidden="true">{{ iconText }}</span>
+      </span>
+      <span v-if="!unlocked" class="corner-badge lock-badge" aria-hidden="true">
+        <svg class="lock-ico" viewBox="0 0 24 24">
+          <path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <rect x="5.5" y="10" width="13" height="9.5" rx="3" fill="currentColor" />
+        </svg>
+      </span>
+      <span v-else-if="stars > 0" class="corner-badge tick-badge" aria-hidden="true">
+        <svg class="tick-ico" viewBox="0 0 24 24">
+          <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
       <span v-if="stars > 0" class="badge" :aria-label="`${stars} 星`">
         <svg
           v-for="s in 3"
@@ -63,39 +103,76 @@ function tap(): void {
   z-index: 1;
 }
 .node {
+  /* 单元色由 HomeView 传入；缺省回落到主色，保证组件单独挂载也能渲染 */
+  --unit: var(--primary);
+  --icon-ink: #ffffff;
   position: relative;
   width: var(--node);
   height: var(--node);
   border: none;
   border-radius: 50%;
-  /* 顶部高光 + 主体渐变，比纯色更有糖果质感 */
-  background: linear-gradient(180deg, #7ce82a 0%, var(--primary) 58%, #4fc400 100%);
-  color: #fff;
+  /* 底部加深、顶部提亮形成糖果感；旧内核不支持 color-mix 时退回单元纯色 */
+  background: var(--unit);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--unit) 55%, #ffffff) 0%,
+    var(--unit) 58%,
+    color-mix(in srgb, var(--unit) 76%, #000000) 100%
+  );
+  color: var(--icon-ink);
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 7px 0 var(--primary-dark), inset 0 3px 0 rgba(255, 255, 255, 0.5),
+  box-shadow:
+    0 7px 0 color-mix(in srgb, var(--unit) 70%, #000000),
+    inset 0 3px 0 rgba(255, 255, 255, 0.45),
     inset 0 -6px 0 rgba(0, 0, 0, 0.08);
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
+.node:focus-visible { outline: 4px solid var(--blue); outline-offset: 4px; }
 .node:active {
   transform: translateY(5px);
-  box-shadow: 0 2px 0 var(--primary-dark), inset 0 3px 0 rgba(255, 255, 255, 0.5),
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--unit) 70%, #000000),
+    inset 0 3px 0 rgba(255, 255, 255, 0.45),
     inset 0 -6px 0 rgba(0, 0, 0, 0.08);
 }
-.node.locked {
-  background: linear-gradient(180deg, #f2f2f2 0%, #e8e8e8 100%);
-  color: #b6b6b6;
-  box-shadow: 0 7px 0 #d2d2d2, inset 0 3px 0 rgba(255, 255, 255, 0.7);
+/* 图片图标垫白色内圈，彩色 Twemoji 与单元色不打架 */
+.node-icon {
+  width: 66%;
+  height: 66%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
 }
-.node.locked:active { box-shadow: 0 2px 0 #d2d2d2, inset 0 3px 0 rgba(255, 255, 255, 0.7); }
+.node-icon.image-icon {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.07);
+}
+.node-img { width: 74%; height: 74%; object-fit: contain; }
+.node-text {
+  font-size: calc(var(--node) * 0.34);
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+/* 未解锁：节点灰调，图标仍可见 */
+.node.locked {
+  background: linear-gradient(180deg, #f6f6f6 0%, #e7e7e7 100%);
+  color: #9d9d9d;
+  box-shadow: 0 7px 0 #d2d2d2, inset 0 3px 0 rgba(255, 255, 255, 0.8);
+}
+.node.locked:active { box-shadow: 0 2px 0 #d2d2d2, inset 0 3px 0 rgba(255, 255, 255, 0.8); }
+.node.locked .node-icon { filter: grayscale(1); opacity: 0.5; }
+.node.locked .node-text { text-shadow: none; }
 /* 当前可玩关卡：向外扩散的呼吸光圈，引导孩子点下一关 */
 .node.next::after {
   content: '';
   position: absolute;
   inset: -9px;
   border-radius: 50%;
-  border: 4px solid var(--primary);
+  border: 4px solid var(--unit);
   animation: node-pulse 1.9s ease-out infinite;
   pointer-events: none;
 }
@@ -104,11 +181,34 @@ function tap(): void {
   70% { transform: scale(1.22); opacity: 0; }
   100% { transform: scale(1.22); opacity: 0; }
 }
-/* 图标与字号跟随节点直径，手机档自动等比缩小 */
-.node-go { font-size: calc(var(--node) * 0.24); font-weight: 900; letter-spacing: 1px; }
-.ico { width: calc(var(--node) * 0.44); height: calc(var(--node) * 0.44); }
-.ico.lock { width: calc(var(--node) * 0.35); height: calc(var(--node) * 0.35); }
-/* 星数徽章：三颗小星星，未获得的留灰，收集感更强 */
+/* 角标：未解锁小锁 / 通关对勾 */
+.corner-badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(var(--node) * 0.3);
+  height: calc(var(--node) * 0.3);
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 0 2px 0 var(--border);
+}
+.lock-badge {
+  top: calc(var(--node) * -0.06);
+  right: calc(var(--node) * -0.06);
+  color: #a3a3a3;
+}
+.tick-badge {
+  right: calc(var(--node) * -0.02);
+  bottom: calc(var(--node) * -0.04);
+  background: var(--primary);
+  border-color: var(--primary-dark);
+  color: #ffffff;
+  box-shadow: 0 2px 0 var(--primary-dark);
+}
+.lock-ico { width: 56%; height: 56%; }
+.tick-ico { width: 62%; height: 62%; }
+/* 星数徽章：三颗小星星，未获得的留灰 */
 .badge {
   position: absolute;
   top: -13px;
@@ -133,5 +233,10 @@ function tap(): void {
   font-weight: 800;
   color: var(--ink-soft);
   white-space: nowrap;
+}
+/* 锁定关卡标题同步淡化，但保持可读 */
+.node.locked + .node-title {
+  color: #a8a8a8;
+  background: rgba(255, 255, 255, 0.6);
 }
 </style>
