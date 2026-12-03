@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef } from 'vue'
+import { assetURL } from '../utils/asset'
 
 /**
  * 关卡地图节点：单元色 3D 糖果钮，中间显示关卡图标。
@@ -20,6 +21,7 @@ const shaking = shallowRef(false)
 
 /** 以 / 开头视为图片路径，其余按短文本图标渲染 */
 const isImageIcon = computed(() => props.icon.startsWith('/'))
+const iconSrc = computed(() => (isImageIcon.value ? assetURL(props.icon) : ''))
 const iconText = computed(() => props.icon.slice(0, 2))
 
 /**
@@ -59,7 +61,7 @@ function tap(): void {
       @click="tap"
     >
       <span class="node-icon" :class="{ 'image-icon': isImageIcon }">
-        <img v-if="isImageIcon" class="node-img" :src="icon" alt="" draggable="false" />
+        <img v-if="isImageIcon" class="node-img" :src="iconSrc" alt="" draggable="false" />
         <span v-else class="node-text" aria-hidden="true">{{ iconText }}</span>
       </span>
       <span v-if="!unlocked" class="corner-badge lock-badge" aria-hidden="true">

@@ -3,18 +3,11 @@ import { computed, ref, watch } from 'vue'
 import type { ImagePickQuestion } from '../types/content'
 import { shuffle } from '../utils/shuffle'
 import { useSpeech } from '../composables/useSpeech'
+import { assetURL } from '../utils/asset'
 
 const props = defineProps<{ question: ImagePickQuestion; disabled: boolean }>()
 const emit = defineEmits<{ select: [word: string] }>()
 const speech = useSpeech()
-
-/**
- * 解析 public 素材路径：数据里存 /emoji/x.svg，构建时 BASE_URL 为相对前缀，
- * 这样部署到子路径（如 /en-tutor/）也能正确加载图片。
- */
-function assetURL(src: string): string {
-  return `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`
-}
 
 // 卡片每次进题重新打乱，避免孩子记住位置
 const options = computed(() => shuffle(props.question.options))

@@ -13,6 +13,7 @@ const base = {
 
 afterEach(() => {
   vi.useRealTimers()
+  vi.unstubAllEnvs()
 })
 
 describe('LevelNode 图标与状态', () => {
@@ -27,6 +28,12 @@ describe('LevelNode 图标与状态', () => {
     const img = w.find('img')
     expect(img.attributes('src')).toBe('/emoji/cat.svg')
     expect(img.attributes('alt')).toBe('')
+  })
+
+  it('图片图标按 BASE_URL 拼接，子路径部署不显示破图', () => {
+    vi.stubEnv('BASE_URL', '/en-tutor/')
+    const w = mount(LevelNode, { props: { ...base, icon: '/emoji/cat.svg' } })
+    expect(w.find('img').attributes('src')).toBe('/en-tutor/emoji/cat.svg')
   })
 
   it('未解锁时图标仍显示，并带小锁徽章', () => {

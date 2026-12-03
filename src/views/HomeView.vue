@@ -5,6 +5,7 @@ import type { Unit } from '../types/content'
 import { useProgress } from '../composables/useProgress'
 import SceneBackground from '../components/SceneBackground.vue'
 import LevelNode from '../components/LevelNode.vue'
+import { assetURL } from '../utils/asset'
 
 const router = useRouter()
 const progress = useProgress()
@@ -86,7 +87,7 @@ function trailPath(total: number): string {
           <img
             v-if="iconIsImage(unit.icon)"
             class="unit-badge-img"
-            :src="unit.icon"
+            :src="assetURL(unit.icon)"
             alt=""
             draggable="false"
           />

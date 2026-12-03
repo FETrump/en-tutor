@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import HomeView from '../src/views/HomeView.vue'
@@ -19,14 +19,22 @@ describe('主页关卡地图', () => {
     window.localStorage.clear()
   })
 
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
   it('单元头部显示本地图标，关卡节点显示图标与单元色', async () => {
+    vi.stubEnv('BASE_URL', '/en-tutor/')
     const router = makeRouter()
     await router.push('/')
     await router.isReady()
     const w = mount(HomeView, { global: { plugins: [router] } })
 
     const badges = w.findAll('.unit-badge img')
-    expect(badges.map((b) => b.attributes('src'))).toEqual(['/emoji/abc.svg', '/emoji/cat.svg'])
+    expect(badges.map((b) => b.attributes('src'))).toEqual([
+      '/en-tutor/emoji/abc.svg',
+      '/en-tutor/emoji/cat.svg',
+    ])
     expect(badges[0].attributes('alt')).toBe('')
 
     const firstNode = w.find('.node')
@@ -34,6 +42,6 @@ describe('主页关卡地图', () => {
     expect(firstNode.attributes('style')).toContain('--unit')
 
     const animalNode = w.find('.node[aria-label^="动物 1"]')
-    expect(animalNode.find('img').attributes('src')).toBe('/emoji/cat.svg')
+    expect(animalNode.find('img').attributes('src')).toBe('/en-tutor/emoji/cat.svg')
   })
 })
