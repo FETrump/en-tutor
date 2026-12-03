@@ -20,6 +20,8 @@ export interface ImagePickOption {
   src: string
   /** 中文释义，用于无障碍朗读与测试定位 */
   alt: string
+  /** 国际音标（不含首尾斜杠），如 "kæt"；界面渲染为 /kæt/ */
+  phonetic: string
 }
 
 /** 听音选图题：朗读 speak（可先念首字母 phonics），从 4 张图中点选 */

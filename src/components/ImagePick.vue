@@ -36,23 +36,25 @@ function readWord(word: string): void {
 
 <template>
   <div class="image-grid">
-    <button
-      v-for="opt in options"
-      :key="opt.word"
-      class="image-card"
-      :class="{ shake: shaking === opt.word, correct: correct === opt.word }"
-      @click="choose(opt.word)"
-    >
-      <!-- alt 用中文释义：不显示英文，避免靠认字代替听音 -->
-      <img :src="assetURL(opt.src)" :alt="opt.alt" draggable="false" />
-      <span v-if="correct === opt.word" class="check">✓</span>
+    <div v-for="opt in options" :key="opt.word" class="image-item">
+      <button
+        class="image-card"
+        :class="{ shake: shaking === opt.word, correct: correct === opt.word }"
+        @click="choose(opt.word)"
+      >
+        <!-- alt 用中文释义：不显示英文，避免靠认字代替听音 -->
+        <img :src="assetURL(opt.src)" :alt="opt.alt" draggable="false" />
+        <span v-if="correct === opt.word" class="check">✓</span>
+      </button>
+      <!-- 单词位于图片卡片外；音标+喇叭再单独一行，形成 图片/单词/音标+播放 的垂直层次 -->
       <div class="card-label">
         <span class="card-word">{{ opt.word }}</span>
         <button
           class="card-phonics"
           aria-label="朗读单词"
-          @click.stop="readWord(opt.word)"
+          @click="readWord(opt.word)"
         >
+          <span class="card-phonetic">/{{ opt.phonetic }}/</span>
           <svg class="phonics-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 9.5v5a1.5 1.5 0 0 0 1.5 1.5H8l4.6 3.6a1 1 0 0 0 1.6-.8V5.2a1 1 0 0 0-1.6-.8L8 8H5.5A1.5 1.5 0 0 0 4 9.5z" fill="currentColor" />
             <path d="M16.2 8.4a5 5 0 0 1 0 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -60,15 +62,23 @@ function readWord(word: string): void {
           </svg>
         </button>
       </div>
-    </button>
+    </div>
   </div>
 </template>
 
 <style scoped>
+.image-item {
+  /* 图片、单词、音标+喇叭纵向排列 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.2vw, 10px);
+  min-width: 0;
+}
 .image-card {
   position: relative;
-  /* 卡片高度跟随图片与下方文字自适应，手机档自动收紧 */
-  min-height: calc(var(--img-size) + 90px);
+  /* 图片卡片只承载图片，文字放到卡片外，避免单词挤压图片 */
+  width: 100%;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
@@ -78,10 +88,8 @@ function readWord(word: string): void {
   transition: transform 0.08s ease, box-shadow 0.08s ease,
     border-color 0.15s ease, background 0.15s ease;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  gap: clamp(8px, 1.5vw, 12px);
+  justify-content: center;
 }
 .image-card:active { transform: translateY(4px); box-shadow: none; }
 .image-card.correct {
@@ -101,19 +109,20 @@ function readWord(word: string): void {
   color: var(--primary);
   pointer-events: none;
 }
-/* 单词与音标排列在图片下方，不覆盖图片 */
+/* 单词在图片卡片下方，音标+喇叭再单独一行 */
 .card-label {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  justify-content: center;
+  gap: clamp(4px, 0.8vw, 6px);
   width: 100%;
 }
 .card-word {
+  max-width: 100%;
   font-size: clamp(16px, 2vw, 20px);
   font-weight: 900;
   color: var(--ink);
-  pointer-events: auto;
+  overflow-wrap: anywhere;
   user-select: none;
 }
 .card-phonics {
@@ -121,18 +130,25 @@ function readWord(word: string): void {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   min-width: 44px;
   min-height: 44px;
+  padding: 4px 10px;
   border-radius: 10px;
   border: 2px solid var(--border);
   background: #fff;
   color: var(--primary);
-  font-size: clamp(18px, 2.2vw, 24px);
-  font-weight: 900;
   cursor: pointer;
-  pointer-events: auto;
   box-shadow: 0 3px 0 var(--border);
   transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
+}
+/* 音标含 IPA 扩展字符，显式给一套覆盖较全的字体栈，避免设备回退成方框 */
+.card-phonetic {
+  font-family: "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 .phonics-icon {
   width: 16px;

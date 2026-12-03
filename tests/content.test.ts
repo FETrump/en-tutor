@@ -90,6 +90,12 @@ describe('U2 听音选图数据校验', () => {
       expect(q.speak.length).toBeGreaterThan(0)
       expect(typeof q.phonics).toBe('string')
       expect((q.phonics ?? '').length).toBeGreaterThan(0)
+      q.options.forEach((o) => {
+        // 每个图片选项都要有完整音标，界面上显示为 /.../ 而不是首字母
+        expect(typeof o.phonetic, `${o.word} 缺少音标`).toBe('string')
+        expect(o.phonetic.length, `${o.word} 音标过短`).toBeGreaterThan(1)
+        expect(o.phonetic, `${o.word} 音标不应等于首字母`).not.toBe(o.word.charAt(0).toUpperCase())
+      })
     })
   })
 
