@@ -36,6 +36,8 @@ export type Question = LetterPickQuestion | MatchPairsQuestion | ImagePickQuesti
 export interface Level {
   id: string
   title: string
+  /** 关卡图标：/emoji/xxx.svg 本地图片，或 "A"、"Aa" 这类最多 2 字符的短文本 */
+  icon: string
   questions: Question[]
 }
 
@@ -46,6 +48,8 @@ export interface Unit {
   title: string
   subtitle: string
   color: string
+  /** 单元头部图标，规则同 Level.icon；planned 单元可省略 */
+  icon?: string
   status: UnitStatus
   levels: Level[]
 }

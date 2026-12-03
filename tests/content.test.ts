@@ -115,3 +115,25 @@ describe('U2 听音选图数据校验', () => {
     }
   })
 })
+
+describe('单元与关卡图标', () => {
+  it('active 单元都有本地图标文件', () => {
+    units.filter((u) => u.status === 'active').forEach((u) => {
+      expect(u.icon, `单元 ${u.id} 缺少 icon`).toBeTruthy()
+      expect(u.icon!.startsWith('/emoji/')).toBe(true)
+      expect(existsSync(join(process.cwd(), 'public', u.icon!)), `缺少图标 ${u.icon}`).toBe(true)
+    })
+  })
+
+  it('每个关卡都有图标，图片图标文件必须存在', () => {
+    units.flatMap((u) => u.levels).forEach((level) => {
+      expect(level.icon, `关卡 ${level.id} 缺少 icon`).toBeTruthy()
+      if (level.icon.startsWith('/emoji/')) {
+        expect(existsSync(join(process.cwd(), 'public', level.icon)), `缺少图标 ${level.icon}`).toBe(true)
+      } else {
+        // 文本图标只允许短标记（如 A、Aa），避免把整句标题塞进圆钮
+        expect(level.icon.length).toBeLessThanOrEqual(2)
+      }
+    })
+  })
+})

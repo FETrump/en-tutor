@@ -4,6 +4,7 @@
     {
       "id": "u1",
       "title": "字母乐园",
+      "icon": "/emoji/abc.svg",
       "subtitle": "认识 ABCD",
       "color": "#FFC93C",
       "status": "active",
@@ -11,6 +12,7 @@
         {
           "id": "u1l1",
           "title": "A – E",
+          "icon": "A",
           "questions": [
             { "type": "letter-pick", "speak": "A", "options": ["A", "E", "M", "S"], "answer": "A" },
             { "type": "letter-pick", "speak": "B", "options": ["B", "D", "P", "R"], "answer": "B" },
@@ -22,6 +24,7 @@
         {
           "id": "u1l2",
           "title": "F – J",
+          "icon": "F",
           "questions": [
             { "type": "letter-pick", "speak": "F", "options": ["F", "E", "P", "R"], "answer": "F" },
             { "type": "letter-pick", "speak": "G", "options": ["G", "C", "Q", "O"], "answer": "G" },
@@ -33,6 +36,7 @@
         {
           "id": "u1l3",
           "title": "K – O",
+          "icon": "K",
           "questions": [
             { "type": "letter-pick", "speak": "K", "options": ["K", "X", "R", "H"], "answer": "K" },
             { "type": "letter-pick", "speak": "L", "options": ["L", "I", "T", "J"], "answer": "L" },
@@ -44,6 +48,7 @@
         {
           "id": "u1l4",
           "title": "P – T",
+          "icon": "P",
           "questions": [
             { "type": "letter-pick", "speak": "P", "options": ["P", "B", "R", "F"], "answer": "P" },
             { "type": "letter-pick", "speak": "Q", "options": ["Q", "O", "G", "C"], "answer": "Q" },
@@ -55,6 +60,7 @@
         {
           "id": "u1l5",
           "title": "U – Z",
+          "icon": "U",
           "questions": [
             { "type": "letter-pick", "speak": "U", "options": ["U", "V", "N", "W"], "answer": "U" },
             { "type": "letter-pick", "speak": "V", "options": ["V", "U", "Y", "X"], "answer": "V" },
@@ -67,6 +73,7 @@
         {
           "id": "u1l6",
           "title": "大小写配对",
+          "icon": "Aa",
           "questions": [
             { "type": "match-pairs", "pairs": [["A", "a"], ["B", "b"], ["C", "c"], ["D", "d"]] },
             { "type": "match-pairs", "pairs": [["E", "e"], ["F", "f"], ["G", "g"], ["H", "h"]] },
@@ -77,6 +84,7 @@
         {
           "id": "u1l7",
           "title": "字母大闯关",
+          "icon": "/emoji/trophy.svg",
           "questions": [
             { "type": "letter-pick", "speak": "q", "options": ["q", "p", "b", "d"], "answer": "q" },
             { "type": "letter-pick", "speak": "R", "options": ["R", "B", "P", "K"], "answer": "R" },
@@ -91,11 +99,12 @@
     {
       "id": "u2",
       "title": "单词主题乐园",
+      "icon": "/emoji/cat.svg",
       "subtitle": "动物·水果·颜色",
       "color": "#58CC72",
       "status": "active",
       "levels": [
-        { "id": "u2l1", "title": "动物 1", "questions": [
+        { "id": "u2l1", "title": "动物 1", "icon": "/emoji/cat.svg", "questions": [
           { "type": "image-pick", "speak": "cat", "phonics": "C", "answer": "cat", "options": [
             { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫" },
             { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗" },
@@ -117,7 +126,7 @@
             { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫" },
             { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗" } ] }
         ]},
-        { "id": "u2l2", "title": "动物 2", "questions": [
+        { "id": "u2l2", "title": "动物 2", "icon": "/emoji/monkey.svg", "questions": [
           { "type": "image-pick", "speak": "duck", "phonics": "D", "answer": "duck", "options": [
             { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子" },
             { "word": "rabbit", "src": "/emoji/rabbit.svg", "alt": "兔子" },
@@ -144,7 +153,7 @@
             { "word": "rabbit", "src": "/emoji/rabbit.svg", "alt": "兔子" },
             { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子" } ] }
         ]},
-        { "id": "u2l3", "title": "水果", "questions": [
+        { "id": "u2l3", "title": "水果", "icon": "/emoji/apple.svg", "questions": [
           { "type": "image-pick", "speak": "apple", "phonics": "A", "answer": "apple", "options": [
             { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果" },
             { "word": "banana", "src": "/emoji/banana.svg", "alt": "香蕉" },
@@ -176,7 +185,7 @@
             { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果" },
             { "word": "pear", "src": "/emoji/pear.svg", "alt": "梨" } ] }
         ]},
-        { "id": "u2l4", "title": "颜色", "questions": [
+        { "id": "u2l4", "title": "颜色", "icon": "/emoji/blue.svg", "questions": [
           { "type": "image-pick", "speak": "red", "phonics": "R", "answer": "red", "options": [
             { "word": "red", "src": "/emoji/red.svg", "alt": "红色" },
             { "word": "blue", "src": "/emoji/blue.svg", "alt": "蓝色" },
@@ -208,7 +217,7 @@
             { "word": "red", "src": "/emoji/red.svg", "alt": "红色" },
             { "word": "green", "src": "/emoji/green.svg", "alt": "绿色" } ] }
         ]},
-        { "id": "u2l5", "title": "数字 1–6", "questions": [
+        { "id": "u2l5", "title": "数字 1–6", "icon": "/emoji/one.svg", "questions": [
           { "type": "image-pick", "speak": "one", "phonics": "O", "answer": "one", "options": [
             { "word": "one", "src": "/emoji/one.svg", "alt": "一" },
             { "word": "two", "src": "/emoji/two.svg", "alt": "二" },
@@ -240,7 +249,7 @@
             { "word": "three", "src": "/emoji/three.svg", "alt": "三" },
             { "word": "one", "src": "/emoji/one.svg", "alt": "一" } ] }
         ]},
-        { "id": "u2l6", "title": "身体", "questions": [
+        { "id": "u2l6", "title": "身体", "icon": "/emoji/eye.svg", "questions": [
           { "type": "image-pick", "speak": "eye", "phonics": "E", "answer": "eye", "options": [
             { "word": "eye", "src": "/emoji/eye.svg", "alt": "眼睛" },
             { "word": "ear", "src": "/emoji/ear.svg", "alt": "耳朵" },
@@ -272,7 +281,7 @@
             { "word": "ear", "src": "/emoji/ear.svg", "alt": "耳朵" },
             { "word": "mouth", "src": "/emoji/mouth.svg", "alt": "嘴巴" } ] }
         ]},
-        { "id": "u2l7", "title": "家人", "questions": [
+        { "id": "u2l7", "title": "家人", "icon": "/emoji/baby.svg", "questions": [
           { "type": "image-pick", "speak": "baby", "phonics": "B", "answer": "baby", "options": [
             { "word": "baby", "src": "/emoji/baby.svg", "alt": "宝宝" },
             { "word": "boy", "src": "/emoji/boy.svg", "alt": "男孩" },
@@ -299,7 +308,7 @@
             { "word": "girl", "src": "/emoji/girl.svg", "alt": "女孩" },
             { "word": "baby", "src": "/emoji/baby.svg", "alt": "宝宝" } ] }
         ]},
-        { "id": "u2l8", "title": "单词大复习", "questions": [
+        { "id": "u2l8", "title": "单词大复习", "icon": "/emoji/trophy.svg", "questions": [
           { "type": "image-pick", "speak": "cat", "phonics": "C", "answer": "cat", "options": [
             { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫" },
             { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果" },
