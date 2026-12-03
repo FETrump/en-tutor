@@ -217,7 +217,7 @@
             { "word": "red", "src": "/emoji/red.svg", "alt": "红色", "phonetic": "rɛd" },
             { "word": "green", "src": "/emoji/green.svg", "alt": "绿色", "phonetic": "ɡriːn" } ] }
         ]},
-        { "id": "u2l5", "title": "数字 1–6", "icon": "/emoji/one.svg", "questions": [
+        { "id": "u2l5", "title": "数字 1–6", "icon": "/emoji/one.svg", "shuffle": true, "questions": [
           { "type": "image-pick", "speak": "one", "phonics": "O", "answer": "one", "options": [
             { "word": "one", "src": "/emoji/one.svg", "alt": "一", "phonetic": "wʌn" },
             { "word": "two", "src": "/emoji/two.svg", "alt": "二", "phonetic": "tuː" },

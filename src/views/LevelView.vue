@@ -9,6 +9,7 @@ import { useSpeech } from '../composables/useSpeech'
 import type { SpeechPart } from '../composables/useTTS'
 import { useAudio } from '../composables/useAudio'
 import { calcStars } from '../utils/stars'
+import { shuffle } from '../utils/shuffle'
 import SceneBackground from '../components/SceneBackground.vue'
 import SpeakerButton from '../components/SpeakerButton.vue'
 import Confetti from '../components/Confetti.vue'
@@ -28,16 +29,18 @@ const found = units.flatMap((u) => u.levels).find((l) => l.id === route.params.i
 if (!found) router.replace('/')
 
 const level = (found ?? { id: '', title: '', questions: [] }) as Level
+// 数据标注 shuffle 的关卡（如数字闯关）每次进关随机出题顺序，其余保持原顺序
+const questions = level.shuffle ? shuffle(level.questions) : level.questions
 const index = ref(0)
 const errors = ref(0)
 const burst = ref(0)
 const reward = ref(false)
 const transitioning = ref(false)
-const question = computed(() => level.questions[index.value])
+const question = computed(() => questions[index.value])
 
 /** 进度条按当前题号推进，给孩子“走到哪了”的直觉 */
 const progressPct = computed(() =>
-  level.questions.length ? ((index.value + 1) / level.questions.length) * 100 : 0,
+  questions.length ? ((index.value + 1) / questions.length) * 100 : 0,
 )
 
 /**
@@ -92,7 +95,7 @@ function handlePairComplete(): void {
 }
 
 function advance(): void {
-  const isLast = index.value + 1 >= level.questions.length
+  const isLast = index.value + 1 >= questions.length
   // 最后一题用更完整的通关和弦，普通题用短琶音
   if (isLast) audio.playComplete()
   else audio.playCorrect()
@@ -131,10 +134,10 @@ onUnmounted(() => speech.cancel())
     <SceneBackground />
     <div class="page-topbar">
       <button class="back-btn" aria-label="返回" @click="router.push('/')">✕</button>
-      <div class="progress-track" role="progressbar" :aria-valuenow="index + 1" aria-valuemin="1" :aria-valuemax="level.questions.length">
+      <div class="progress-track" role="progressbar" :aria-valuenow="index + 1" aria-valuemin="1" :aria-valuemax="questions.length">
         <div class="progress-fill" :style="{ width: progressPct + '%' }"></div>
       </div>
-      <span class="q-counter">{{ index + 1 }} / {{ level.questions.length }}</span>
+      <span class="q-counter">{{ index + 1 }} / {{ questions.length }}</span>
     </div>
 
     <div class="question-area">

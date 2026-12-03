@@ -40,6 +40,8 @@ export interface Level {
   title: string
   /** 关卡图标：/emoji/xxx.svg 本地图片，或 "A"、"Aa" 这类最多 2 字符的短文本 */
   icon: string
+  /** 为 true 时每次进关随机出题顺序（如数字闯关，不按 1-6 固定顺序） */
+  shuffle?: boolean
   questions: Question[]
 }
 
