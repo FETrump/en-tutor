@@ -2,7 +2,7 @@
 
 运行前需安装依赖：`pip install edge-tts`
 生成阶段需要联网一次，产物写入 public/voice/，之后运行时完全离线。
-修改 units.json 或 prompts.json 的朗读文案后必须重跑：`npm run voice`。
+修改 prompts.json 或字母题的 speak 后必须重跑：`npm run voice`。
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ def load_json(path: Path) -> dict:
 
 
 def collect_entries() -> list[tuple[str, str, str, str]]:
-    """收集所有会朗读的文本，返回 (map 键, 文本, 音色, 语速)。
+    """收集需要预生成音频的文本，返回 (map 键, 文本, 音色, 语速)。
 
     键规则与 useSpeech 保持一致：英文 `en:<文本>`，中文 `zh:<音色>:<文本>`。
     同一文本只生成一次，避免重复文件。
@@ -63,17 +63,14 @@ def collect_entries() -> list[tuple[str, str, str, str]]:
         for voice_id, voice_name in ZH_VOICES.items():
             add(f"zh:{voice_id}:{text}", text, voice_name, ZH_RATE)
 
-    # 题目内容：与 LevelView.contentParts 完全一致
+    # 题目内容只预生成字母题的单字母；图片题单词统一走系统语音，
+    # 这样新增单词不必重跑脚本，也能保证自动切题与手动点音标是同一个音色。
     for unit in content["units"]:
         for level in unit["levels"]:
             for question in level["questions"]:
-                if question["type"] == "letter-pick":
-                    text = question["speak"]
-                elif question["type"] == "image-pick":
-                    phonics = question.get("phonics")
-                    text = f"{phonics}, {question['speak']}" if phonics else question["speak"]
-                else:
+                if question["type"] != "letter-pick":
                     continue
+                text = question["speak"]
                 add(f"en:{text}", text, EN_VOICE, EN_RATE)
 
     return entries
@@ -127,6 +124,18 @@ async def main() -> int:
         key = entry[0]
         mapping[key] = f"voice/{file_name(key)}"
 
+    # 清理脚本不再生成的旧条目：连同音频文件一起删除，避免废弃语音长期占用安装包。
+    # 仍被其它键引用的文件必须保留，防止误删（正常情况下每个键的文件名唯一）。
+    existing = load_json(MAP_FILE) if MAP_FILE.exists() else {}
+    keep_files = {Path(path).name for path in mapping.values()}
+    stale_files = {
+        Path(path).name
+        for key, path in existing.items()
+        if key not in mapping and Path(path).name not in keep_files
+    }
+    for name in stale_files:
+        (VOICE_DIR / name).unlink(missing_ok=True)
+
     # 排序后写入，diff 更稳定
     MAP_FILE.write_text(
         json.dumps(mapping, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
@@ -137,6 +146,8 @@ async def main() -> int:
     total_bytes = sum((VOICE_DIR / Path(path).name).stat().st_size for path in mapping.values())
     print(f"map: {len(mapping)} entries -> {MAP_FILE.relative_to(ROOT)}")
     print(f"audio: {total_bytes / 1024:.0f} KB in {VOICE_DIR.relative_to(ROOT)}")
+    if stale_files:
+        print(f"pruned: {len(stale_files)} stale audio files")
     if failed:
         print(f"{failed} entries failed; re-run `npm run voice` to retry", file=sys.stderr)
         return 1
