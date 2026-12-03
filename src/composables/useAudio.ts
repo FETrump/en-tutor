@@ -5,6 +5,8 @@ export interface AudioFX {
   playComplete(): void
   /** 结算页星星逐颗点亮音，step 从 0 起，音调递增 */
   playStar(step: number): void
+  /** 结算页激励号角：上行短琶音 + 收尾和弦，庆祝感强于通关和弦 */
+  playFanfare(): void
 }
 
 /** 音名频率，统一用五声音阶内的明亮音，避免不协和 */
@@ -13,6 +15,7 @@ const E5 = 659.25
 const G5 = 783.99
 const C6 = 1046.5
 const E6 = 1318.5
+const G6 = 1568.0
 
 /**
  * Web Audio 合成提示音，零音频文件。
@@ -69,6 +72,13 @@ export function createAudio(): AudioFX {
       const scale = [C5, E5, G5, C6]
       const f = scale[Math.min(step, scale.length - 1)]
       tone(f, f, 0, 0.22, 'sine', 0.18)
+    },
+    // 激励号角：高音区快速上行 + 三音和弦收尾，明亮有庆祝感但不吵
+    playFanfare: () => {
+      ;[G5, C6, E6, G6].forEach((f, i) => tone(f, f, i * 0.07, 0.16, 'sine', 0.16))
+      tone(C6, C6, 0.34, 0.6, 'sine', 0.12)
+      tone(E6, E6, 0.34, 0.6, 'sine', 0.12)
+      tone(G6, G6, 0.34, 0.6, 'sine', 0.1)
     },
   }
 }

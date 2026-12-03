@@ -39,6 +39,7 @@ describe('useAudio', () => {
       audio.playWrong()
       audio.playStar(1)
       audio.playComplete()
+      audio.playFanfare()
     }).not.toThrow()
   })
 
@@ -66,6 +67,21 @@ describe('useAudio', () => {
     createAudio().playWrong()
     expect(freqs).toHaveLength(1)
     expect(freqs[0]).toBeLessThan(400)
+  })
+
+  it('激励号角为上行短琶音加收尾和弦', () => {
+    const freqs: number[] = []
+    vi.stubGlobal('AudioContext', makeCtx(freqs))
+    createAudio().playFanfare()
+    // 4 个上行音 + 和弦 3 音，共 7 个
+    expect(freqs).toHaveLength(7)
+    expect(freqs[1]).toBeGreaterThan(freqs[0])
+    expect(freqs[2]).toBeGreaterThan(freqs[1])
+    expect(freqs[3]).toBeGreaterThan(freqs[2])
+    // 收尾和弦三音同时起（同一频率序列末尾为递增的三音叠加）
+    expect(freqs[4]).toBe(1046.5)
+    expect(freqs[5]).toBe(1318.5)
+    expect(freqs[6]).toBe(1568.0)
   })
 
   it('有 AudioContext 时振荡器正常启动与停止', () => {

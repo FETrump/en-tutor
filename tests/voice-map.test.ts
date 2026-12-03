@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import content from '../src/content/units.json'
+import celebration from '../src/content/celebration.json'
 import voiceMap from '../src/content/voice-map.json'
 
 type Question = { type: string; speak?: string }
@@ -40,10 +41,14 @@ describe('voice-map 覆盖全部预生成朗读文本', () => {
     expect(actual.filter((key) => !expected.has(key))).toEqual([])
   })
 
-  it('不再保留引导语音频（中英文指令解释）', () => {
+  it('不再保留引导语音频（中英文指令解释），只留中文庆祝语', () => {
     const keys = Object.keys(voiceMap as Record<string, string>)
-    expect(keys.filter((key) => key.startsWith('zh:'))).toEqual([])
-    expect(englishTexts().map((text) => `en:${text}`).sort()).toEqual([...keys].sort())
+    // 引导语不朗读；结算页庆祝语按两个音色各一份，与 make_voice.py 保持一致
+    const zhKeys = keys.filter((key) => key.startsWith('zh:'))
+    const expectedZh = ['xiaoyi', 'yunxi'].map((id) => `zh:${id}:${celebration.zh}`)
+    expect(zhKeys.sort()).toEqual(expectedZh.sort())
+    const enKeys = keys.filter((key) => key.startsWith('en:'))
+    expect(englishTexts().map((text) => `en:${text}`).sort()).toEqual([...enKeys].sort())
   })
 
   it('映射路径统一指向 voice/ 目录', () => {

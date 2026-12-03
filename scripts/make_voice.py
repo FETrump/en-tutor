@@ -2,8 +2,8 @@
 
 运行前需安装依赖：`pip install edge-tts`
 生成阶段需要联网一次，产物写入 public/voice/，之后运行时完全离线。
-引导语只在屏幕上显示、不再朗读，因此只预生成字母题的内容音频。
-修改字母题的 speak 后必须重跑：`npm run voice`。
+引导语只在屏幕上显示、不再朗读，因此预生成字母题内容与结算页中文庆祝语。
+修改字母题的 speak 或庆祝语后必须重跑：`npm run voice`。
 """
 
 from __future__ import annotations
@@ -48,6 +48,7 @@ def collect_entries() -> list[tuple[str, str, str, str]]:
     引导语（英文指令与中文解释）不朗读，因此不生成对应音频。
     """
     content = load_json(CONTENT_DIR / "units.json")
+    celebration = load_json(CONTENT_DIR / "celebration.json")
     entries: list[tuple[str, str, str, str]] = []
     seen: set[str] = set()
 
@@ -66,6 +67,11 @@ def collect_entries() -> list[tuple[str, str, str, str]]:
                     continue
                 text = question["speak"]
                 add(f"en:{text}", text, EN_VOICE, EN_RATE)
+
+    # 结算页中文庆祝语：按设置里的女/男声各生成一份，供 useSpeech 回退链使用
+    zh_text = celebration.get("zh", "")
+    for voice_id in ZH_VOICES:
+        add(f"zh:{voice_id}:{zh_text}", zh_text, ZH_VOICES[voice_id], ZH_RATE)
 
     return entries
 

@@ -27,5 +27,7 @@
   "en:Z": "voice/3bf670dd5878.mp3",
   "en:q": "voice/3d4f793e85af.mp3",
   "en:s": "voice/77fd28f8f577.mp3",
-  "en:u": "voice/1b448ef402e4.mp3"
+  "en:u": "voice/1b448ef402e4.mp3",
+  "zh:xiaoyi:恭喜闯关成功": "voice/7ed273d9e24a.mp3",
+  "zh:yunxi:恭喜闯关成功": "voice/a06a1e9ec422.mp3"
 }

@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import content from '../content/units.json'
+import celebration from '../content/celebration.json'
 import type { Unit } from '../types/content'
 import { useProgress } from '../composables/useProgress'
 import { useAudio } from '../composables/useAudio'
+import { useSpeech } from '../composables/useSpeech'
 import SceneBackground from '../components/SceneBackground.vue'
 
 const route = useRoute()
 const router = useRouter()
 const progress = useProgress()
 const audio = useAudio()
+const speech = useSpeech()
 
 const units = content.units as Unit[]
 const allLevels = units.flatMap((u) => u.levels)
@@ -22,14 +25,30 @@ const stars = progress.getStars(levelId)
 const litCount = ref(0)
 const nextLevel = computed(() => (levelIndex >= 0 ? allLevels[levelIndex + 1] : undefined))
 
+const timers: number[] = []
+function later(fn: () => void, ms: number): void {
+  timers.push(window.setTimeout(fn, ms))
+}
+
 onMounted(() => {
   // 逐颗点亮 + 递增音阶，营造奖励感
   for (let i = 0; i < stars; i++) {
-    window.setTimeout(() => {
+    later(() => {
       litCount.value++
       audio.playStar(i)
     }, 400 * (i + 1))
   }
+  // 星星音播完后再起激励：先号角，号角约 0.9s 播完后念中文庆祝语
+  const base = 400 * stars + 150
+  later(() => audio.playFanfare(), base)
+  later(() => {
+    speech.speakSequence([{ text: celebration.zh, lang: 'zh' }])
+  }, base + 1000)
+})
+
+onUnmounted(() => {
+  timers.forEach((id) => window.clearTimeout(id))
+  speech.cancel()
 })
 
 function goNext(): void {
@@ -42,7 +61,7 @@ function goNext(): void {
   <div class="result-page">
     <SceneBackground />
     <div class="result-card">
-      <h1 class="done-title">学完啦！休息一会儿吧 👋</h1>
+      <h1 class="done-title">恭喜闯关成功</h1>
       <div class="big-stars">
         <span v-for="i in 3" :key="i" class="big-star" :class="{ lit: i <= litCount }"></span>
       </div>
