@@ -74,7 +74,7 @@ docs/                    设计文档与实施计划（禁止提交 git）
 |---|---|---|
 | `letter-pick` | 听音选字母 | `speak`、`options[4]`、`answer` |
 | `match-pairs` | 大小写配对 | `pairs[4]`（左右各 4 个） |
-| `image-pick` | 听音选图 | `speak`、`phonics?`、`options[4]{word,src,alt}`、`answer` |
+| `image-pick` | 听音选图 | `speak`、`phonics?`、`options[4]{word,src,alt,phonetic}`、`answer` |
 
 > 新增题型时，先扩展 `src/types/content.ts` 与 `tests/content.test.ts` 校验，再写数据。
 
@@ -89,8 +89,11 @@ docs/                    设计文档与实施计划（禁止提交 git）
 - 朗读顺序固定：**英文指令 → 中文解释 → 题目内容**
 - **引导语只在单元开始（切换关卡 / levelId 变化）时读一次**，同关内切换卡片只读题目内容；
   不要每换一个字母/图片就重复念「听一听…」。LevelView 通过 `lastLevelId` 控制。
-- 答错自动重听只读题目内容；点喇叭「再听一遍」完整重播三段
-- 题目内容（字母、单词、拼读 `C, cat`）是孩子要学的东西，**不翻译**
+- 答错自动重听只读题目内容；点喇叭「再听一遍」只重播要学的单词/字母，不重复引导语
+  （配对题没有可读的字母/单词，回退到引导语，避免按钮无反应）
+- **图片题只读单词本身，不读拼读首字母**：自动切题与手动点音标必须读同一段文本，否则会因
+  音频来源不同而出现两种音色
+- 题目内容（字母、单词）是孩子要学的东西，**不翻译**
 - 屏幕上的提示文字必须直接取 `prompts.json` 的 `zh`，不得在组件里另写一份，避免听到和看到不一致
 
 新增/修改引导语的完整流程：
@@ -98,7 +101,7 @@ docs/                    设计文档与实施计划（禁止提交 git）
 1. 改 `src/content/prompts.json`（`en`、`zh` 同时改）
 2. 若涉及新题型，在 `src/types/content.ts` 加类型，在 `LevelView` 接题型组件
 3. 跑 `npm run voice` 生成对应音频
-4. `npm test` 全绿（`tests/voice-map.test.ts` 会校验每条文本都有音频）
+4. `npm test` 全绿（`tests/voice-map.test.ts` 会校验每条预生成文本都有音频）
 
 ### 2. 音频生成与文件约定
 
@@ -113,7 +116,8 @@ docs/                    设计文档与实施计划（禁止提交 git）
 
 - 依赖 `pip install edge-tts`；**只在生成时需要联网**，运行时完全离线
 - 脚本幂等：已存在的音频跳过，只补新增文案
-- 改了 `units.json` 的 `speak` / `phonics` 或 `prompts.json` 后**必须重跑**，否则测试失败
+- 改了 `units.json` 中字母题的 `speak` 或 `prompts.json` 后**必须重跑**，否则测试失败；
+  图片题单词不预生成，统一走系统语音（Safari 优先选自然女声，见 `useTTS` 的 `PREFERRED_EN`）
 - `voice-map.json` 由脚本写入，不要手改；音色标识 `xiaoyi` / `yunxi` 与 `useVoiceSetting.VOICE_ID` 保持一致
 
 ### 3. 运行时朗读链路
@@ -142,7 +146,7 @@ docs/                    设计文档与实施计划（禁止提交 git）
 | `tests/speech.test.ts` | 音频优先、音色回退、系统 TTS 兜底、打断旧序列 |
 | `tests/voice-setting.test.ts` | 默认女声、持久化、非法值回落、与进度隔离 |
 | `tests/settings.test.ts` | 设置页选项渲染、切换落盘、点击试听 |
-| `tests/levelview.test.ts` | 三种题型的朗读序列、答错只读内容、喇叭完整重播 |
+| `tests/levelview.test.ts` | 三种题型的朗读序列、切题不重复引导语、答错与喇叭只读内容 |
 | `tests/tts.test.ts` | 中英文选音、链式朗读、`cancel()` |
 
 ## 实施进度账本（跨天续做）
