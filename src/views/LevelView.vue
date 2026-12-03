@@ -178,12 +178,14 @@ onUnmounted(() => speech.cancel())
   display: flex;
   align-items: center;
   gap: clamp(14px, 2vw, 22px);
+  /* 卡片内喇叭略缩小，压低提示卡高度；点按区仍保持 ≥80px */
+  --speaker: 80px;
   /* 手机窄屏时让说明文字换行，而不是把卡片撑出屏幕 */
   max-width: 100%;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
-  padding: clamp(8px, 1vw, 14px) clamp(18px, 2.5vw, 30px) clamp(8px, 1vw, 14px) clamp(8px, 1vw, 14px);
+  padding: clamp(5px, 0.7vw, 9px) clamp(18px, 2.5vw, 30px) clamp(5px, 0.7vw, 9px) clamp(8px, 1vw, 14px);
   box-shadow: var(--card-shadow);
 }
 .q-hint { font-size: var(--hint); font-weight: 700; color: var(--ink); }

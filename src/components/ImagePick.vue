@@ -3,11 +3,14 @@ import { computed, ref, watch } from 'vue'
 import type { ImagePickQuestion } from '../types/content'
 import { shuffle } from '../utils/shuffle'
 import { useSpeech } from '../composables/useSpeech'
+import { usePhoneticSetting } from '../composables/usePhoneticSetting'
 import { assetURL } from '../utils/asset'
 
 const props = defineProps<{ question: ImagePickQuestion; disabled: boolean }>()
 const emit = defineEmits<{ select: [word: string] }>()
 const speech = useSpeech()
+// 音标默认隐藏，家长可在设置页打开
+const { showPhonetic } = usePhoneticSetting()
 
 // 卡片每次进题重新打乱，避免孩子记住位置
 const options = computed(() => shuffle(props.question.options))
@@ -52,10 +55,11 @@ function readWord(word: string): void {
         <img :src="assetURL(opt.src)" :alt="opt.alt" draggable="false" />
         <span v-if="correct === opt.word" class="check">✓</span>
       </button>
-      <!-- 单词位于图片卡片外；音标+喇叭再单独一行，形成 图片/单词/音标+播放 的垂直层次 -->
+      <!-- 单词位于图片卡片外；音标+喇叭默认隐藏，设置页打开后单独一行 -->
       <div class="card-label">
         <span class="card-word">{{ opt.word }}</span>
         <button
+          v-if="showPhonetic"
           class="card-phonics"
           :class="{ playing: playing && playingWord === opt.word }"
           aria-label="朗读单词"

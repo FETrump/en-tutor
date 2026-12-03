@@ -7,6 +7,7 @@ import type { Unit } from '../types/content'
 import { useProgress } from '../composables/useProgress'
 import { useVoiceSetting } from '../composables/useVoiceSetting'
 import type { VoiceGender } from '../composables/useVoiceSetting'
+import { usePhoneticSetting } from '../composables/usePhoneticSetting'
 import { useSpeech } from '../composables/useSpeech'
 import SceneBackground from '../components/SceneBackground.vue'
 
@@ -15,6 +16,7 @@ const progress = useProgress()
 const units = content.units as Unit[]
 
 const { voice, setVoice } = useVoiceSetting()
+const { showPhonetic, setShowPhonetic } = usePhoneticSetting()
 const speech = useSpeech()
 
 /** 引导语已不出声，试听句只用于让家长听音色，统一走系统语音 */
@@ -84,6 +86,22 @@ function requestReset(): void {
           <span v-if="voice === opt.value" class="voice-check">✓</span>
         </button>
       </div>
+    </section>
+
+    <section class="voice-card">
+      <div class="set-head">
+        <span class="unit-dot" style="background: var(--yellow)"></span>
+        <h2>图片音标</h2>
+      </div>
+      <p class="voice-desc">听音选图页面，图片下方默认不显示音标，打开后会显示出来。</p>
+      <label class="set-row phonetic-row">
+        <input
+          type="checkbox"
+          :checked="showPhonetic"
+          @change="setShowPhonetic(($event.target as HTMLInputElement).checked)"
+        />
+        <span class="row-title">显示音标</span>
+      </label>
     </section>
 
     <section
@@ -159,6 +177,8 @@ function requestReset(): void {
   color: var(--ink-soft);
   margin: 0 0 clamp(12px, 1.8vw, 16px);
 }
+/* 卡片内首个设置行不需要分隔线 */
+.phonetic-row { border-top: none; padding-top: 0; }
 .voice-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
