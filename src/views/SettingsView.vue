@@ -2,36 +2,16 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import content from '../content/units.json'
-import prompts from '../content/prompts.json'
 import type { Unit } from '../types/content'
 import { useProgress } from '../composables/useProgress'
-import { useVoiceSetting } from '../composables/useVoiceSetting'
-import type { VoiceGender } from '../composables/useVoiceSetting'
 import { usePhoneticSetting } from '../composables/usePhoneticSetting'
-import { useSpeech } from '../composables/useSpeech'
 import SceneBackground from '../components/SceneBackground.vue'
 
 const router = useRouter()
 const progress = useProgress()
 const units = content.units as Unit[]
 
-const { voice, setVoice } = useVoiceSetting()
 const { showPhonetic, setShowPhonetic } = usePhoneticSetting()
-const speech = useSpeech()
-
-/** 引导语已不出声，试听句只用于让家长听音色，统一走系统语音 */
-const SAMPLE_TEXT = prompts.zh['letter-pick']
-
-const VOICE_OPTIONS: { value: VoiceGender; name: string; desc: string }[] = [
-  { value: 'female', name: '女声', desc: '晓伊 · 活泼亲切' },
-  { value: 'male', name: '男声', desc: '云希 · 阳光自然' },
-]
-
-/** 切换音色并立即试听，家长当场就能听出差别 */
-function chooseVoice(next: VoiceGender): void {
-  setVoice(next)
-  speech.speakSequence([{ text: SAMPLE_TEXT, lang: 'zh' }])
-}
 
 // 清空进度需二次确认，防止误触丢失进度
 const confirmReset = ref(false)
@@ -65,28 +45,6 @@ function requestReset(): void {
     </div>
 
     <p class="tip">平板清空缓存导致进度丢失时，在这里把学过的关卡重新勾上即可恢复。</p>
-
-    <section class="voice-card">
-      <div class="set-head">
-        <span class="unit-dot" style="background: var(--primary)"></span>
-        <h2>朗读音色</h2>
-      </div>
-      <p class="voice-desc">中文解释用哪种声音读？点一下立即试听。</p>
-      <div class="voice-options">
-        <button
-          v-for="opt in VOICE_OPTIONS"
-          :key="opt.value"
-          class="voice-btn"
-          :class="{ active: voice === opt.value }"
-          :aria-pressed="voice === opt.value"
-          @click="chooseVoice(opt.value)"
-        >
-          <span class="voice-name">{{ opt.name }}</span>
-          <span class="voice-sub">{{ opt.desc }}</span>
-          <span v-if="voice === opt.value" class="voice-check">✓</span>
-        </button>
-      </div>
-    </section>
 
     <section class="voice-card">
       <div class="set-head">
@@ -163,7 +121,7 @@ function requestReset(): void {
   padding: clamp(16px, 2.4vw, 20px) clamp(16px, 3vw, 30px);
   box-shadow: var(--card-shadow);
 }
-/* 音色卡片放在设置页顶部，家长一进来就能调整孩子的朗读声音 */
+/* 设置卡片（图片音标等） */
 .voice-card {
   background: var(--surface);
   border: 2px solid var(--border);
@@ -179,44 +137,6 @@ function requestReset(): void {
 }
 /* 卡片内首个设置行不需要分隔线 */
 .phonetic-row { border-top: none; padding-top: 0; }
-.voice-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 1.6vw, 16px);
-}
-.voice-btn {
-  position: relative;
-  /* 儿童点按区不低于 80px */
-  min-height: 80px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2px;
-  padding: 12px 18px;
-  border: 3px solid var(--border);
-  border-radius: 16px;
-  background: #fff;
-  cursor: pointer;
-  text-align: left;
-  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
-}
-.voice-btn:active { transform: translateY(3px); }
-.voice-btn.active {
-  border-color: var(--primary);
-  background: #f1ffe4;
-  box-shadow: 0 4px 0 var(--primary-dark);
-}
-.voice-name { font-size: clamp(20px, 2.4vw, 26px); font-weight: 900; color: var(--ink); }
-.voice-sub { font-size: clamp(14px, 1.6vw, 18px); color: var(--ink-soft); }
-.voice-check {
-  position: absolute;
-  top: 10px;
-  right: 14px;
-  color: var(--primary);
-  font-size: 22px;
-  font-weight: 900;
-}
 .set-unit.planned { opacity: 0.7; }
 .set-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .unit-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }

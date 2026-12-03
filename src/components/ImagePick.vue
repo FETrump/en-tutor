@@ -130,7 +130,7 @@ function readWord(word: string): void {
 }
 .card-word {
   max-width: 100%;
-  font-size: clamp(16px, 2vw, 20px);
+  font-size: clamp(22px, 3vw, 30px);
   font-weight: 900;
   color: var(--ink);
   overflow-wrap: anywhere;
