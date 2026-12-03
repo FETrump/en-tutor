@@ -39,7 +39,34 @@ const FEMALE_ZH = /xiaoxiao|xiaoyi|xiaomo|xiaohan|xiaoshuang|huihui|yaoyao|ting-
 /** 常见中文男声，仅用于降权，绝不排除（设备只装了男声时仍要能读） */
 const MALE_ZH = /yunxi|yunyang|yunjian|yunze|yunhao|kangkang|li-?mu|yushu|云希|云扬|云健|云泽|康康|男声|male/i
 /** 神经网络音色通常更自然清晰，同等条件下优先 */
-const NEURAL = /natural|online|neural|premium/i
+const NEURAL = /natural|online|neural|premium|enhanced/i
+
+/**
+ * Safari / iOS 上听起来自然、适合儿童跟读的英文音色，按推荐顺序排列。
+ * 数组越靠前得分越高：Samantha 是 iOS/macOS 的默认优质女声，
+ * Ava / Allison / Susan 等需要用户在系统里下载，一旦存在通常比默认音色更清晰。
+ */
+const PREFERRED_EN: RegExp[] = [
+  /samantha/i,
+  /ava/i,
+  /allison/i,
+  /susan/i,
+  /nicky/i,
+  /zoe/i,
+  /serena/i,
+  /karen/i,
+  /moira/i,
+  /tessa/i,
+  /fiona/i,
+  /aria/i,
+  /jenny/i,
+  /michelle/i,
+  /emily/i,
+  /olivia/i,
+  /google us english/i,
+]
+/** 机械音或趣味音效：能读清楚，但不像老师在说话，仅降权不排除 */
+const NOVELTY_EN = /fred|albert|junior|ralph|kathy|princess|whisper|zarvox|bells|bubbles|trinoids|deranged|hysterical|cellos|good news|bad news|bahh|boing|jester|superstar|wobble|grandma|grandpa|pipe organ/i
 
 /** 统一语音 lang 写法：部分浏览器返回 zh_CN、zh-Hans-CN 等变体 */
 function normalizeLang(lang: string): string {
@@ -69,10 +96,33 @@ export function createTTS(synth: SpeechSynthesis | null): TTS {
    */
   function pickEnVoice(): SpeechSynthesisVoice | null {
     if (!synth) return null
-    const voices = synth.getVoices()
-    return voices.find((v) => normalizeLang(v.lang) === 'en-us')
-      ?? voices.find((v) => normalizeLang(v.lang).startsWith('en'))
-      ?? null
+    const voices = synth.getVoices().filter((v) => normalizeLang(v.lang).startsWith('en'))
+    if (!voices.length) return null
+    return voices.reduce((best, v) => (scoreEnVoice(v) > scoreEnVoice(best) ? v : best))
+  }
+
+  /** 英文口音优先级：美音 > 英音 > 其他英语国家 > 其它 */
+  function enRegionScore(lang: string): number {
+    if (lang === 'en-us') return 4
+    if (lang === 'en-gb') return 3
+    if (/^en-(au|ca|ie|nz)$/.test(lang)) return 2
+    return 1
+  }
+
+  /**
+   * 英文按「口音 > 是否自然音色 > 是否增强版」打分。
+   * Safari 的语音列表顺序并不代表质量，默认第一个可能是 Fred 这类机械音，
+   * 所以优先名单里的自然女声，同时给 Enhanced/Premium 额外加分。
+   */
+  function scoreEnVoice(voice: SpeechSynthesisVoice): number {
+    let score = enRegionScore(normalizeLang(voice.lang)) * 100
+    const preferred = PREFERRED_EN.findIndex((pattern) => pattern.test(voice.name))
+    if (preferred >= 0) score += (PREFERRED_EN.length - preferred) * 10
+    else if (NOVELTY_EN.test(voice.name)) score -= 150
+    if (NEURAL.test(voice.name)) score += 80
+    // 本地语音离线可用，Safari 上通常延迟也更低
+    if (voice.localService) score += 5
+    return score
   }
 
   /** 中文按「女声 > 清晰度 > 口音」打分，避免默认选中机械男声 */

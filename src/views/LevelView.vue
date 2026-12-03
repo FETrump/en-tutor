@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import content from '../content/units.json'
 import prompts from '../content/prompts.json'
@@ -49,11 +49,14 @@ type PromptTable = Record<Question['type'], string>
 const EN_INSTRUCTIONS = prompts.en as PromptTable
 const HINTS = prompts.zh as PromptTable
 
-/** 题目内容：字母题读字母，图片题先念首字母再念单词 */
+/**
+ * 题目内容：字母题读字母，图片题只读单词。
+ * 图片题不预生成单词音频（后续单词会持续增加），统一交给系统语音；
+ * 自动切题与手动点音标都读同一个单词，才能保证听到的是同一个音色。
+ */
 function contentParts(q: Question): SpeechPart[] {
-  if (q.type === 'letter-pick') return [{ text: q.speak }]
-  if (q.type === 'image-pick') return [{ text: q.phonics ? `${q.phonics}, ${q.speak}` : q.speak }]
-  return []
+  if (q.type === 'match-pairs') return []
+  return [{ text: q.speak }]
 }
 
 /** 完整朗读：英文指令 → 中文解释 → 题目内容 */
@@ -66,22 +69,26 @@ function speechParts(q: Question | undefined): SpeechPart[] {
   ]
 }
 
-const speakerParts = computed(() => speechParts(question.value))
+/**
+ * 喇叭按钮只重读要学的单词/字母，不重复引导语，也不念图片题的拼读字母。
+ * 配对题没有可读的字母/单词，回退到引导语，避免按钮点了没反应。
+ */
+function replayParts(q: Question): SpeechPart[] {
+  if (q.type === 'match-pairs') return speechParts(q)
+  return [{ text: q.speak }]
+}
+
+const speakerParts = computed(() => (question.value ? replayParts(question.value) : []))
 
 const hintText = computed(() => (question.value ? HINTS[question.value.type] : ''))
 
-// 首题朗读交给 SpeakerButton 的 auto，避免同一题重复触发两次朗读
-// 引导语只在单元开始（切换关卡）时读一次，同关内切换卡片只读题目内容
+/** 引导语只在进入关卡时读一次，同关内切换卡片只读题目内容 */
 function speakCurrent(): void {
   const q = question.value
   if (!q) return
   const isNewLevel = lastLevelId.value !== level.id
   lastLevelId.value = level.id
-  if (isNewLevel) {
-    speech.speakSequence(speechParts(q))
-  } else {
-    speech.speakSequence(contentParts(q))
-  }
+  speech.speakSequence(isNewLevel ? speechParts(q) : contentParts(q))
 }
 
 /** 答错后的重听只读题目内容，反复念“听一听…”会变成噪音 */
@@ -89,6 +96,9 @@ function speakContent(): void {
   const q = question.value
   if (q) speech.speakSequence(contentParts(q))
 }
+
+// 进入关卡自动朗读一次完整引导语；后续切题由 advance() 调 speakCurrent()
+onMounted(speakCurrent)
 
 /** 选项题（选字母/选图）通用：答对推进，答错只计数并重播（不惩罚） */
 function handlePick(option: string): void {
@@ -156,7 +166,7 @@ onUnmounted(() => speech.cancel())
 
     <div class="question-area">
       <div class="prompt-card">
-        <SpeakerButton :parts="speakerParts" auto />
+        <SpeakerButton :parts="speakerParts" />
         <p class="q-hint">{{ hintText }}</p>
       </div>
 

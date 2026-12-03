@@ -80,11 +80,11 @@ describe('useTTS', () => {
     expect(lastUtterance(synth).text).toBe('A.')
   })
 
-  it('单词与拼读文本保持原样（C, cat 不加句点）', () => {
+  it('多字母单词保持原样，只有单个字母才补句点', () => {
     const synth = makeSynth()
     const tts = createTTS(synth as unknown as SpeechSynthesis)
-    tts.speak('C, cat')
-    expect(lastUtterance(synth).text).toBe('C, cat')
+    tts.speak('cat')
+    expect(lastUtterance(synth).text).toBe('cat')
   })
 
   it('儿童友好语速与音调', () => {
@@ -113,6 +113,28 @@ describe('useTTS', () => {
     const synth = makeSynth([], [enGB, enUS])
     createTTS(synth as unknown as SpeechSynthesis).speak('C')
     expect(lastUtterance(synth).voice).toEqual(enUS)
+  })
+
+  it('Safari 上优先自然女声，而不是排在前面的机械音色', () => {
+    const fred = { name: 'Fred', lang: 'en-US' } as SpeechSynthesisVoice
+    const alex = { name: 'Alex', lang: 'en-US' } as SpeechSynthesisVoice
+    const synth = makeSynth([], [fred, alex, enUS])
+    createTTS(synth as unknown as SpeechSynthesis).speak('C')
+    expect(lastUtterance(synth).voice).toEqual(enUS)
+  })
+
+  it('Enhanced/Premium 音色优先于同名的普通音色', () => {
+    const enhanced = { name: 'Samantha (Enhanced)', lang: 'en-US' } as SpeechSynthesisVoice
+    const synth = makeSynth([], [enUS, enhanced])
+    createTTS(synth as unknown as SpeechSynthesis).speak('C')
+    expect(lastUtterance(synth).voice).toEqual(enhanced)
+  })
+
+  it('设备只装了趣味音色时仍然朗读，不做排除', () => {
+    const fred = { name: 'Fred', lang: 'en-US' } as SpeechSynthesisVoice
+    const synth = makeSynth([], [fred])
+    createTTS(synth as unknown as SpeechSynthesis).speak('C')
+    expect(lastUtterance(synth).voice).toEqual(fred)
   })
 
   it('没有英文语音时不把中文语音赋给朗读器', () => {

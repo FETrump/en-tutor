@@ -102,12 +102,12 @@ describe('LevelView 答题流程', () => {
     expect(w.find('.q-counter').text()).toBe('2 / 4')
   })
 
-  it('U2 听音选图：朗读先念英文指令、中文解释，再念首字母和单词', async () => {
+  it('U2 听音选图：朗读先念英文指令、中文解释，再念单词', async () => {
     await mountLevel('u2l1')
     expect(speakSpy).toHaveBeenCalledWith([
       { text: 'Listen and choose the picture' },
       { text: '听一听，选出正确的图片', lang: 'zh' },
-      { text: 'C, cat' },
+      { text: 'cat' },
     ])
   })
 
@@ -137,14 +137,51 @@ describe('LevelView 答题流程', () => {
     expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'A' }])
   })
 
-  it('点喇叭「再听一遍」完整重读英文指令、中文和内容', async () => {
+  it('同一关卡切到下一题时只读题目内容，不再重复引导语', async () => {
+    const w = await mountLevel('u1l1')
+    speakSpy.mockClear()
+    await w.findAll('.option-card').find((b) => b.text() === 'A')!.trigger('click')
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 700))
+    await flushPromises()
+    expect(w.find('.q-counter').text()).toBe('2 / 5')
+    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'B' }])
+  })
+
+  it('U2 切到下一张卡片时只读题目内容，不再重复引导语', async () => {
+    const w = await mountLevel('u2l1')
+    speakSpy.mockClear()
+    await findImage(w, '猫').trigger('click')
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 700))
+    await flushPromises()
+    // 整个切题过程只应发生一次朗读，且不带引导语
+    expect(speakSpy).toHaveBeenCalledTimes(1)
+    // 与手动点音标一致，只读单词本身，走同一个系统语音
+    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'dog' }])
+  })
+
+  it('点喇叭「再听一遍」只重读题目内容，不重复引导语', async () => {
     const w = await mountLevel('u1l1')
     speakSpy.mockClear()
     await w.find('.speaker-btn').trigger('click')
+    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'A' }])
+  })
+
+  it('U2 点喇叭只重读单词，不念拼读字母和引导语', async () => {
+    const w = await mountLevel('u2l1')
+    speakSpy.mockClear()
+    await w.find('.speaker-btn').trigger('click')
+    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'cat' }])
+  })
+
+  it('配对题点喇叭仍重读引导语（没有题目单词可读）', async () => {
+    const w = await mountLevel('u1l6')
+    speakSpy.mockClear()
+    await w.find('.speaker-btn').trigger('click')
     expect(speakSpy).toHaveBeenLastCalledWith([
-      { text: 'Listen and choose the letter' },
-      { text: '听一听，选出正确的字母', lang: 'zh' },
-      { text: 'A' },
+      { text: 'Match the pairs' },
+      { text: '先点左边，再点右边，帮字母找到好朋友', lang: 'zh' },
     ])
   })
 
