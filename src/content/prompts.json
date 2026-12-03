@@ -2,11 +2,13 @@
   "en": {
     "letter-pick": "Listen and choose the letter",
     "image-pick": "Listen and choose the picture",
-    "match-pairs": "Match the pairs"
+    "match-pairs": "Match the pairs",
+    "phonics": "Listen and say the sound"
   },
   "zh": {
     "letter-pick": "听一听，选出正确的字母",
     "image-pick": "听一听，选出正确的图片",
-    "match-pairs": "先点左边，再点右边，帮字母找到好朋友"
+    "match-pairs": "先点左边，再点右边，帮字母找到好朋友",
+    "phonics": "点一点，听一听，跟着读出这个音"
   }
 }

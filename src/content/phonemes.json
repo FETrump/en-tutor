@@ -1,0 +1,100 @@
+{
+  "groups": [
+    {
+      "key": "vowel-single",
+      "title": "单元音",
+      "symbols": [
+        { "ipa": "iː", "say": "ee", "tip": "长音，嘴角向两边拉开" },
+        { "ipa": "ɪ", "say": "ih", "tip": "短音，舌头放松，像轻轻的“衣”" },
+        { "ipa": "e", "say": "eh", "tip": "嘴巴半张，像“哎”的前半截" },
+        { "ipa": "æ", "say": "ah", "tip": "嘴巴张大，像“啊”和“哎”之间" },
+        { "ipa": "ɑː", "say": "ahh", "tip": "长音，嘴巴张大，像“啊”拖长" },
+        { "ipa": "ɒ", "say": "aw", "tip": "短音，嘴巴圆圆的，像“奥”" },
+        { "ipa": "ɔː", "say": "aww", "tip": "长音，嘴巴圆圆，像“奥”拖长" },
+        { "ipa": "ʊ", "say": "oo", "tip": "短音，嘴巴收圆，像轻轻的“乌”" },
+        { "ipa": "uː", "say": "ooo", "tip": "长音，嘴巴噘圆，像“乌”拖长" },
+        { "ipa": "ʌ", "say": "uh", "tip": "短音，嘴巴半张，像短促的“啊”" },
+        { "ipa": "ɜː", "say": "err", "tip": "长音，舌头居中，像“饿”拖长" },
+        { "ipa": "ə", "say": "uh", "tip": "最轻的短音，像轻轻“呃”一声" }
+      ]
+    },
+    {
+      "key": "vowel-double",
+      "title": "双元音",
+      "symbols": [
+        { "ipa": "eɪ", "say": "ay", "tip": "从“哎”滑到“衣”" },
+        { "ipa": "aɪ", "say": "eye", "tip": "从“啊”滑到“衣”" },
+        { "ipa": "ɔɪ", "say": "oy", "tip": "从“奥”滑到“衣”" },
+        { "ipa": "aʊ", "say": "ow", "tip": "从“啊”滑到“乌”" },
+        { "ipa": "əʊ", "say": "oh", "tip": "从“呃”滑到“乌”" },
+        { "ipa": "ɪə", "say": "ee-uh", "tip": "从“衣”滑到“呃”" },
+        { "ipa": "eə", "say": "eh-uh", "tip": "从“哎”滑到“呃”" },
+        { "ipa": "ʊə", "say": "oo-uh", "tip": "从“乌”滑到“呃”" }
+      ]
+    },
+    {
+      "key": "plosive",
+      "title": "爆破音",
+      "symbols": [
+        { "ipa": "p", "say": "puh", "tip": "双唇闭紧再放开，不振动声带" },
+        { "ipa": "b", "say": "buh", "tip": "双唇闭紧再放开，振动声带" },
+        { "ipa": "t", "say": "tuh", "tip": "舌尖抵住上牙再放开，不振动声带" },
+        { "ipa": "d", "say": "duh", "tip": "舌尖抵住上牙再放开，振动声带" },
+        { "ipa": "k", "say": "kuh", "tip": "舌根抵住上腭再放开，不振动声带" },
+        { "ipa": "ɡ", "say": "guh", "tip": "舌根抵住上腭再放开，振动声带" }
+      ]
+    },
+    {
+      "key": "fricative",
+      "title": "摩擦音",
+      "symbols": [
+        { "ipa": "f", "say": "fuh", "tip": "上牙轻咬下唇吹气，不振动声带" },
+        { "ipa": "v", "say": "vuh", "tip": "上牙轻咬下唇，振动声带" },
+        { "ipa": "θ", "say": "thuh", "tip": "舌尖放在上下牙之间吹气，不振动声带" },
+        { "ipa": "ð", "say": "thuh", "tip": "舌尖放在上下牙之间，振动声带" },
+        { "ipa": "s", "say": "suh", "tip": "牙齿靠近吹出细气，像小蛇“嘶”" },
+        { "ipa": "z", "say": "zuh", "tip": "像“嘶”但振动声带，像小蜜蜂" },
+        { "ipa": "ʃ", "say": "shuh", "tip": "嘴巴噘圆吹气，像“嘘”" },
+        { "ipa": "ʒ", "say": "zhuh", "tip": "像“嘘”但振动声带" },
+        { "ipa": "h", "say": "huh", "tip": "张大嘴哈气，像“哈”" },
+        { "ipa": "r", "say": "ruh", "tip": "舌尖卷起不碰上腭，振动声带" }
+      ]
+    },
+    {
+      "key": "affricate",
+      "title": "破擦音",
+      "symbols": [
+        { "ipa": "tʃ", "say": "chuh", "tip": "先挡住再送气，像“吃”" },
+        { "ipa": "dʒ", "say": "juh", "tip": "像“吃”但振动声带，像“知”" },
+        { "ipa": "tr", "say": "truh", "tip": "t 和 r 连在一起读" },
+        { "ipa": "dr", "say": "druh", "tip": "d 和 r 连在一起读" },
+        { "ipa": "ts", "say": "tsuh", "tip": "t 和 s 连在一起读，像“次”" },
+        { "ipa": "dz", "say": "dzuh", "tip": "d 和 z 连在一起读，像“资”" }
+      ]
+    },
+    {
+      "key": "nasal",
+      "title": "鼻音",
+      "symbols": [
+        { "ipa": "m", "say": "muh", "tip": "双唇闭紧，声音从鼻子出来" },
+        { "ipa": "n", "say": "nuh", "tip": "舌尖抵住上牙，声音从鼻子出来" },
+        { "ipa": "ŋ", "say": "nguh", "tip": "舌根抬起，声音从鼻子出来，像“嗯”" }
+      ]
+    },
+    {
+      "key": "lateral",
+      "title": "舌侧音",
+      "symbols": [
+        { "ipa": "l", "say": "luh", "tip": "舌尖抵住上牙，声音从舌头两边出来" }
+      ]
+    },
+    {
+      "key": "semivowel",
+      "title": "半元音",
+      "symbols": [
+        { "ipa": "w", "say": "wuh", "tip": "双唇噘圆再放开，像“我”的开头" },
+        { "ipa": "j", "say": "yuh", "tip": "舌面抬起再放开，像“呀”的开头" }
+      ]
+    }
+  ]
+}

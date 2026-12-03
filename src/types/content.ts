@@ -60,3 +60,27 @@ export interface ContentFile {
   version: number
   units: Unit[]
 }
+
+/** 音标页的一张音标卡：符号与发音提示 */
+export interface Phoneme {
+  /** 国际音标符号（不含首尾斜杠），如 "iː" */
+  ipa: string
+  /**
+   * 送给系统语音的发音文本，只用于朗读、不显示在页面上。
+   * 用可拼读的近似拼写让语音引擎发出这个音素本身（如 "puh"、"ee"）。
+   */
+  say: string
+  /** 发音提示（中文），帮孩子找到嘴型 */
+  tip: string
+}
+
+/** 音标分组：单元音、双元音、爆破音…… */
+export interface PhonemeGroup {
+  key: string
+  title: string
+  symbols: Phoneme[]
+}
+
+export interface PhonemesFile {
+  groups: PhonemeGroup[]
+}

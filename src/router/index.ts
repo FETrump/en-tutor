@@ -6,7 +6,10 @@ import LevelView from '../views/LevelView.vue'
 export default createRouter({
   history: createWebHashHistory(),
   routes: [
-    { path: '/', name: 'home', component: HomeView },
+    // meta.tabbar：主页面显示底部导航；答题与结算页不显示，避免误触离开
+    { path: '/', name: 'home', component: HomeView, meta: { tabbar: true } },
+    { path: '/phonics', name: 'phonics', component: () => import('../views/PhonicsView.vue'), meta: { tabbar: true } },
+    { path: '/profile', name: 'profile', component: () => import('../views/ProfileView.vue'), meta: { tabbar: true } },
     { path: '/level/:id', name: 'level', component: LevelView },
     { path: '/result/:id', name: 'result', component: () => import('../views/ResultView.vue') },
     { path: '/settings', name: 'settings', component: () => import('../views/SettingsView.vue') },

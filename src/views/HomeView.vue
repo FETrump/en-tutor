@@ -134,8 +134,9 @@ function trailPath(total: number): string {
   max-width: 860px;
   margin: 0 auto;
   /* 安全区取较大值：刘海屏竖屏也不贴边 */
+  /* 底部固定导航占位，最后一个单元不会被 tabbar 遮住 */
+  padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 24px);
   padding-right: max(var(--page-pad), env(safe-area-inset-right));
-  padding-bottom: 80px;
   padding-left: max(var(--page-pad), env(safe-area-inset-left));
 }
 .map-header {
