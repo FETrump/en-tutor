@@ -254,6 +254,17 @@ describe('LevelView 答题流程', () => {
     ])
   })
 
+  it('U3 拼读题：喇叭、音块、合起来读整合在同一工具栏', async () => {
+    const w = await mountLevel('u3l1')
+    expect(w.find('.prompt-card').exists()).toBe(false)
+    const toolbar = w.find('.blend-toolbar')
+    expect(toolbar.exists()).toBe(true)
+    expect(toolbar.find('.speaker-btn').exists()).toBe(true)
+    expect(toolbar.findAll('.sound-chip')).toHaveLength(3)
+    expect(toolbar.find('.blend-btn').exists()).toBe(true)
+    expect(toolbar.find('.q-hint').text()).toContain('合起来读')
+  })
+
   it('U3 句子题：进关只朗读完整句子', async () => {
     await mountLevel('u3l4')
     expect(speakSpy).toHaveBeenCalledWith([{ text: 'It is a cat.' }])

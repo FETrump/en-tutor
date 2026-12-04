@@ -208,7 +208,8 @@ onUnmounted(() => speech.cancel())
     </div>
 
     <div class="question-area">
-      <div class="prompt-card">
+      <!-- 拼读题把喇叭、音块、合起来读整合进同一工具栏，由组件内部渲染提示 -->
+      <div v-if="question.type !== 'phonics-blend'" class="prompt-card">
         <SpeakerButton v-if="speakerParts.length" :parts="speakerParts" />
         <p class="q-hint">{{ hintText }}</p>
       </div>
@@ -235,6 +236,8 @@ onUnmounted(() => speech.cancel())
         :disabled="phase !== 'answering'"
         :picked="picked"
         :status="answerStatus"
+        :hint="hintText"
+        :speaker-parts="speakerParts"
         @select="handlePick"
       />
       <SentenceBuild

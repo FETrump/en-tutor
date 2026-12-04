@@ -69,6 +69,17 @@ describe('PhonicsBlend', () => {
     expect(w.findAll('.image-card')).toHaveLength(4)
   })
 
+  it('喇叭、音块、合起来读与中文提示整合在同一工具栏', () => {
+    const w = mount(PhonicsBlend, {
+      props: { question, disabled: false, hint: '点音块，再合起来读', speakerParts: [{ text: 'cat' }] },
+    })
+    const toolbar = w.find('.blend-toolbar')
+    expect(toolbar.find('.speaker-btn').exists()).toBe(true)
+    expect(toolbar.findAll('.sound-chip')).toHaveLength(3)
+    expect(toolbar.find('.blend-btn').exists()).toBe(true)
+    expect(toolbar.find('.q-hint').text()).toBe('点音块，再合起来读')
+  })
+
   it('点音块朗读该音块', async () => {
     const w = mount(PhonicsBlend, { props: { question, disabled: false } })
     await w.findAll('.sound-chip')[1].trigger('click')

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import type { AnswerStatus, ImagePickQuestion, PhonicsBlendQuestion } from '../types/content'
+import type { SpeechPart } from '../composables/useTTS'
 import { useSpeech } from '../composables/useSpeech'
 import ImagePick from './ImagePick.vue'
 import SpeakerIcon from './SpeakerIcon.vue'
+import SpeakerButton from './SpeakerButton.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -11,8 +13,10 @@ const props = withDefaults(
     disabled: boolean
     picked?: string | null
     status?: AnswerStatus
+    hint?: string
+    speakerParts?: SpeechPart[]
   }>(),
-  { picked: null, status: 'idle' },
+  { picked: null, status: 'idle', hint: '', speakerParts: () => [] },
 )
 const emit = defineEmits<{ select: [word: string] }>()
 const speech = useSpeech()
@@ -59,24 +63,31 @@ function blend(): void {
 
 <template>
   <div class="phonics-board">
-    <div class="sound-row" aria-label="音块">
-      <button
-        v-for="(sound, i) in question.sounds"
-        :key="sound.ipa"
-        class="sound-chip"
-        :class="{ playing: playing && activeSound === i }"
-        :disabled="disabled"
-        @click="readSound(i)"
-      >
-        <span class="sound-ipa">/{{ sound.ipa }}/</span>
-      </button>
+    <!-- 顶部喇叭、音块、合起来读合并为一条紧凑工具栏，给下方图片留出一屏空间 -->
+    <div class="blend-toolbar">
+      <div class="blend-tools">
+        <SpeakerButton v-if="speakerParts.length" :parts="speakerParts" />
+        <div class="sound-row" aria-label="音块">
+          <button
+            v-for="(sound, i) in question.sounds"
+            :key="sound.ipa"
+            class="sound-chip"
+            :class="{ playing: playing && activeSound === i }"
+            :disabled="disabled"
+            @click="readSound(i)"
+          >
+            <span class="sound-ipa">/{{ sound.ipa }}/</span>
+          </button>
+        </div>
+        <button class="blend-btn" :class="{ playing: playing && blending }" :disabled="disabled" @click="blend">
+          <!-- 与图片音标旁的喇叭共用同一个图标组件；固定尺寸避免手机窄屏被 flex 压缩变形 -->
+          <SpeakerIcon class="blend-icon" />
+          <span>合起来读</span>
+          <span class="blend-word">{{ question.speak }}</span>
+        </button>
+      </div>
+      <p v-if="hint" class="q-hint">{{ hint }}</p>
     </div>
-    <button class="blend-btn" :class="{ playing: playing && blending }" :disabled="disabled" @click="blend">
-      <!-- 与图片音标旁的喇叭共用同一个图标组件；固定尺寸避免手机窄屏被 flex 压缩变形 -->
-      <SpeakerIcon class="blend-icon" />
-      <span>合起来读</span>
-      <span class="blend-word">{{ question.speak }}</span>
-    </button>
     <ImagePick
       :question="picker"
       :disabled="disabled"
@@ -92,19 +103,49 @@ function blend(): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(14px, 2.4vh, 22px);
+  gap: clamp(10px, 1.6vh, 16px);
   width: 100%;
+}
+/* 喇叭 + 音块 + 合起来读：同一张卡片、同一行，中文提示缩成底部小字 */
+.blend-toolbar {
+  --speaker: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1vh, 10px);
+  width: 100%;
+  max-width: 760px;
+  padding: clamp(8px, 1.2vw, 12px) clamp(12px, 2vw, 20px);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+}
+.blend-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.6vw, 16px);
+  width: 100%;
+}
+.q-hint {
+  font-size: clamp(15px, 1.8vw, 19px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  text-align: center;
 }
 .sound-row {
   display: flex;
   justify-content: center;
-  gap: clamp(14px, 2.4vw, 24px);
+  gap: clamp(10px, 1.6vw, 16px);
 }
 .sound-chip {
   /* 儿童点按区 ≥ 80px */
-  min-width: clamp(88px, 12vw, 120px);
+  min-width: clamp(72px, 9vw, 100px);
   min-height: 80px;
-  padding: 8px 18px;
+  padding: 6px 14px;
   border: 2px solid var(--border);
   border-radius: 18px;
   background: var(--surface);
