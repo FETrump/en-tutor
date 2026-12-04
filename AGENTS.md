@@ -40,14 +40,14 @@ public/
   icon*.png              PWA 图标（由 scripts/make-icons.mjs 生成）
 scripts/                 make_voice.py / download-emoji.mjs / make-icons.mjs
 tests/                   单测
-docs/                    设计文档与实施计划（禁止提交 git）
+docs/                    设计文档与实施计划（纳入 git 版本控制）
 ```
 
 ## 硬性约定
 
 1. **中文**：UI 文案、代码注释、commit message 全部中文
 2. **Commit**：`type(scope): 中文摘要`，scope 用真实模块小写英文；一个 commit 只讲一个主题
-3. **`docs/` 不提交**（已在 `.gitignore`）；不要删除其中的设计文档与计划
+3. **`docs/` 纳入 Git 提交**；不要删除其中的设计文档与计划
 4. **iPad 横屏**：无 hover 依赖、点击区 ≥ 80px
 5. **儿童体验**：答错不扣分、不出现惩罚性文案；关卡结束文案固定为
    `学完啦！休息一会儿吧 👋`
