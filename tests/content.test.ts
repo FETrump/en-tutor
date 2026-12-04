@@ -12,9 +12,9 @@ describe('关卡数据校验', () => {
     expect(units.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8'])
   })
 
-  it('首期 u1、u2 为 active，其余单元 planned 且无关卡', () => {
+  it('u1–u3 为 active，其余单元 planned 且无关卡', () => {
     const active = units.filter((u) => u.status === 'active')
-    expect(active.map((u) => u.id)).toEqual(['u1', 'u2'])
+    expect(active.map((u) => u.id)).toEqual(['u1', 'u2', 'u3'])
     units.filter((u) => u.status === 'planned').forEach((u) => {
       expect(u.levels).toEqual([])
     })
@@ -120,6 +120,62 @@ describe('U2 听音选图数据校验', () => {
       'baby', 'boy', 'girl', 'man', 'woman']) {
       expect(answers.has(word), `缺少主题词 ${word}`).toBe(true)
     }
+  })
+})
+
+describe('U3 拼读与句子数据校验', () => {
+  const u3 = units.find((u) => u.id === 'u3')!
+
+  it('u3 active，共 7 关且每关 4–6 题', () => {
+    expect(u3.status).toBe('active')
+    expect(u3.levels).toHaveLength(7)
+    u3.levels.forEach((l) => {
+      expect(l.questions.length).toBeGreaterThanOrEqual(4)
+      expect(l.questions.length).toBeLessThanOrEqual(6)
+    })
+  })
+
+  it('拼读题：3 个音块、4 个唯一选项、答案命中且图片存在', () => {
+    const blends = u3.levels.flatMap((l) => l.questions).filter((q) => q.type === 'phonics-blend')
+    expect(blends.length).toBeGreaterThan(0)
+    blends.forEach((q) => {
+      expect(q.sounds).toHaveLength(3)
+      expect(q.options).toHaveLength(4)
+      expect(new Set(q.options.map((o) => o.word)).size).toBe(4)
+      expect(q.options.map((o) => o.word)).toContain(q.answer)
+      q.options.forEach((o) => {
+        expect(o.phonetic.length).toBeGreaterThan(1)
+        expect(existsSync(join(process.cwd(), 'public', o.src)), `缺少图片 ${o.src}`).toBe(true)
+      })
+    })
+  })
+
+  it('句子题：词块可拼回完整句子，语义图存在', () => {
+    const sentences = u3.levels.flatMap((l) => l.questions).filter((q) => q.type === 'sentence-build')
+    expect(sentences.length).toBeGreaterThan(0)
+    sentences.forEach((q) => {
+      expect(q.words.join(' ')).toBe(q.speak)
+      expect(q.words.length).toBeGreaterThanOrEqual(3)
+      expect(existsSync(join(process.cwd(), 'public', q.image.src)), `缺少图片 ${q.image.src}`).toBe(true)
+    })
+  })
+
+  it('覆盖全部 CVC 词与三种句型', () => {
+    const answers = new Set(
+      u3.levels
+        .flatMap((l) => l.questions)
+        .flatMap((q) => (q.type === 'phonics-blend' ? [q.answer] : [])),
+    )
+    for (const word of ['cat', 'pen', 'pig', 'dog', 'hot', 'bus', 'sun', 'cup', 'log']) {
+      expect(answers.has(word), `缺少拼读词 ${word}`).toBe(true)
+    }
+    const speaks = u3.levels
+      .flatMap((l) => l.questions)
+      .filter((q) => q.type === 'sentence-build')
+      .map((q) => q.speak)
+    expect(speaks.some((s) => s.startsWith('It is'))).toBe(true)
+    expect(speaks.some((s) => s.startsWith('I like'))).toBe(true)
+    expect(speaks.some((s) => s.startsWith('I see'))).toBe(true)
   })
 })
 
