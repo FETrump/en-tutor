@@ -63,12 +63,26 @@ export interface SentenceBuildQuestion {
   image: { src: string; alt: string }
 }
 
+/** 字母组合题：听单词，从 4 个字母组合中选出它包含的那个 */
+export interface DigraphPickQuestion {
+  type: 'digraph-pick'
+  /** 要学习和朗读的完整单词，如 "ship" */
+  word: string
+  /** 图片提示，使用本地素材 */
+  image: { src: string; alt: string }
+  /** 4 个字母组合选项，如 ["sh", "ch", "th", "ee"] */
+  options: string[]
+  /** 正确字母组合，必须是 word 的子串 */
+  answer: string
+}
+
 export type Question =
   | LetterPickQuestion
   | MatchPairsQuestion
   | ImagePickQuestion
   | PhonicsBlendQuestion
   | SentenceBuildQuestion
+  | DigraphPickQuestion
 
 export interface Level {
   id: string

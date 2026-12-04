@@ -253,5 +253,8 @@ describe('双语提示', () => {
     expect(prompts.zh['phonics-blend']).toBeTruthy()
     expect(prompts.en['sentence-build']).toBeTruthy()
     expect(prompts.zh['sentence-build']).toBeTruthy()
+    // 新增题型即使暂未接入数据，也必须先准备好成对提示
+    expect(prompts.en['digraph-pick']).toBeTruthy()
+    expect(prompts.zh['digraph-pick']).toBeTruthy()
   })
 })
