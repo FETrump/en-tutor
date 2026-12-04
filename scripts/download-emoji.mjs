@@ -52,6 +52,39 @@ const FILES = {
   'girl.svg': '1f467',
   'man.svg': '1f468',
   'woman.svg': '1f469',
+  // U3 拼读
+  'pen.svg': '1f58a',
+  'pig.svg': '1f437',
+  'hot.svg': '1f975',
+  'bus.svg': '1f68c',
+  'sun.svg': '2600',
+  'cup.svg': '1f964',
+  'log.svg': '1fab5',
+  'car.svg': '1f697',
+  // U4 衣物
+  'hat.svg': '1f3a9',
+  'shirt.svg': '1f455',
+  'pants.svg': '1f456',
+  'shoes.svg': '1f45f',
+  'socks.svg': '1f9e6',
+  'coat.svg': '1f9e5',
+  // U4 天气
+  'rain.svg': '1f327',
+  'snow.svg': '2744',
+  'cloud.svg': '2601',
+  'wind.svg': '1f4a8',
+  'rainbow.svg': '1f308',
+  // U4 交通
+  'bike.svg': '1f6b2',
+  'train.svg': '1f686',
+  'plane.svg': '2708',
+  'boat.svg': '26f5',
+  // U4 学校
+  'book.svg': '1f4d5',
+  'pencil.svg': '270f',
+  'bag.svg': '1f392',
+  'ruler.svg': '1f4cf',
+  'scissors.svg': '2702',
 }
 const BASE = 'https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg'
 
