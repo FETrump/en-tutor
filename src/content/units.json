@@ -437,7 +437,81 @@
         }
       ]
     },
-    { "id": "u4", "title": "进阶词汇", "subtitle": "敬请期待", "color": "#FF9630", "status": "planned", "levels": [] },
+    {
+      "id": "u4",
+      "title": "进阶词汇",
+      "icon": "/emoji/shirt.svg",
+      "subtitle": "更多主题单词",
+      "color": "#FF9630",
+      "status": "active",
+      "levels": [
+        {
+          "id": "u4l1",
+          "title": "衣服",
+          "icon": "/emoji/shirt.svg",
+          "questions": [
+            { "type": "image-pick", "speak": "hat", "phonics": "H", "answer": "hat", "options": [{ "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }, { "word": "shirt", "src": "/emoji/shirt.svg", "alt": "衬衫", "phonetic": "ʃɜːrt" }, { "word": "socks", "src": "/emoji/socks.svg", "alt": "袜子", "phonetic": "sɒks" }, { "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }] },
+            { "type": "image-pick", "speak": "shirt", "phonics": "S", "answer": "shirt", "options": [{ "word": "shirt", "src": "/emoji/shirt.svg", "alt": "衬衫", "phonetic": "ʃɜːrt" }, { "word": "pants", "src": "/emoji/pants.svg", "alt": "裤子", "phonetic": "pænts" }, { "word": "shoes", "src": "/emoji/shoes.svg", "alt": "鞋子", "phonetic": "ʃuːz" }, { "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }] },
+            { "type": "image-pick", "speak": "pants", "phonics": "P", "answer": "pants", "options": [{ "word": "pants", "src": "/emoji/pants.svg", "alt": "裤子", "phonetic": "pænts" }, { "word": "shoes", "src": "/emoji/shoes.svg", "alt": "鞋子", "phonetic": "ʃuːz" }, { "word": "socks", "src": "/emoji/socks.svg", "alt": "袜子", "phonetic": "sɒks" }, { "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }] },
+            { "type": "image-pick", "speak": "shoes", "phonics": "S", "answer": "shoes", "options": [{ "word": "shoes", "src": "/emoji/shoes.svg", "alt": "鞋子", "phonetic": "ʃuːz" }, { "word": "socks", "src": "/emoji/socks.svg", "alt": "袜子", "phonetic": "sɒks" }, { "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }, { "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }] },
+            { "type": "image-pick", "speak": "socks", "phonics": "S", "answer": "socks", "options": [{ "word": "socks", "src": "/emoji/socks.svg", "alt": "袜子", "phonetic": "sɒks" }, { "word": "pants", "src": "/emoji/pants.svg", "alt": "裤子", "phonetic": "pænts" }, { "word": "shirt", "src": "/emoji/shirt.svg", "alt": "衬衫", "phonetic": "ʃɜːrt" }, { "word": "shoes", "src": "/emoji/shoes.svg", "alt": "鞋子", "phonetic": "ʃuːz" }] },
+            { "type": "image-pick", "speak": "coat", "phonics": "C", "answer": "coat", "options": [{ "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }, { "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }, { "word": "pants", "src": "/emoji/pants.svg", "alt": "裤子", "phonetic": "pænts" }, { "word": "shirt", "src": "/emoji/shirt.svg", "alt": "衬衫", "phonetic": "ʃɜːrt" }] }
+          ]
+        },
+        {
+          "id": "u4l2",
+          "title": "天气",
+          "icon": "/emoji/sun.svg",
+          "questions": [
+            { "type": "image-pick", "speak": "sun", "phonics": "S", "answer": "sun", "options": [{ "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }] },
+            { "type": "image-pick", "speak": "rain", "phonics": "R", "answer": "rain", "options": [{ "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "wind", "src": "/emoji/wind.svg", "alt": "风", "phonetic": "wɪnd" }] },
+            { "type": "image-pick", "speak": "snow", "phonics": "S", "answer": "snow", "options": [{ "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "wind", "src": "/emoji/wind.svg", "alt": "风", "phonetic": "wɪnd" }, { "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }] },
+            { "type": "image-pick", "speak": "cloud", "phonics": "C", "answer": "cloud", "options": [{ "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "wind", "src": "/emoji/wind.svg", "alt": "风", "phonetic": "wɪnd" }, { "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }, { "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }] },
+            { "type": "image-pick", "speak": "wind", "phonics": "W", "answer": "wind", "options": [{ "word": "wind", "src": "/emoji/wind.svg", "alt": "风", "phonetic": "wɪnd" }, { "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }, { "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }] },
+            { "type": "image-pick", "speak": "rainbow", "phonics": "R", "answer": "rainbow", "options": [{ "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }, { "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }] }
+          ]
+        },
+        {
+          "id": "u4l3",
+          "title": "交通工具",
+          "icon": "/emoji/car.svg",
+          "questions": [
+            { "type": "image-pick", "speak": "car", "phonics": "C", "answer": "car", "options": [{ "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }, { "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "bike", "src": "/emoji/bike.svg", "alt": "自行车", "phonetic": "baɪk" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }] },
+            { "type": "image-pick", "speak": "bus", "phonics": "B", "answer": "bus", "options": [{ "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "bike", "src": "/emoji/bike.svg", "alt": "自行车", "phonetic": "baɪk" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }, { "word": "plane", "src": "/emoji/plane.svg", "alt": "飞机", "phonetic": "pleɪn" }] },
+            { "type": "image-pick", "speak": "bike", "phonics": "B", "answer": "bike", "options": [{ "word": "bike", "src": "/emoji/bike.svg", "alt": "自行车", "phonetic": "baɪk" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }, { "word": "plane", "src": "/emoji/plane.svg", "alt": "飞机", "phonetic": "pleɪn" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }] },
+            { "type": "image-pick", "speak": "train", "phonics": "T", "answer": "train", "options": [{ "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }, { "word": "plane", "src": "/emoji/plane.svg", "alt": "飞机", "phonetic": "pleɪn" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }, { "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }] },
+            { "type": "image-pick", "speak": "plane", "phonics": "P", "answer": "plane", "options": [{ "word": "plane", "src": "/emoji/plane.svg", "alt": "飞机", "phonetic": "pleɪn" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }, { "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }, { "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }] },
+            { "type": "image-pick", "speak": "boat", "phonics": "B", "answer": "boat", "options": [{ "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }, { "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }, { "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "bike", "src": "/emoji/bike.svg", "alt": "自行车", "phonetic": "baɪk" }] }
+          ]
+        },
+        {
+          "id": "u4l4",
+          "title": "学校物品",
+          "icon": "/emoji/book.svg",
+          "questions": [
+            { "type": "image-pick", "speak": "book", "phonics": "B", "answer": "book", "options": [{ "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }] },
+            { "type": "image-pick", "speak": "pen", "phonics": "P", "answer": "pen", "options": [{ "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }, { "word": "ruler", "src": "/emoji/ruler.svg", "alt": "尺子", "phonetic": "ˈruːlər" }] },
+            { "type": "image-pick", "speak": "pencil", "phonics": "P", "answer": "pencil", "options": [{ "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }, { "word": "ruler", "src": "/emoji/ruler.svg", "alt": "尺子", "phonetic": "ˈruːlər" }, { "word": "scissors", "src": "/emoji/scissors.svg", "alt": "剪刀", "phonetic": "ˈsɪzərz" }] },
+            { "type": "image-pick", "speak": "bag", "phonics": "B", "answer": "bag", "options": [{ "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }, { "word": "ruler", "src": "/emoji/ruler.svg", "alt": "尺子", "phonetic": "ˈruːlər" }, { "word": "scissors", "src": "/emoji/scissors.svg", "alt": "剪刀", "phonetic": "ˈsɪzərz" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }] },
+            { "type": "image-pick", "speak": "ruler", "phonics": "R", "answer": "ruler", "options": [{ "word": "ruler", "src": "/emoji/ruler.svg", "alt": "尺子", "phonetic": "ˈruːlər" }, { "word": "scissors", "src": "/emoji/scissors.svg", "alt": "剪刀", "phonetic": "ˈsɪzərz" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }] },
+            { "type": "image-pick", "speak": "scissors", "phonics": "S", "answer": "scissors", "options": [{ "word": "scissors", "src": "/emoji/scissors.svg", "alt": "剪刀", "phonetic": "ˈsɪzərz" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }] }
+          ]
+        },
+        {
+          "id": "u4l5",
+          "title": "单词大复习",
+          "icon": "/emoji/trophy.svg",
+          "questions": [
+            { "type": "image-pick", "speak": "hat", "phonics": "H", "answer": "hat", "options": [{ "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }] },
+            { "type": "image-pick", "speak": "rainbow", "phonics": "R", "answer": "rainbow", "options": [{ "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }, { "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }, { "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }] },
+            { "type": "image-pick", "speak": "bus", "phonics": "B", "answer": "bus", "options": [{ "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }, { "word": "ruler", "src": "/emoji/ruler.svg", "alt": "尺子", "phonetic": "ˈruːlər" }] },
+            { "type": "image-pick", "speak": "pencil", "phonics": "P", "answer": "pencil", "options": [{ "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }, { "word": "socks", "src": "/emoji/socks.svg", "alt": "袜子", "phonetic": "sɒks" }, { "word": "wind", "src": "/emoji/wind.svg", "alt": "风", "phonetic": "wɪnd" }, { "word": "plane", "src": "/emoji/plane.svg", "alt": "飞机", "phonetic": "pleɪn" }] },
+            { "type": "image-pick", "speak": "coat", "phonics": "C", "answer": "coat", "options": [{ "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "bike", "src": "/emoji/bike.svg", "alt": "自行车", "phonetic": "baɪk" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }] },
+            { "type": "image-pick", "speak": "snow", "phonics": "S", "answer": "snow", "options": [{ "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }, { "word": "shoes", "src": "/emoji/shoes.svg", "alt": "鞋子", "phonetic": "ʃuːz" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }] }
+          ]
+        }
+      ]
+    },
     { "id": "u5", "title": "拼读进阶", "subtitle": "敬请期待", "color": "#CE82FF", "status": "planned", "levels": [] },
     { "id": "u6", "title": "句子进阶", "subtitle": "敬请期待", "color": "#FF85A2", "status": "planned", "levels": [] },
     { "id": "u7", "title": "小故事阅读", "subtitle": "敬请期待", "color": "#29B6F6", "status": "planned", "levels": [] },

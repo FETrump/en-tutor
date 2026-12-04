@@ -12,9 +12,9 @@ describe('关卡数据校验', () => {
     expect(units.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8'])
   })
 
-  it('u1–u3 为 active，其余单元 planned 且无关卡', () => {
+  it('u1–u4 为 active，其余单元 planned 且无关卡', () => {
     const active = units.filter((u) => u.status === 'active')
-    expect(active.map((u) => u.id)).toEqual(['u1', 'u2', 'u3'])
+    expect(active.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4'])
     units.filter((u) => u.status === 'planned').forEach((u) => {
       expect(u.levels).toEqual([])
     })
@@ -176,6 +176,43 @@ describe('U3 拼读与句子数据校验', () => {
     expect(speaks.some((s) => s.startsWith('It is'))).toBe(true)
     expect(speaks.some((s) => s.startsWith('I like'))).toBe(true)
     expect(speaks.some((s) => s.startsWith('I see'))).toBe(true)
+  })
+})
+
+describe('U4 进阶词汇数据校验', () => {
+  const u4 = units.find((u) => u.id === 'u4')!
+  const picks = u4.levels
+    .flatMap((l) => l.questions)
+    .filter((q) => q.type === 'image-pick') as ImagePickQuestion[]
+
+  it('u4 active，共 5 关且每关 6 题', () => {
+    expect(u4.status).toBe('active')
+    expect(u4.levels).toHaveLength(5)
+    u4.levels.forEach((l) => expect(l.questions).toHaveLength(6))
+  })
+
+  it('每题 4 个唯一图片选项，答案命中，图片与音标完整', () => {
+    picks.forEach((q) => {
+      expect(q.options).toHaveLength(4)
+      expect(new Set(q.options.map((o) => o.word)).size).toBe(4)
+      expect(q.options.map((o) => o.word)).toContain(q.answer)
+      q.options.forEach((o) => {
+        expect(o.phonetic.length).toBeGreaterThan(1)
+        expect(existsSync(join(process.cwd(), 'public', o.src)), `缺少图片 ${o.src}`).toBe(true)
+      })
+    })
+  })
+
+  it('覆盖 24 个主题词', () => {
+    const answers = new Set(picks.map((q) => q.answer))
+    for (const word of [
+      'hat', 'shirt', 'pants', 'shoes', 'socks', 'coat',
+      'sun', 'rain', 'snow', 'cloud', 'wind', 'rainbow',
+      'car', 'bus', 'bike', 'train', 'plane', 'boat',
+      'book', 'pen', 'pencil', 'bag', 'ruler', 'scissors',
+    ]) {
+      expect(answers.has(word), `缺少主题词 ${word}`).toBe(true)
+    }
   })
 })
 
