@@ -3,7 +3,13 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import content from '../src/content/units.json'
 import prompts from '../src/content/prompts.json'
-import type { LetterPickQuestion, MatchPairsQuestion, ImagePickQuestion, Unit } from '../src/types/content'
+import type {
+  LetterPickQuestion,
+  MatchPairsQuestion,
+  ImagePickQuestion,
+  DigraphPickQuestion,
+  Unit,
+} from '../src/types/content'
 
 const units = content.units as Unit[]
 
@@ -12,9 +18,9 @@ describe('关卡数据校验', () => {
     expect(units.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8'])
   })
 
-  it('u1–u4 为 active，其余单元 planned 且无关卡', () => {
+  it('u1–u5 为 active，其余单元 planned 且无关卡', () => {
     const active = units.filter((u) => u.status === 'active')
-    expect(active.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4'])
+    expect(active.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4', 'u5'])
     units.filter((u) => u.status === 'planned').forEach((u) => {
       expect(u.levels).toEqual([])
     })
@@ -256,5 +262,47 @@ describe('双语提示', () => {
     // 新增题型即使暂未接入数据，也必须先准备好成对提示
     expect(prompts.en['digraph-pick']).toBeTruthy()
     expect(prompts.zh['digraph-pick']).toBeTruthy()
+  })
+})
+
+describe('U5 拼读进阶数据校验', () => {
+  const u5 = units.find((u) => u.id === 'u5')!
+  const digraphs = u5.levels
+    .flatMap((l) => l.questions)
+    .filter((q): q is DigraphPickQuestion => q.type === 'digraph-pick')
+
+  it('u5 active，共 5 关且每关 5–6 题', () => {
+    expect(u5.status).toBe('active')
+    expect(u5.levels).toHaveLength(5)
+    u5.levels.forEach((l) => {
+      expect(l.questions.length).toBeGreaterThanOrEqual(5)
+      expect(l.questions.length).toBeLessThanOrEqual(6)
+    })
+  })
+
+  it('字母组合题：4 个唯一选项、答案命中、单词包含答案且图片存在', () => {
+    expect(digraphs.length).toBeGreaterThan(0)
+    digraphs.forEach((q) => {
+      expect(q.options).toHaveLength(4)
+      expect(new Set(q.options).size).toBe(4)
+      expect(q.options).toContain(q.answer)
+      expect(q.word.includes(q.answer), `${q.word} 不包含 ${q.answer}`).toBe(true)
+      // 挖空按第一次出现定位，答案只能出现一次，避免题面歧义
+      expect(q.word.indexOf(q.answer)).toBe(q.word.lastIndexOf(q.answer))
+      expect(existsSync(join(process.cwd(), 'public', q.image.src)), `缺少图片 ${q.image.src}`).toBe(true)
+    })
+  })
+
+  it('覆盖 sh / ch / th / ee / oa 五个字母组合', () => {
+    const answers = new Set(digraphs.map((q) => q.answer))
+    for (const digraph of ['sh', 'ch', 'th', 'ee', 'oa']) {
+      expect(answers.has(digraph), `缺少字母组合 ${digraph}`).toBe(true)
+    }
+  })
+
+  it('u5l5 含 3 道双音节 image-pick', () => {
+    const review = u5.levels.find((l) => l.id === 'u5l5')!
+    const picks = review.questions.filter((q) => q.type === 'image-pick')
+    expect(picks.map((q) => q.answer).sort()).toEqual(['flower', 'rainbow', 'tiger'])
   })
 })

@@ -36,6 +36,7 @@ describe('主页关卡地图', () => {
       '/en-tutor/emoji/cat.svg',
       '/en-tutor/emoji/abc.svg',
       '/en-tutor/emoji/shirt.svg',
+      '/en-tutor/emoji/abc.svg',
     ])
     expect(badges[0].attributes('alt')).toBe('')
 

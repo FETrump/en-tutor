@@ -512,7 +512,78 @@
         }
       ]
     },
-    { "id": "u5", "title": "拼读进阶", "subtitle": "敬请期待", "color": "#CE82FF", "status": "planned", "levels": [] },
+    {
+      "id": "u5",
+      "title": "拼读进阶",
+      "icon": "/emoji/abc.svg",
+      "subtitle": "字母组合与双音节词",
+      "color": "#CE82FF",
+      "status": "active",
+      "levels": [
+        {
+          "id": "u5l1",
+          "title": "拼读 sh",
+          "icon": "/emoji/ship.svg",
+          "questions": [
+            { "type": "digraph-pick", "word": "ship", "image": { "src": "/emoji/ship.svg", "alt": "轮船" }, "options": ["sh", "ch", "th", "ee"], "answer": "sh" },
+            { "type": "digraph-pick", "word": "fish", "image": { "src": "/emoji/fish.svg", "alt": "鱼" }, "options": ["sh", "ch", "th", "oa"], "answer": "sh" },
+            { "type": "digraph-pick", "word": "shoes", "image": { "src": "/emoji/shoes.svg", "alt": "鞋子" }, "options": ["sh", "ch", "ee", "oa"], "answer": "sh" },
+            { "type": "digraph-pick", "word": "sheep", "image": { "src": "/emoji/sheep.svg", "alt": "绵羊" }, "options": ["sh", "th", "ee", "oa"], "answer": "sh" },
+            { "type": "digraph-pick", "word": "shark", "image": { "src": "/emoji/shark.svg", "alt": "鲨鱼" }, "options": ["sh", "ch", "th", "oa"], "answer": "sh" }
+          ]
+        },
+        {
+          "id": "u5l2",
+          "title": "拼读 ch",
+          "icon": "/emoji/cheese.svg",
+          "questions": [
+            { "type": "digraph-pick", "word": "chair", "image": { "src": "/emoji/chair.svg", "alt": "椅子" }, "options": ["ch", "sh", "th", "ee"], "answer": "ch" },
+            { "type": "digraph-pick", "word": "cheese", "image": { "src": "/emoji/cheese.svg", "alt": "奶酪" }, "options": ["ch", "sh", "ee", "oa"], "answer": "ch" },
+            { "type": "digraph-pick", "word": "chicken", "image": { "src": "/emoji/chicken.svg", "alt": "小鸡" }, "options": ["ch", "sh", "th", "oa"], "answer": "ch" },
+            { "type": "digraph-pick", "word": "cherry", "image": { "src": "/emoji/cherry.svg", "alt": "樱桃" }, "options": ["ch", "sh", "ee", "th"], "answer": "ch" },
+            { "type": "digraph-pick", "word": "chick", "image": { "src": "/emoji/chick.svg", "alt": "雏鸡" }, "options": ["ch", "th", "ee", "oa"], "answer": "ch" }
+          ]
+        },
+        {
+          "id": "u5l3",
+          "title": "拼读 th",
+          "icon": "/emoji/three.svg",
+          "questions": [
+            { "type": "digraph-pick", "word": "three", "image": { "src": "/emoji/three.svg", "alt": "数字三" }, "options": ["th", "sh", "ch", "ee"], "answer": "th" },
+            { "type": "digraph-pick", "word": "thumb", "image": { "src": "/emoji/thumb.svg", "alt": "大拇指" }, "options": ["th", "sh", "ch", "oa"], "answer": "th" },
+            { "type": "digraph-pick", "word": "mouth", "image": { "src": "/emoji/mouth.svg", "alt": "嘴巴" }, "options": ["th", "sh", "ee", "oa"], "answer": "th" },
+            { "type": "digraph-pick", "word": "teeth", "image": { "src": "/emoji/teeth.svg", "alt": "牙齿" }, "options": ["th", "ch", "ee", "oa"], "answer": "th" },
+            { "type": "digraph-pick", "word": "earth", "image": { "src": "/emoji/earth.svg", "alt": "地球" }, "options": ["th", "sh", "ch", "ee"], "answer": "th" }
+          ]
+        },
+        {
+          "id": "u5l4",
+          "title": "拼读 ee / oa",
+          "icon": "/emoji/tree.svg",
+          "questions": [
+            { "type": "digraph-pick", "word": "tree", "image": { "src": "/emoji/tree.svg", "alt": "树" }, "options": ["ee", "oa", "sh", "ch"], "answer": "ee" },
+            { "type": "digraph-pick", "word": "bee", "image": { "src": "/emoji/bee.svg", "alt": "蜜蜂" }, "options": ["ee", "oa", "th", "sh"], "answer": "ee" },
+            { "type": "digraph-pick", "word": "seed", "image": { "src": "/emoji/seed.svg", "alt": "种子" }, "options": ["ee", "oa", "ch", "th"], "answer": "ee" },
+            { "type": "digraph-pick", "word": "boat", "image": { "src": "/emoji/boat.svg", "alt": "船" }, "options": ["oa", "ee", "sh", "ch"], "answer": "oa" },
+            { "type": "digraph-pick", "word": "coat", "image": { "src": "/emoji/coat.svg", "alt": "外套" }, "options": ["oa", "ee", "th", "sh"], "answer": "oa" },
+            { "type": "digraph-pick", "word": "goat", "image": { "src": "/emoji/goat.svg", "alt": "山羊" }, "options": ["oa", "ee", "ch", "th"], "answer": "oa" }
+          ]
+        },
+        {
+          "id": "u5l5",
+          "title": "双音节复习",
+          "icon": "/emoji/trophy.svg",
+          "questions": [
+            { "type": "digraph-pick", "word": "seashell", "image": { "src": "/emoji/seashell.svg", "alt": "贝壳" }, "options": ["sh", "ch", "th", "ee"], "answer": "sh" },
+            { "type": "digraph-pick", "word": "cheetah", "image": { "src": "/emoji/cheetah.svg", "alt": "猎豹" }, "options": ["ch", "sh", "ee", "oa"], "answer": "ch" },
+            { "type": "digraph-pick", "word": "toothbrush", "image": { "src": "/emoji/toothbrush.svg", "alt": "牙刷" }, "options": ["th", "sh", "ch", "ee"], "answer": "th" },
+            { "type": "image-pick", "speak": "flower", "phonics": "F", "answer": "flower", "options": [{ "word": "flower", "src": "/emoji/flower.svg", "alt": "花", "phonetic": "ˈflaʊər" }, { "word": "tree", "src": "/emoji/tree.svg", "alt": "树", "phonetic": "triː" }, { "word": "bee", "src": "/emoji/bee.svg", "alt": "蜜蜂", "phonetic": "biː" }, { "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }] },
+            { "type": "image-pick", "speak": "rainbow", "phonics": "R", "answer": "rainbow", "options": [{ "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }, { "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "flower", "src": "/emoji/flower.svg", "alt": "花", "phonetic": "ˈflaʊər" }] },
+            { "type": "image-pick", "speak": "tiger", "phonics": "T", "answer": "tiger", "options": [{ "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎", "phonetic": "ˈtaɪɡər" }, { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" }, { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" }, { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子", "phonetic": "ˈmʌŋki" }] }
+          ]
+        }
+      ]
+    },
     { "id": "u6", "title": "句子进阶", "subtitle": "敬请期待", "color": "#FF85A2", "status": "planned", "levels": [] },
     { "id": "u7", "title": "小故事阅读", "subtitle": "敬请期待", "color": "#29B6F6", "status": "planned", "levels": [] },
     { "id": "u8", "title": "半年总复习", "subtitle": "敬请期待", "color": "#A0A0A0", "status": "planned", "levels": [] }
