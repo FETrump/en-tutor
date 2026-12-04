@@ -9,15 +9,23 @@ const route = useRoute()
 const showTabBar = computed(() => route.meta.tabbar === true)
 
 /**
+ * iOS Safari 只有页面注册过 touchstart 后才会稳定触发 :active 按下态，
+ * 这里挂一个空监听，保证所有按钮/卡片的按下反馈都能生效。
+ */
+function enablePressState(): void {}
+
+/**
  * iOS Safari 要求音频和系统语音先由用户手势触发一次才允许后续自动播放。
  * 这里监听全局首个 pointerdown，孩子点「开始」或任意按钮时一并完成音频与语音解锁。
  */
 onMounted(() => {
   document.addEventListener('pointerdown', unlockAudio, { once: true })
+  document.addEventListener('touchstart', enablePressState, { passive: true })
 })
 
 onUnmounted(() => {
   document.removeEventListener('pointerdown', unlockAudio)
+  document.removeEventListener('touchstart', enablePressState)
 })
 </script>
 

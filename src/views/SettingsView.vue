@@ -150,6 +150,7 @@ function requestReset(): void {
   border-top: 2px solid #f0f0f0;
   cursor: pointer;
 }
+.set-row:active { background: #f4f4f4; border-radius: 12px; }
 .set-row input { width: clamp(26px, 3vw, 32px); height: clamp(26px, 3vw, 32px); accent-color: var(--primary); }
 .row-title { font-weight: 700; }
 .set-row .row-stars { margin-left: auto; letter-spacing: 2px; color: var(--yellow-dark); font-size: clamp(18px, 2.2vw, 22px); }

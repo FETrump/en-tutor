@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import App from '../src/App.vue'
@@ -26,6 +26,18 @@ describe('App 壳层', () => {
     expect(w.find('.rotate-tip').exists()).toBe(false)
     expect(w.find('.tabbar').exists()).toBe(true)
     expect(w.findAll('.tab')).toHaveLength(3)
+  })
+
+  it('注册 touchstart 空监听，让 iOS 能触发按下态', async () => {
+    const spy = vi.spyOn(document, 'addEventListener')
+    const router = makeRouter()
+    await router.push('/')
+    await router.isReady()
+    const w = mount(App, { global: { plugins: [router], stubs: { RouterView: true } } })
+
+    expect(spy).toHaveBeenCalledWith('touchstart', expect.any(Function), { passive: true })
+    w.unmount()
+    spy.mockRestore()
   })
 
   it('答题页隐藏底部导航，避免误触离开', async () => {

@@ -58,6 +58,16 @@ body {
   background: var(--bg);
 }
 
+/*
+ * 兜底按下反馈：没有单独写 :active 的可点击元素，按下时也轻微变暗。
+ * 不改变已有 translateY 下沉效果，只补一层所有设备都看得见的反馈。
+ */
+button:not(:disabled):active,
+a:active,
+[role='button']:active {
+  filter: brightness(0.95);
+}
+
 /* 3D 糖果按钮：底部实心投影，按下整体下沉 */
 .candy-btn {
   /* 儿童点按区硬下限：任何断点都不缩小 */
