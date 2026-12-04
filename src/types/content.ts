@@ -44,7 +44,7 @@ export interface PhonicsSound {
 /** 拼读合成题：听 3 个音块并合起来，再从 4 张图中选出单词 */
 export interface PhonicsBlendQuestion {
   type: 'phonics-blend'
-  /** 完整单词，用于「合起来」与自动朗读结尾 */
+  /** 完整单词，用于「合起来读」与自动朗读结尾 */
   speak: string
   /** 按单词发音顺序排列的 3 个音块 */
   sounds: PhonicsSound[]

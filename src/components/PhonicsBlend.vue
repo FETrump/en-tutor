@@ -9,7 +9,7 @@ const props = defineProps<{ question: PhonicsBlendQuestion; disabled: boolean }>
 const emit = defineEmits<{ select: [word: string] }>()
 const speech = useSpeech()
 
-/** 图片选择复用 ImagePick，拼读题只在上面加音块与「合起来」 */
+/** 图片选择复用 ImagePick，拼读题只在上面加音块与「合起来读」 */
 const picker = computed<ImagePickQuestion>(() => ({
   type: 'image-pick',
   speak: props.question.speak,
@@ -66,7 +66,7 @@ function blend(): void {
     <button class="blend-btn" :class="{ playing: playing && blending }" :disabled="disabled" @click="blend">
       <!-- 与图片音标旁的喇叭共用同一个图标组件；固定尺寸避免手机窄屏被 flex 压缩变形 -->
       <SpeakerIcon class="blend-icon" />
-      <span>合起来</span>
+      <span>合起来读</span>
       <span class="blend-word">{{ question.speak }}</span>
     </button>
     <ImagePick :question="picker" :disabled="disabled" @select="emit('select', $event)" />

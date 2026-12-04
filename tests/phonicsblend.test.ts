@@ -83,6 +83,12 @@ describe('PhonicsBlend', () => {
     expect(icon.attributes('viewBox')).toBe('0 0 24 24')
   })
 
+  it('按钮文案为「合起来读」并带完整单词', () => {
+    const w = mount(PhonicsBlend, { props: { question, disabled: false } })
+    expect(w.find('.blend-btn').text()).toContain('合起来读')
+    expect(w.find('.blend-word').text()).toBe('cat')
+  })
+
   it('「合起来」左侧图标与图片音标旁的喇叭是同一份图形', () => {
     // 音标默认隐藏，先打开才能取到图片卡上的喇叭图标做对比
     window.localStorage.setItem(PHONETIC_STORAGE_KEY, '1')
