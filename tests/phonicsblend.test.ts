@@ -1,9 +1,10 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import type { Ref } from 'vue'
 import PhonicsBlend from '../src/components/PhonicsBlend.vue'
 import { useSpeech } from '../src/composables/useSpeech'
+import { PHONETIC_STORAGE_KEY, resetPhoneticSettingSingleton } from '../src/composables/usePhoneticSetting'
 import type { SpeechPart } from '../src/composables/useTTS'
 import type { PhonicsBlendQuestion } from '../src/types/content'
 
@@ -57,6 +58,11 @@ beforeEach(() => {
   speech.speaking.value = false
 })
 
+afterEach(() => {
+  window.localStorage.removeItem(PHONETIC_STORAGE_KEY)
+  resetPhoneticSettingSingleton()
+})
+
 describe('PhonicsBlend', () => {
   it('渲染 3 个音块和 4 张图片', () => {
     const w = mount(PhonicsBlend, { props: { question, disabled: false } })
@@ -75,6 +81,18 @@ describe('PhonicsBlend', () => {
     const icon = w.find('.blend-icon')
     expect(icon.element.tagName.toLowerCase()).toBe('svg')
     expect(icon.attributes('viewBox')).toBe('0 0 24 24')
+  })
+
+  it('「合起来」左侧图标与图片音标旁的喇叭是同一份图形', () => {
+    // 音标默认隐藏，先打开才能取到图片卡上的喇叭图标做对比
+    window.localStorage.setItem(PHONETIC_STORAGE_KEY, '1')
+    resetPhoneticSettingSingleton()
+    const w = mount(PhonicsBlend, { props: { question, disabled: false } })
+    const blendPaths = w.findAll('.blend-icon path').map((p) => p.attributes('d'))
+    const phoneticPaths = w.findAll('.phonics-icon')[0].findAll('path').map((p) => p.attributes('d'))
+    expect(blendPaths).toHaveLength(3)
+    expect(phoneticPaths).toHaveLength(3)
+    expect(blendPaths).toEqual(phoneticPaths)
   })
 
   it('点「合起来」朗读完整单词', async () => {

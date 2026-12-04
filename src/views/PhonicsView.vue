@@ -6,6 +6,7 @@ import type { Phoneme, PhonemeGroup } from '../types/content'
 import { collectPhonemes } from '../utils/phonics'
 import { useSpeech } from '../composables/useSpeech'
 import SceneBackground from '../components/SceneBackground.vue'
+import SpeakerIcon from '../components/SpeakerIcon.vue'
 
 /** 音标数据按元音/辅音分好组，顺序即页面展示顺序 */
 const groups = phonemesFile.groups as PhonemeGroup[]
@@ -57,11 +58,7 @@ onUnmounted(() => speech.cancel())
           :aria-label="`朗读音标 ${symbol.ipa}`"
           @click="read(symbol)"
         >
-          <svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 9.5v5a1.5 1.5 0 0 0 1.5 1.5H8l4.6 3.6a1 1 0 0 0 1.6-.8V5.2a1 1 0 0 0-1.6-.8L8 8H5.5A1.5 1.5 0 0 0 4 9.5z" fill="currentColor" />
-            <path d="M16.2 8.4a5 5 0 0 1 0 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            <path d="M18.8 5.8a8.6 8.6 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
+          <SpeakerIcon class="sound-icon" />
           <span class="sound-ipa">/{{ symbol.ipa }}/</span>
           <span class="sound-tip">{{ symbol.tip }}</span>
         </button>

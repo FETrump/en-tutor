@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import type { ImagePickQuestion, PhonicsBlendQuestion } from '../types/content'
 import { useSpeech } from '../composables/useSpeech'
 import ImagePick from './ImagePick.vue'
+import SpeakerIcon from './SpeakerIcon.vue'
 
 const props = defineProps<{ question: PhonicsBlendQuestion; disabled: boolean }>()
 const emit = defineEmits<{ select: [word: string] }>()
@@ -63,12 +64,8 @@ function blend(): void {
       </button>
     </div>
     <button class="blend-btn" :class="{ playing: playing && blending }" :disabled="disabled" @click="blend">
-      <!-- 用固定尺寸 SVG 而不是 emoji：手机窄屏时 flex 不会压缩它，也不受各设备 emoji 字体宽高比影响 -->
-      <svg class="blend-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 9.5v5a1.5 1.5 0 0 0 1.5 1.5H8l4.6 3.6a1 1 0 0 0 1.6-.8V5.2a1 1 0 0 0-1.6-.8L8 8H5.5A1.5 1.5 0 0 0 4 9.5z" fill="currentColor" />
-        <path d="M16.2 8.4a5 5 0 0 1 0 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-        <path d="M18.8 5.8a8.6 8.6 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      </svg>
+      <!-- 与图片音标旁的喇叭共用同一个图标组件；固定尺寸避免手机窄屏被 flex 压缩变形 -->
+      <SpeakerIcon class="blend-icon" />
       <span>合起来</span>
       <span class="blend-word">{{ question.speak }}</span>
     </button>
