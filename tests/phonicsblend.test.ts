@@ -70,6 +70,13 @@ describe('PhonicsBlend', () => {
     expect(speakSpy).toHaveBeenCalledWith([{ text: 'ah' }])
   })
 
+  it('「合起来」左侧图标使用固定尺寸 SVG，避免手机端被压扁', () => {
+    const w = mount(PhonicsBlend, { props: { question, disabled: false } })
+    const icon = w.find('.blend-icon')
+    expect(icon.element.tagName.toLowerCase()).toBe('svg')
+    expect(icon.attributes('viewBox')).toBe('0 0 24 24')
+  })
+
   it('点「合起来」朗读完整单词', async () => {
     const w = mount(PhonicsBlend, { props: { question, disabled: false } })
     await w.find('.blend-btn').trigger('click')

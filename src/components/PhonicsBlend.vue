@@ -63,7 +63,12 @@ function blend(): void {
       </button>
     </div>
     <button class="blend-btn" :class="{ playing: playing && blending }" :disabled="disabled" @click="blend">
-      <span class="blend-icon" aria-hidden="true">🔊</span>
+      <!-- 用固定尺寸 SVG 而不是 emoji：手机窄屏时 flex 不会压缩它，也不受各设备 emoji 字体宽高比影响 -->
+      <svg class="blend-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5a1.5 1.5 0 0 0 1.5 1.5H8l4.6 3.6a1 1 0 0 0 1.6-.8V5.2a1 1 0 0 0-1.6-.8L8 8H5.5A1.5 1.5 0 0 0 4 9.5z" fill="currentColor" />
+        <path d="M16.2 8.4a5 5 0 0 1 0 7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <path d="M18.8 5.8a8.6 8.6 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
       <span>合起来</span>
       <span class="blend-word">{{ question.speak }}</span>
     </button>
@@ -121,7 +126,12 @@ function blend(): void {
 }
 .blend-btn:active { transform: translateY(5px); box-shadow: none; }
 .blend-word { font-size: clamp(22px, 2.8vw, 30px); }
-.blend-icon { font-size: clamp(20px, 2.4vw, 26px); }
+.blend-icon {
+  /* 固定尺寸 + 禁止收缩，保证窄屏和长单词时图标比例不变 */
+  flex: none;
+  width: clamp(22px, 2.6vw, 30px);
+  height: clamp(22px, 2.6vw, 30px);
+}
 .sound-chip.playing,
 .blend-btn.playing { border-color: var(--blue); animation: blend-pulse 0.7s ease-in-out infinite; }
 /* 正在朗读时轻微呼吸，提示孩子声音从哪个音块出来 */
