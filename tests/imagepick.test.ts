@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import type { Ref } from 'vue'
@@ -6,6 +6,7 @@ import ImagePick from '../src/components/ImagePick.vue'
 import { useSpeech } from '../src/composables/useSpeech'
 import type { SpeechPart } from '../src/composables/useTTS'
 import type { ImagePickQuestion } from '../src/types/content'
+import { PHONETIC_STORAGE_KEY, resetPhoneticSettingSingleton } from '../src/composables/usePhoneticSetting'
 
 const question: ImagePickQuestion = {
   type: 'image-pick',
@@ -59,6 +60,14 @@ beforeEach(() => {
   speakSpy.mockClear()
   speech.speaking.value = false
   speech.source.value = null
+  // 音标默认隐藏，本组用例验证音标与喇叭交互，先显式打开
+  window.localStorage.setItem(PHONETIC_STORAGE_KEY, '1')
+  resetPhoneticSettingSingleton()
+})
+
+afterEach(() => {
+  window.localStorage.removeItem(PHONETIC_STORAGE_KEY)
+  resetPhoneticSettingSingleton()
 })
 
 describe('ImagePick 听音选图', () => {

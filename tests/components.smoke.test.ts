@@ -3,7 +3,10 @@ import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import SceneBackground from '../src/components/SceneBackground.vue'
 import SpeakerButton from '../src/components/SpeakerButton.vue'
+import PhonicsBlend from '../src/components/PhonicsBlend.vue'
+import SentenceBuild from '../src/components/SentenceBuild.vue'
 import { useSpeech } from '../src/composables/useSpeech'
+import type { PhonicsBlendQuestion, SentenceBuildQuestion } from '../src/types/content'
 
 // 冒烟测试只关心渲染与点击不抛错，朗读实现由 speech.test.ts 覆盖
 vi.mock('../src/composables/useSpeech', async () => {
@@ -58,5 +61,39 @@ describe('共享视觉组件冒烟', () => {
     speech.source.value = {}
     await nextTick()
     expect(w.find('button').classes()).not.toContain('playing')
+  })
+
+  it('PhonicsBlend 渲染音块与图片选项', () => {
+    const question: PhonicsBlendQuestion = {
+      type: 'phonics-blend',
+      speak: 'cat',
+      sounds: [
+        { ipa: 'k', say: 'kuh' },
+        { ipa: 'æ', say: 'ah' },
+        { ipa: 't', say: 'tuh' },
+      ],
+      answer: 'cat',
+      options: [
+        { word: 'cat', src: '/emoji/cat.svg', alt: '猫', phonetic: 'kæt' },
+        { word: 'dog', src: '/emoji/dog.svg', alt: '狗', phonetic: 'dɔɡ' },
+        { word: 'pig', src: '/emoji/pig.svg', alt: '猪', phonetic: 'pɪɡ' },
+        { word: 'bird', src: '/emoji/bird.svg', alt: '鸟', phonetic: 'bɜːrd' },
+      ],
+    }
+    const w = mount(PhonicsBlend, { props: { question, disabled: false } })
+    expect(w.findAll('.sound-chip')).toHaveLength(3)
+    expect(w.findAll('.image-card')).toHaveLength(4)
+  })
+
+  it('SentenceBuild 渲染空槽与词块', () => {
+    const question: SentenceBuildQuestion = {
+      type: 'sentence-build',
+      speak: 'It is a cat.',
+      words: ['It', 'is', 'a', 'cat.'],
+      image: { src: '/emoji/cat.svg', alt: '猫' },
+    }
+    const w = mount(SentenceBuild, { props: { question, disabled: false } })
+    expect(w.findAll('.slot')).toHaveLength(4)
+    expect(w.findAll('.word-chip')).toHaveLength(4)
   })
 })

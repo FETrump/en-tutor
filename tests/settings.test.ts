@@ -1,18 +1,11 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import SettingsView from '../src/views/SettingsView.vue'
-import { VOICE_STORAGE_KEY, resetVoiceSettingSingleton } from '../src/composables/useVoiceSetting'
+import { PHONETIC_STORAGE_KEY, resetPhoneticSettingSingleton } from '../src/composables/usePhoneticSetting'
+import { useProgress } from '../src/composables/useProgress'
 
-const { speakSpy } = vi.hoisted(() => ({ speakSpy: vi.fn(() => true) }))
-vi.mock('../src/composables/useSpeech', () => ({
-  useSpeech: () => ({
-    speak: speakSpy,
-    speakSequence: speakSpy,
-    cancel: vi.fn(),
-    isAvailable: () => true,
-  }),
-}))
+const progress = useProgress()
 
 async function mountSettings() {
   const router = createRouter({
@@ -29,45 +22,33 @@ async function mountSettings() {
   return w
 }
 
-describe('设置页朗读音色', () => {
+describe('家长设置', () => {
   beforeEach(() => {
     window.localStorage.clear()
-    resetVoiceSettingSingleton()
-    speakSpy.mockClear()
+    resetPhoneticSettingSingleton()
+    progress.resetAll()
   })
 
-  it('渲染女声与男声两个选项，默认选中女声', async () => {
+  it('图片音标默认关闭，勾选后落盘', async () => {
     const w = await mountSettings()
-    const buttons = w.findAll('.voice-btn')
-    expect(buttons).toHaveLength(2)
-    expect(buttons[0].text()).toContain('女声')
-    expect(buttons[1].text()).toContain('男声')
-    expect(buttons[0].classes()).toContain('active')
-    expect(buttons[0].attributes('aria-pressed')).toBe('true')
-    expect(buttons[1].attributes('aria-pressed')).toBe('false')
+    const input = w.find('.phonetic-row input')
+    expect((input.element as HTMLInputElement).checked).toBe(false)
+
+    await input.setValue(true)
+
+    expect(window.localStorage.getItem(PHONETIC_STORAGE_KEY)).toBe('1')
   })
 
-  it('点男声后切换选中、落盘并立即试听', async () => {
+  it('清空进度需要二次确认', async () => {
+    progress.recordResult('u1l1', 3)
     const w = await mountSettings()
-    const buttons = w.findAll('.voice-btn')
+    const btn = w.find('.reset-btn')
 
-    await buttons[1].trigger('click')
+    await btn.trigger('click')
+    expect(progress.getStars('u1l1')).toBe(3)
+    expect(btn.text()).toContain('再点一次')
 
-    expect(window.localStorage.getItem(VOICE_STORAGE_KEY)).toBe('male')
-    expect(w.findAll('.voice-btn')[1].classes()).toContain('active')
-    expect(w.findAll('.voice-btn')[1].attributes('aria-pressed')).toBe('true')
-    expect(w.findAll('.voice-btn')[0].classes()).not.toContain('active')
-    expect(w.find('.voice-btn.active .voice-check').exists()).toBe(true)
-    expect(speakSpy).toHaveBeenCalledWith([
-      { text: '听一听，选出正确的字母', lang: 'zh' },
-    ])
-  })
-
-  it('切回女声同样落盘生效', async () => {
-    const w = await mountSettings()
-    await w.findAll('.voice-btn')[1].trigger('click')
-    await w.findAll('.voice-btn')[0].trigger('click')
-    expect(window.localStorage.getItem(VOICE_STORAGE_KEY)).toBe('female')
-    expect(w.findAll('.voice-btn')[0].classes()).toContain('active')
+    await btn.trigger('click')
+    expect(progress.getStars('u1l1')).toBe(0)
   })
 })

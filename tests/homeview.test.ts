@@ -34,6 +34,8 @@ describe('主页关卡地图', () => {
     expect(badges.map((b) => b.attributes('src'))).toEqual([
       '/en-tutor/emoji/abc.svg',
       '/en-tutor/emoji/cat.svg',
+      '/en-tutor/emoji/abc.svg',
+      '/en-tutor/emoji/shirt.svg',
     ])
     expect(badges[0].attributes('alt')).toBe('')
 
