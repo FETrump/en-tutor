@@ -31,8 +31,15 @@ defineExpose({ play })
 <style scoped>
 .speaker-btn {
   position: relative;
+  /* 固定宽高一致且禁止被 flex 压缩，避免不同容器下被拉成椭圆 */
+  flex: none;
   width: var(--speaker);
   height: var(--speaker);
+  min-width: var(--speaker);
+  min-height: var(--speaker);
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  box-sizing: border-box;
   border-radius: 50%;
   border: none;
   background: var(--primary);
