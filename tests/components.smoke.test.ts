@@ -5,8 +5,9 @@ import SceneBackground from '../src/components/SceneBackground.vue'
 import SpeakerButton from '../src/components/SpeakerButton.vue'
 import PhonicsBlend from '../src/components/PhonicsBlend.vue'
 import SentenceBuild from '../src/components/SentenceBuild.vue'
+import DigraphPick from '../src/components/DigraphPick.vue'
 import { useSpeech } from '../src/composables/useSpeech'
-import type { PhonicsBlendQuestion, SentenceBuildQuestion } from '../src/types/content'
+import type { PhonicsBlendQuestion, SentenceBuildQuestion, DigraphPickQuestion } from '../src/types/content'
 
 // 冒烟测试只关心渲染与点击不抛错，朗读实现由 speech.test.ts 覆盖
 vi.mock('../src/composables/useSpeech', async () => {
@@ -95,5 +96,19 @@ describe('共享视觉组件冒烟', () => {
     const w = mount(SentenceBuild, { props: { question, disabled: false } })
     expect(w.findAll('.slot')).toHaveLength(4)
     expect(w.findAll('.word-chip')).toHaveLength(4)
+  })
+
+  it('DigraphPick 渲染图片、挖空单词与选项', () => {
+    const question: DigraphPickQuestion = {
+      type: 'digraph-pick',
+      word: 'ship',
+      image: { src: '/emoji/ship.svg', alt: '轮船' },
+      options: ['sh', 'ch', 'th', 'ee'],
+      answer: 'sh',
+    }
+    const w = mount(DigraphPick, { props: { question, disabled: false } })
+    expect(w.findAll('.digraph-card')).toHaveLength(4)
+    expect(w.find('.word-blank').exists()).toBe(true)
+    expect(w.find('.digraph-image').attributes('alt')).toBe('轮船')
   })
 })
