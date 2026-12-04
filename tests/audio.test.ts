@@ -35,12 +35,22 @@ describe('useAudio', () => {
     vi.stubGlobal('AudioContext', undefined)
     const audio = createAudio()
     expect(() => {
+      audio.playDing()
       audio.playCorrect()
       audio.playWrong()
       audio.playStar(1)
       audio.playComplete()
       audio.playFanfare()
     }).not.toThrow()
+  })
+
+  it('单题检查通过播放两声高音「钉」', () => {
+    const freqs: number[] = []
+    vi.stubGlobal('AudioContext', makeCtx(freqs))
+    createAudio().playDing()
+    expect(freqs).toHaveLength(2)
+    expect(freqs[0]).toBe(1318.5)
+    expect(freqs[1]).toBe(1568.0)
   })
 
   it('答对播放 4 个上行音符（C5–E5–G5–C6）', () => {

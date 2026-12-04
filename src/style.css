@@ -138,6 +138,13 @@ a:active,
     border-color 0.15s ease, background 0.15s ease;
 }
 .option-card:active { transform: translateY(4px); box-shadow: none; }
+/* 已选中但尚未检查：蓝色高亮，等待底部「检查」按钮 */
+.option-card.picked {
+  border-color: var(--blue);
+  background: #e8f7ff;
+  color: var(--blue-dark);
+  box-shadow: 0 4px 0 var(--blue-dark);
+}
 .option-card.correct {
   border-color: var(--primary);
   background: var(--primary-soft);

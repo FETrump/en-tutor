@@ -1,4 +1,6 @@
 export interface AudioFX {
+  /** 单题检查通过：类似多邻国的清脆「钉」一声 */
+  playDing(): void
   playCorrect(): void
   playWrong(): void
   /** 通关：比单题更长更完整的上行和弦 */
@@ -24,10 +26,27 @@ const G6 = 1568.0
 export function createAudio(): AudioFX {
   let ctx: AudioContext | null = null
 
+  /** 兼容旧版 iOS Safari：只有 webkitAudioContext 时也能发声 */
+  function getAudioCtor(): typeof AudioContext | null {
+    if (typeof AudioContext !== 'undefined') return AudioContext
+    if (typeof window !== 'undefined') {
+      const legacy = (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext
+      if (legacy) return legacy
+    }
+    return null
+  }
+
   function getCtx(): AudioContext | null {
-    if (ctx) return ctx
-    if (typeof AudioContext === 'undefined') return null
-    ctx = new AudioContext()
+    if (ctx) {
+      // 页面切后台后 AudioContext 可能被挂起，恢复后才能继续发声
+      if (ctx.state === 'suspended') void ctx.resume()
+      return ctx
+    }
+    const Ctor = getAudioCtor()
+    if (!Ctor) return null
+    ctx = new Ctor()
+    if (ctx.state === 'suspended') void ctx.resume()
     return ctx
   }
 
@@ -57,6 +76,11 @@ export function createAudio(): AudioFX {
   }
 
   return {
+    // 单题检查通过：两个高音短促衔接，模拟多邻国的「钉」声
+    playDing: () => {
+      tone(E6, E6, 0, 0.12, 'sine', 0.26)
+      tone(G6, G6, 0.09, 0.24, 'sine', 0.22)
+    },
     // 答对：C5–E5–G5–C6 上行琶音，明亮但不吵
     playCorrect: () => {
       [C5, E5, G5, C6].forEach((f, i) => tone(f, f, i * 0.08, 0.18, 'sine', 0.18))

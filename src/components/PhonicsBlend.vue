@@ -1,11 +1,19 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { ImagePickQuestion, PhonicsBlendQuestion } from '../types/content'
+import type { AnswerStatus, ImagePickQuestion, PhonicsBlendQuestion } from '../types/content'
 import { useSpeech } from '../composables/useSpeech'
 import ImagePick from './ImagePick.vue'
 import SpeakerIcon from './SpeakerIcon.vue'
 
-const props = defineProps<{ question: PhonicsBlendQuestion; disabled: boolean }>()
+const props = withDefaults(
+  defineProps<{
+    question: PhonicsBlendQuestion
+    disabled: boolean
+    picked?: string | null
+    status?: AnswerStatus
+  }>(),
+  { picked: null, status: 'idle' },
+)
 const emit = defineEmits<{ select: [word: string] }>()
 const speech = useSpeech()
 
@@ -69,7 +77,13 @@ function blend(): void {
       <span>合起来读</span>
       <span class="blend-word">{{ question.speak }}</span>
     </button>
-    <ImagePick :question="picker" :disabled="disabled" @select="emit('select', $event)" />
+    <ImagePick
+      :question="picker"
+      :disabled="disabled"
+      :picked="picked"
+      :status="status"
+      @select="emit('select', $event)"
+    />
   </div>
 </template>
 

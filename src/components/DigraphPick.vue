@@ -1,21 +1,22 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import type { DigraphPickQuestion } from '../types/content'
+import { computed } from 'vue'
+import type { AnswerStatus, DigraphPickQuestion } from '../types/content'
 import { shuffle } from '../utils/shuffle'
 import { assetURL } from '../utils/asset'
 
-const props = defineProps<{ question: DigraphPickQuestion; disabled: boolean }>()
+const props = withDefaults(
+  defineProps<{
+    question: DigraphPickQuestion
+    disabled: boolean
+    picked?: string | null
+    status?: AnswerStatus
+  }>(),
+  { picked: null, status: 'idle' },
+)
 const emit = defineEmits<{ select: [digraph: string] }>()
 
 // 每次进题重新打乱选项，避免孩子记住答案位置
 const options = computed(() => shuffle(props.question.options))
-const shaking = ref('')
-const picked = ref('')
-
-watch(() => props.question, () => {
-  shaking.value = ''
-  picked.value = ''
-})
 
 /** 答案在单词中的位置；数据校验保证答案一定存在且只出现一次 */
 const answerAt = computed(() => props.question.word.indexOf(props.question.answer))
@@ -24,19 +25,13 @@ const after = computed(() =>
   props.question.word.slice(answerAt.value + props.question.answer.length),
 )
 const blankChars = computed(() => Math.max(props.question.answer.length, 1))
-const solved = computed(() => picked.value === props.question.answer)
+// 检查通过后才补全单词，检查前只高亮所选选项
+const solved = computed(
+  () => props.status === 'correct' && props.picked === props.question.answer,
+)
 
 function choose(option: string): void {
   if (props.disabled) return
-  if (option !== props.question.answer) {
-    shaking.value = option
-    // 450ms 后自动收起抖动，允许再次点击同一个错误选项
-    window.setTimeout(() => {
-      if (shaking.value === option) shaking.value = ''
-    }, 450)
-  } else {
-    picked.value = option
-  }
   emit('select', option)
 }
 </script>
@@ -63,7 +58,11 @@ function choose(option: string): void {
         v-for="option in options"
         :key="option"
         class="digraph-card"
-        :class="{ shake: shaking === option, correct: solved && picked === option }"
+        :class="{
+          picked: picked === option,
+          correct: status === 'correct' && option === question.answer,
+          shake: status === 'wrong' && picked === option,
+        }"
         :disabled="disabled"
         @click="choose(option)"
       >{{ option }}</button>
@@ -130,6 +129,12 @@ function choose(option: string): void {
     border-color 0.15s ease, background 0.15s ease;
 }
 .digraph-card:active { transform: translateY(4px); box-shadow: none; }
+.digraph-card.picked {
+  border-color: var(--blue);
+  background: #e8f7ff;
+  color: var(--blue-dark);
+  box-shadow: 0 4px 0 var(--blue-dark);
+}
 .digraph-card.correct {
   border-color: var(--primary);
   background: var(--primary-soft);

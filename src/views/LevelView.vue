@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import content from '../content/units.json'
 import prompts from '../content/prompts.json'
-import type { Level, Question, Unit } from '../types/content'
+import type { AnswerStatus, Level, Question, Unit } from '../types/content'
 import { useProgress } from '../composables/useProgress'
 import { useSpeech } from '../composables/useSpeech'
 import type { SpeechPart } from '../composables/useTTS'
@@ -12,7 +12,6 @@ import { calcStars } from '../utils/stars'
 import { shuffle } from '../utils/shuffle'
 import SceneBackground from '../components/SceneBackground.vue'
 import SpeakerButton from '../components/SpeakerButton.vue'
-import Confetti from '../components/Confetti.vue'
 import LetterPick from '../components/LetterPick.vue'
 import ImagePick from '../components/ImagePick.vue'
 import MatchPairs from '../components/MatchPairs.vue'
@@ -36,9 +35,11 @@ const level = (found ?? { id: '', title: '', questions: [] }) as Level
 const questions = level.shuffle ? shuffle(level.questions) : level.questions
 const index = ref(0)
 const errors = ref(0)
-const burst = ref(0)
-const reward = ref(false)
-const transitioning = ref(false)
+// 当前选中的答案（选项题）；配对/句子类题用 ready 表示「已完成待检查」
+const picked = ref<string | null>(null)
+const ready = ref(false)
+// answering：等待选择/检查；correct：检查通过等待继续；wrong：答错短暂反馈
+const phase = ref<'answering' | 'correct' | 'wrong'>('answering')
 const question = computed(() => questions[index.value])
 
 /** 进度条按当前题号推进，给孩子“走到哪了”的直觉 */
@@ -72,6 +73,29 @@ const speakerParts = computed(() => (question.value ? contentParts(question.valu
 
 const hintText = computed(() => (question.value ? HINTS[question.value.type] : ''))
 
+/**
+ * 检查通过后底部显示的中文解释：
+ * 单词题取正确选项的中文释义，句子题取数据里的中文翻译。
+ * 字母、配对题没有可解释的含义，返回空串（不显示这一行）。
+ */
+const explanation = computed(() => {
+  const q = question.value
+  if (!q) return ''
+  if (q.type === 'image-pick' || q.type === 'phonics-blend') {
+    return q.options.find((option) => option.word === q.answer)?.alt ?? ''
+  }
+  if (q.type === 'digraph-pick') return q.image.alt
+  if (q.type === 'sentence-build') return q.zh ?? q.image.alt
+  return ''
+})
+
+/** 传给选项组件的作答状态：检查后高亮正确/错误 */
+const answerStatus = computed<AnswerStatus>(() => {
+  if (phase.value === 'correct') return 'correct'
+  if (phase.value === 'wrong') return 'wrong'
+  return 'idle'
+})
+
 /** 进关与切题都只读题目内容；引导语只在屏幕上显示 */
 function speakCurrent(): void {
   const q = question.value
@@ -81,15 +105,24 @@ function speakCurrent(): void {
   if (parts.length) speech.speakSequence(parts)
 }
 
-// 进入关卡自动朗读当前题内容（字母/单词）；后续切题由 advance() 调 speakCurrent()
+// 进入关卡自动朗读当前题内容（字母/单词）；后续切题由 handleContinue() 调 speakCurrent()
 onMounted(speakCurrent)
 
-/** 选项题（选字母/选图）通用：答对推进，答错只计数并重播（不惩罚） */
+/**
+ * 检查按钮是否可点：
+ * 选项题选好即可检查；配对/句子题由子组件即时校验，全部完成（ready）才可检查。
+ */
+const canCheck = computed(() => {
+  if (phase.value !== 'answering' || !question.value) return false
+  const q = question.value
+  if (q.type === 'match-pairs' || q.type === 'sentence-build') return ready.value
+  return picked.value !== null
+})
+
+/** 选项题点击：只记录选择，不立即判对错 */
 function handlePick(option: string): void {
-  if (transitioning.value) return
-  const q = question.value as { answer?: string }
-  if (option === q.answer) advance()
-  else mistake()
+  if (phase.value !== 'answering') return
+  picked.value = option
 }
 
 function handlePairWrong(): void {
@@ -97,9 +130,10 @@ function handlePairWrong(): void {
   audio.playWrong()
 }
 
-function handlePairComplete(): void {
-  if (transitioning.value) return
-  advance()
+/** 配对题 / 句子题完成：只是达到可检查状态，不自动推进 */
+function handleReady(): void {
+  if (phase.value !== 'answering') return
+  ready.value = true
 }
 
 /** 句子题点错词块：组件已朗读该词，这里只计错并给音效反馈 */
@@ -108,35 +142,49 @@ function handleSentenceWrong(): void {
   audio.playWrong()
 }
 
-function handleSentenceComplete(): void {
-  if (transitioning.value) return
-  advance()
+function isAnswerCorrect(): boolean {
+  const q = question.value
+  if (!q) return false
+  if (q.type === 'match-pairs' || q.type === 'sentence-build') return ready.value
+  return picked.value === q.answer
 }
 
-function advance(): void {
-  const isLast = index.value + 1 >= questions.length
-  // 最后一题用更完整的通关和弦，普通题用短琶音
-  if (isLast) audio.playComplete()
-  else audio.playCorrect()
-  burst.value++
-  reward.value = true
-  transitioning.value = true
-  window.setTimeout(() => {
-    reward.value = false
-    transitioning.value = false
-    if (isLast) finish()
-    else {
-      index.value++
-      speakCurrent()
-    }
-  }, 650)
-}
-
-function mistake(): void {
+/**
+ * 检查：答对播放「钉」声并进入正确态，等待孩子点「继续」；
+ * 答错只计错并轻晃所选答案，不推进，可重新选择。
+ */
+function handleCheck(): void {
+  if (!canCheck.value) return
+  if (isAnswerCorrect()) {
+    audio.playDing()
+    phase.value = 'correct'
+    return
+  }
   errors.value++
   audio.playWrong()
+  phase.value = 'wrong'
+  window.setTimeout(() => {
+    if (phase.value === 'wrong') {
+      phase.value = 'answering'
+      picked.value = null
+    }
+  }, 450)
   // 答错也只重读当前题内容，引导重试
   window.setTimeout(speakCurrent, 300)
+}
+
+/** 继续：最后一题进结算，否则切下一题并朗读题目内容 */
+function handleContinue(): void {
+  if (phase.value !== 'correct') return
+  if (index.value + 1 >= questions.length) {
+    finish()
+    return
+  }
+  index.value++
+  picked.value = null
+  ready.value = false
+  phase.value = 'answering'
+  speakCurrent()
 }
 
 function finish(): void {
@@ -168,52 +216,80 @@ onUnmounted(() => speech.cancel())
       <LetterPick
         v-if="question.type === 'letter-pick'"
         :question="question"
-        :disabled="transitioning"
+        :disabled="phase !== 'answering'"
+        :picked="picked"
+        :status="answerStatus"
         @select="handlePick"
       />
       <ImagePick
         v-else-if="question.type === 'image-pick'"
         :question="question"
-        :disabled="transitioning"
+        :disabled="phase !== 'answering'"
+        :picked="picked"
+        :status="answerStatus"
         @select="handlePick"
       />
       <PhonicsBlend
         v-else-if="question.type === 'phonics-blend'"
         :question="question"
-        :disabled="transitioning"
+        :disabled="phase !== 'answering'"
+        :picked="picked"
+        :status="answerStatus"
         @select="handlePick"
       />
       <SentenceBuild
         v-else-if="question.type === 'sentence-build'"
         :question="question"
-        :disabled="transitioning"
+        :disabled="phase !== 'answering'"
         @wrong="handleSentenceWrong"
-        @complete="handleSentenceComplete"
+        @complete="handleReady"
       />
       <DigraphPick
         v-else-if="question.type === 'digraph-pick'"
         :question="question"
-        :disabled="transitioning"
+        :disabled="phase !== 'answering'"
+        :picked="picked"
+        :status="answerStatus"
         @select="handlePick"
       />
       <MatchPairs
         v-else
         :question="question"
-        :disabled="transitioning"
+        :disabled="phase !== 'answering'"
         @wrong="handlePairWrong"
-        @complete="handlePairComplete"
+        @complete="handleReady"
       />
     </div>
 
-    <transition name="reward">
-      <div v-if="reward" class="reward">+1 <span class="reward-star">★</span></div>
-    </transition>
-    <Confetti :burst="burst" />
+    <div class="answer-bar" :class="{ correct: phase === 'correct' }">
+      <div class="answer-panel">
+        <transition name="feedback">
+          <div v-if="phase === 'correct'" class="answer-feedback">
+            <p class="answer-correct" role="status">
+              <span class="answer-correct-icon">✓</span>正确
+            </p>
+            <p v-if="explanation" class="answer-explain">{{ explanation }}</p>
+          </div>
+        </transition>
+        <button
+          class="check-btn"
+          :class="{ ready: canCheck || phase === 'correct' }"
+          :disabled="!canCheck && phase !== 'correct'"
+          @click="phase === 'correct' ? handleContinue() : handleCheck()"
+        >
+          {{ phase === 'correct' ? '继续' : '检查' }}
+        </button>
+      </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.level-page { min-height: 100%; }
+.level-page {
+  min-height: 100%;
+  /* 给底部固定的检查栏留出空间，避免遮住最后一行选项 */
+  padding-bottom: clamp(104px, 14vh, 132px);
+}
 .question-area { animation: q-in 0.3s ease; }
 .prompt-card {
   display: flex;
@@ -230,29 +306,92 @@ onUnmounted(() => speech.cancel())
   box-shadow: var(--card-shadow);
 }
 .q-hint { font-size: var(--hint); font-weight: 700; color: var(--ink); }
-.reward {
+
+/* 底部固定反馈块：对勾 + 正确 / 中文解释 / 100% 宽按钮 */
+.answer-bar {
   position: fixed;
-  top: 22%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 60;
-  pointer-events: none;
-  font-size: clamp(28px, 3vw, 38px);
-  font-weight: 900;
-  color: var(--primary);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 14px max(var(--page-pad), env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom)) max(var(--page-pad), env(safe-area-inset-left));
   background: var(--surface);
-  border: 2px solid var(--primary);
-  border-radius: 999px;
-  padding: 6px 22px;
+  border-top: 2px solid var(--border);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.answer-bar.correct {
+  background: var(--primary-soft);
+  border-top-color: var(--primary);
+}
+.answer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.4vh, 14px);
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.answer-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.answer-correct {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 900;
+  color: var(--primary-dark);
+}
+.answer-correct-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 4vw, 44px);
+  height: clamp(32px, 4vw, 44px);
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1;
+}
+.answer-explain {
+  padding-left: calc(clamp(32px, 4vw, 44px) + 10px);
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+.check-btn {
+  width: 100%;
+  min-height: calc(var(--tap) * 2 / 3);
+  padding: 0 clamp(20px, 3vw, 40px);
+  border: none;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 900;
+  color: #fff;
+  background: #cfcfcf;
+  box-shadow: 0 4px 0 #b3b3b3;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+}
+.check-btn.ready {
+  background: var(--primary);
   box-shadow: 0 4px 0 var(--primary-dark);
 }
-.reward-star { color: var(--yellow); }
-.reward-enter-active { animation: reward-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.reward-leave-active { transition: opacity 0.2s ease, transform 0.2s ease; }
-.reward-leave-to { opacity: 0; transform: translateX(-50%) translateY(-16px); }
-@keyframes reward-in {
-  from { opacity: 0; transform: translateX(-50%) translateY(18px) scale(0.8); }
-  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+.check-btn:not(:disabled):active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+.check-btn:disabled { cursor: default; }
+.feedback-enter-active { animation: feedback-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes feedback-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes q-in {
   from { opacity: 0; transform: translateY(10px); }

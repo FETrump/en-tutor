@@ -31,6 +31,8 @@ function later(fn: () => void, ms: number): void {
 }
 
 onMounted(() => {
+  // 进入结算页立即播报「恭喜闯关成功」，不再等星星动画完成
+  speech.speakSequence([{ text: celebration.zh, lang: 'zh' }])
   // 逐颗点亮 + 递增音阶，营造奖励感
   for (let i = 0; i < stars; i++) {
     later(() => {
@@ -38,12 +40,9 @@ onMounted(() => {
       audio.playStar(i)
     }, 400 * (i + 1))
   }
-  // 星星音播完后再起激励：先号角，号角约 0.9s 播完后念中文庆祝语
+  // 星星动画结束后再起激励号角
   const base = 400 * stars + 150
   later(() => audio.playFanfare(), base)
-  later(() => {
-    speech.speakSequence([{ text: celebration.zh, lang: 'zh' }])
-  }, base + 1000)
 })
 
 onUnmounted(() => {

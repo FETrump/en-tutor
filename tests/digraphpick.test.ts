@@ -39,21 +39,30 @@ describe('DigraphPick 字母组合题', () => {
     expect(w.findAll('.digraph-card').map((c) => c.text())).toEqual(['ee', 'th', 'ch', 'sh'])
   })
 
-  it('点对：选项高亮、挖空补全并抛出 select', async () => {
-    const w = mount(DigraphPick, { props: { question, disabled: false } })
+  it('选中后只高亮并抛出 select，检查前不补全单词', async () => {
+    const w = mount(DigraphPick, { props: { question, disabled: false, picked: 'sh' } })
     await card(w, 'sh').trigger('click')
     expect(w.emitted('select')?.[0]).toEqual(['sh'])
+    expect(card(w, 'sh').classes()).toContain('picked')
+    expect(card(w, 'sh').classes()).not.toContain('correct')
+    expect(w.find('.word-blank').text()).toBe('')
+  })
+
+  it('检查错误时选中选项轻晃，不补全', () => {
+    const w = mount(DigraphPick, {
+      props: { question, disabled: false, picked: 'ch', status: 'wrong' },
+    })
+    expect(card(w, 'ch').classes()).toContain('shake')
+    expect(w.find('.word-blank').text()).toBe('')
+  })
+
+  it('检查通过后选项高亮、挖空补全', () => {
+    const w = mount(DigraphPick, {
+      props: { question, disabled: false, picked: 'sh', status: 'correct' },
+    })
     expect(card(w, 'sh').classes()).toContain('correct')
     expect(w.find('.word-blank').text()).toBe('sh')
     expect(wordText(w)).toBe('ship')
-  })
-
-  it('点错：选项轻晃并抛出 select，不补全', async () => {
-    const w = mount(DigraphPick, { props: { question, disabled: false } })
-    await card(w, 'ch').trigger('click')
-    expect(w.emitted('select')?.[0]).toEqual(['ch'])
-    expect(card(w, 'ch').classes()).toContain('shake')
-    expect(w.find('.word-blank').text()).toBe('')
   })
 
   it('disabled 时不响应', async () => {

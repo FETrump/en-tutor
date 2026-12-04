@@ -394,10 +394,10 @@
           "title": "It is…",
           "icon": "/emoji/cat.svg",
           "questions": [
-            { "type": "sentence-build", "speak": "It is a cat.", "words": ["It", "is", "a", "cat."], "image": { "src": "/emoji/cat.svg", "alt": "猫" } },
-            { "type": "sentence-build", "speak": "It is a dog.", "words": ["It", "is", "a", "dog."], "image": { "src": "/emoji/dog.svg", "alt": "狗" } },
-            { "type": "sentence-build", "speak": "It is a red apple.", "words": ["It", "is", "a", "red", "apple."], "image": { "src": "/emoji/apple.svg", "alt": "苹果" } },
-            { "type": "sentence-build", "speak": "It is a big bus.", "words": ["It", "is", "a", "big", "bus."], "image": { "src": "/emoji/bus.svg", "alt": "公交车" } }
+            { "type": "sentence-build", "speak": "It is a cat.", "words": ["It", "is", "a", "cat."], "image": { "src": "/emoji/cat.svg", "alt": "猫" }, "zh": "这是一只猫。" },
+            { "type": "sentence-build", "speak": "It is a dog.", "words": ["It", "is", "a", "dog."], "image": { "src": "/emoji/dog.svg", "alt": "狗" }, "zh": "这是一只狗。" },
+            { "type": "sentence-build", "speak": "It is a red apple.", "words": ["It", "is", "a", "red", "apple."], "image": { "src": "/emoji/apple.svg", "alt": "苹果" }, "zh": "这是一个红苹果。" },
+            { "type": "sentence-build", "speak": "It is a big bus.", "words": ["It", "is", "a", "big", "bus."], "image": { "src": "/emoji/bus.svg", "alt": "公交车" }, "zh": "这是一辆大公交车。" }
           ]
         },
         {
@@ -405,10 +405,10 @@
           "title": "I like…",
           "icon": "/emoji/apple.svg",
           "questions": [
-            { "type": "sentence-build", "speak": "I like apples.", "words": ["I", "like", "apples."], "image": { "src": "/emoji/apple.svg", "alt": "苹果" } },
-            { "type": "sentence-build", "speak": "I like cats.", "words": ["I", "like", "cats."], "image": { "src": "/emoji/cat.svg", "alt": "猫" } },
-            { "type": "sentence-build", "speak": "I like blue.", "words": ["I", "like", "blue."], "image": { "src": "/emoji/blue.svg", "alt": "蓝色" } },
-            { "type": "sentence-build", "speak": "I like bananas.", "words": ["I", "like", "bananas."], "image": { "src": "/emoji/banana.svg", "alt": "香蕉" } }
+            { "type": "sentence-build", "speak": "I like apples.", "words": ["I", "like", "apples."], "image": { "src": "/emoji/apple.svg", "alt": "苹果" }, "zh": "我喜欢苹果。" },
+            { "type": "sentence-build", "speak": "I like cats.", "words": ["I", "like", "cats."], "image": { "src": "/emoji/cat.svg", "alt": "猫" }, "zh": "我喜欢猫。" },
+            { "type": "sentence-build", "speak": "I like blue.", "words": ["I", "like", "blue."], "image": { "src": "/emoji/blue.svg", "alt": "蓝色" }, "zh": "我喜欢蓝色。" },
+            { "type": "sentence-build", "speak": "I like bananas.", "words": ["I", "like", "bananas."], "image": { "src": "/emoji/banana.svg", "alt": "香蕉" }, "zh": "我喜欢香蕉。" }
           ]
         },
         {
@@ -416,10 +416,10 @@
           "title": "I see…",
           "icon": "/emoji/bird.svg",
           "questions": [
-            { "type": "sentence-build", "speak": "I see a bird.", "words": ["I", "see", "a", "bird."], "image": { "src": "/emoji/bird.svg", "alt": "鸟" } },
-            { "type": "sentence-build", "speak": "I see a fish.", "words": ["I", "see", "a", "fish."], "image": { "src": "/emoji/fish.svg", "alt": "鱼" } },
-            { "type": "sentence-build", "speak": "I see the sun.", "words": ["I", "see", "the", "sun."], "image": { "src": "/emoji/sun.svg", "alt": "太阳" } },
-            { "type": "sentence-build", "speak": "I see a car.", "words": ["I", "see", "a", "car."], "image": { "src": "/emoji/car.svg", "alt": "汽车" } }
+            { "type": "sentence-build", "speak": "I see a bird.", "words": ["I", "see", "a", "bird."], "image": { "src": "/emoji/bird.svg", "alt": "鸟" }, "zh": "我看见一只鸟。" },
+            { "type": "sentence-build", "speak": "I see a fish.", "words": ["I", "see", "a", "fish."], "image": { "src": "/emoji/fish.svg", "alt": "鱼" }, "zh": "我看见一条鱼。" },
+            { "type": "sentence-build", "speak": "I see the sun.", "words": ["I", "see", "the", "sun."], "image": { "src": "/emoji/sun.svg", "alt": "太阳" }, "zh": "我看见太阳。" },
+            { "type": "sentence-build", "speak": "I see a car.", "words": ["I", "see", "a", "car."], "image": { "src": "/emoji/car.svg", "alt": "汽车" }, "zh": "我看见一辆汽车。" }
           ]
         },
         {
@@ -430,8 +430,8 @@
             { "type": "phonics-blend", "speak": "cat", "sounds": [{ "ipa": "k", "say": "kuh" }, { "ipa": "æ", "say": "ah" }, { "ipa": "t", "say": "tuh" }], "answer": "cat", "options": [{ "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" }, { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" }, { "word": "pig", "src": "/emoji/pig.svg", "alt": "猪", "phonetic": "pɪɡ" }, { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟", "phonetic": "bɜːrd" }] },
             { "type": "phonics-blend", "speak": "bus", "sounds": [{ "ipa": "b", "say": "buh" }, { "ipa": "ʌ", "say": "uh" }, { "ipa": "s", "say": "suh" }], "answer": "bus", "options": [{ "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }] },
             { "type": "phonics-blend", "speak": "sun", "sounds": [{ "ipa": "s", "say": "suh" }, { "ipa": "ʌ", "say": "uh" }, { "ipa": "n", "say": "nuh" }], "answer": "sun", "options": [{ "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }] },
-            { "type": "sentence-build", "speak": "It is a dog.", "words": ["It", "is", "a", "dog."], "image": { "src": "/emoji/dog.svg", "alt": "狗" } },
-            { "type": "sentence-build", "speak": "I like apples.", "words": ["I", "like", "apples."], "image": { "src": "/emoji/apple.svg", "alt": "苹果" } },
+            { "type": "sentence-build", "speak": "It is a dog.", "words": ["It", "is", "a", "dog."], "image": { "src": "/emoji/dog.svg", "alt": "狗" }, "zh": "这是一只狗。" },
+            { "type": "sentence-build", "speak": "I like apples.", "words": ["I", "like", "apples."], "image": { "src": "/emoji/apple.svg", "alt": "苹果" }, "zh": "我喜欢苹果。" },
             { "type": "sentence-build", "speak": "I see a bird.", "words": ["I", "see", "a", "bird."], "image": { "src": "/emoji/bird.svg", "alt": "鸟" } }
           ]
         }

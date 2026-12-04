@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
 import type { Ref } from 'vue'
 import PhonicsBlend from '../src/components/PhonicsBlend.vue'
 import { useSpeech } from '../src/composables/useSpeech'
@@ -107,18 +106,25 @@ describe('PhonicsBlend', () => {
     expect(speakSpy).toHaveBeenCalledWith([{ text: 'cat' }])
   })
 
-  it('点错图片轻晃并抛出 select，可重试', async () => {
-    const w = mount(PhonicsBlend, { props: { question, disabled: false } })
+  it('选中图片只抛 select，检查前不判对错', async () => {
+    const w = mount(PhonicsBlend, { props: { question, disabled: false, picked: 'dog' } })
     await findCard(w, '狗').trigger('click')
     expect(w.emitted('select')?.[0]).toEqual(['dog'])
+    expect(findCard(w, '狗').classes()).toContain('picked')
+    expect(findCard(w, '狗').classes()).not.toContain('shake')
+  })
+
+  it('检查错误时选中图片轻晃', () => {
+    const w = mount(PhonicsBlend, {
+      props: { question, disabled: false, picked: 'dog', status: 'wrong' },
+    })
     expect(findCard(w, '狗').classes()).toContain('shake')
   })
 
-  it('点对图片抛出答案给父组件裁决', async () => {
-    const w = mount(PhonicsBlend, { props: { question, disabled: false } })
-    await findCard(w, '猫').trigger('click')
-    expect(w.emitted('select')?.[0]).toEqual(['cat'])
-    await nextTick()
+  it('检查通过时正确图片高亮', () => {
+    const w = mount(PhonicsBlend, {
+      props: { question, disabled: false, picked: 'cat', status: 'correct' },
+    })
     expect(findCard(w, '猫').classes()).toContain('correct')
   })
 
