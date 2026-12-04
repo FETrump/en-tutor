@@ -85,6 +85,31 @@ const FILES = {
   'bag.svg': '1f392',
   'ruler.svg': '1f4cf',
   'scissors.svg': '2702',
+  // U5 sh
+  'ship.svg': '1f6a2',
+  'sheep.svg': '1f411',
+  'shark.svg': '1f988',
+  // U5 ch
+  'chair.svg': '1fa91',
+  'cheese.svg': '1f9c0',
+  'chicken.svg': '1f414',
+  'cherry.svg': '1f352',
+  'chick.svg': '1f425',
+  // U5 th
+  'thumb.svg': '1f44d',
+  'teeth.svg': '1f9b7',
+  'earth.svg': '1f30d',
+  // U5 ee
+  'tree.svg': '1f333',
+  'bee.svg': '1f41d',
+  'seed.svg': '1f331',
+  // U5 oa
+  'goat.svg': '1f410',
+  // U5 双音节
+  'flower.svg': '1f338',
+  'seashell.svg': '1f41a',
+  'cheetah.svg': '1f406',
+  'toothbrush.svg': '1faa5',
 }
 const BASE = 'https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg'
 
