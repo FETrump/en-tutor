@@ -3,8 +3,8 @@
 ## 项目定位
 
 面向 5 岁儿童零基础英语闯关学习应用，iPad **横屏**使用（PWA），参考多邻国式点击闯关。
-当前已实现 U1「字母乐园」、U2「单词主题乐园」、U3「拼读与开口说」与 U4「进阶词汇」；
-U5–U8 为规划中的扩展单元。
+当前已实现 U1「字母乐园」、U2「单词主题乐园」、U3「拼读与开口说」、U4「进阶词汇」
+与 U5「拼读进阶」；U6–U8 为规划中的扩展单元。
 
 ## 技术栈与命令
 
@@ -79,6 +79,7 @@ docs/                    设计文档与实施计划（纳入 git 版本控制�
 | `image-pick` | 听音选图 | `speak`、`phonics?`、`options[4]{word,src,alt,phonetic}`、`answer` |
 | `phonics-blend` | 拼读合成：听 3 个音块再合起来，选对应图 | `speak`、`sounds[3]{ipa,say}`、`options[4]`、`answer` |
 | `sentence-build` | 点词成句 | `speak`、`words[]`、`image{src,alt}` |
+| `digraph-pick` | 听音选字母组合 | `word`、`image{src,alt}`、`options[4]`、`answer` |
 
 > 新增题型时，先扩展 `src/types/content.ts` 与 `tests/content.test.ts` 校验，再写数据。
 
