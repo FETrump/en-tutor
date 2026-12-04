@@ -18,6 +18,7 @@ import ImagePick from '../components/ImagePick.vue'
 import MatchPairs from '../components/MatchPairs.vue'
 import PhonicsBlend from '../components/PhonicsBlend.vue'
 import SentenceBuild from '../components/SentenceBuild.vue'
+import DigraphPick from '../components/DigraphPick.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -63,6 +64,7 @@ function contentParts(q: Question): SpeechPart[] {
   if (q.type === 'phonics-blend') {
     return [...q.sounds.map((sound) => ({ text: sound.say })), { text: q.speak }]
   }
+  if (q.type === 'digraph-pick') return [{ text: q.word }]
   return [{ text: q.speak }]
 }
 
@@ -187,6 +189,12 @@ onUnmounted(() => speech.cancel())
         :disabled="transitioning"
         @wrong="handleSentenceWrong"
         @complete="handleSentenceComplete"
+      />
+      <DigraphPick
+        v-else-if="question.type === 'digraph-pick'"
+        :question="question"
+        :disabled="transitioning"
+        @select="handlePick"
       />
       <MatchPairs
         v-else

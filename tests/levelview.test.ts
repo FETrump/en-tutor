@@ -200,4 +200,28 @@ describe('LevelView 答题流程', () => {
     await flushPromises()
     expect(w.find('.q-counter').text()).toBe('2 / 6')
   })
+
+  it('U5 字母组合题：进关朗读单词，不念引导语', async () => {
+    await mountLevel('u5l1')
+    expect(speakSpy).toHaveBeenCalledWith([{ text: 'ship' }])
+  })
+
+  it('U5 字母组合题：选对后推进', async () => {
+    const w = await mountLevel('u5l1')
+    const sh = w.findAll('.digraph-card').find((b) => b.text() === 'sh')!
+    await sh.trigger('click')
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 700))
+    await flushPromises()
+    expect(w.find('.q-counter').text()).toBe('2 / 5')
+  })
+
+  it('U5 字母组合题：选错不推进，可重试', async () => {
+    const w = await mountLevel('u5l1')
+    const wrong = w.findAll('.digraph-card').find((b) => b.text() !== 'sh')!
+    await wrong.trigger('click')
+    await flushPromises()
+    expect(w.find('.q-counter').text()).toBe('1 / 5')
+    expect(wrong.classes()).toContain('shake')
+  })
 })
