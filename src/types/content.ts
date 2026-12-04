@@ -33,7 +33,42 @@ export interface ImagePickQuestion {
   answer: string
 }
 
-export type Question = LetterPickQuestion | MatchPairsQuestion | ImagePickQuestion
+/** 拼读合成题的一个音块 */
+export interface PhonicsSound {
+  /** 国际音标符号，不含首尾斜杠，如 "k" */
+  ipa: string
+  /** 送给系统语音的近似拼写，如 "kuh"；只用于朗读、不显示 */
+  say: string
+}
+
+/** 拼读合成题：听 3 个音块并合起来，再从 4 张图中选出单词 */
+export interface PhonicsBlendQuestion {
+  type: 'phonics-blend'
+  /** 完整单词，用于「合起来」与自动朗读结尾 */
+  speak: string
+  /** 按单词发音顺序排列的 3 个音块 */
+  sounds: PhonicsSound[]
+  options: ImagePickOption[]
+  answer: string
+}
+
+/** 点词成句题：按正确顺序点击打乱的词块 */
+export interface SentenceBuildQuestion {
+  type: 'sentence-build'
+  /** 完整句子，含句末标点，如 "It is a cat." */
+  speak: string
+  /** 正确顺序的词块；最后一块可带标点 */
+  words: string[]
+  /** 语义提示图，使用本地素材 */
+  image: { src: string; alt: string }
+}
+
+export type Question =
+  | LetterPickQuestion
+  | MatchPairsQuestion
+  | ImagePickQuestion
+  | PhonicsBlendQuestion
+  | SentenceBuildQuestion
 
 export interface Level {
   id: string

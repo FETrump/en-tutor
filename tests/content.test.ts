@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import content from '../src/content/units.json'
+import prompts from '../src/content/prompts.json'
 import type { LetterPickQuestion, MatchPairsQuestion, ImagePickQuestion, Unit } from '../src/types/content'
 
 const units = content.units as Unit[]
@@ -141,5 +142,23 @@ describe('单元与关卡图标', () => {
         expect(level.icon.length).toBeLessThanOrEqual(2)
       }
     })
+  })
+})
+
+describe('双语提示', () => {
+  it('中英文提示 key 完全一致，且覆盖全部已用题型', () => {
+    const en = Object.keys(prompts.en).sort()
+    const zh = Object.keys(prompts.zh).sort()
+    expect(zh).toEqual(en)
+    const used = new Set(units.flatMap((u) => u.levels).flatMap((l) => l.questions.map((q) => q.type)))
+    used.forEach((type) => {
+      expect(prompts.zh[type as keyof typeof prompts.zh], `缺少提示 ${type}`).toBeTruthy()
+      expect(prompts.en[type as keyof typeof prompts.en], `缺少英文提示 ${type}`).toBeTruthy()
+    })
+    // 新增题型即使暂未接入数据，也必须先准备好成对提示
+    expect(prompts.en['phonics-blend']).toBeTruthy()
+    expect(prompts.zh['phonics-blend']).toBeTruthy()
+    expect(prompts.en['sentence-build']).toBeTruthy()
+    expect(prompts.zh['sentence-build']).toBeTruthy()
   })
 })
