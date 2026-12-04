@@ -175,4 +175,29 @@ describe('LevelView 答题流程', () => {
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
     expect(findImage(w, '狗').classes()).toContain('shake')
   })
+
+  it('U3 拼读题：进关朗读 3 个音块再读完整单词', async () => {
+    await mountLevel('u3l1')
+    expect(speakSpy).toHaveBeenCalledWith([
+      { text: 'kuh' },
+      { text: 'ah' },
+      { text: 'tuh' },
+      { text: 'cat' },
+    ])
+  })
+
+  it('U3 句子题：进关只朗读完整句子', async () => {
+    await mountLevel('u3l4')
+    expect(speakSpy).toHaveBeenCalledWith([{ text: 'It is a cat.' }])
+  })
+
+  it('U3 拼读题：选对图片后推进', async () => {
+    const w = await mountLevel('u3l1')
+    const cat = w.findAll('.image-card').find((b) => b.find('img').attributes('alt') === '猫')!
+    await cat.trigger('click')
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 700))
+    await flushPromises()
+    expect(w.find('.q-counter').text()).toBe('2 / 6')
+  })
 })

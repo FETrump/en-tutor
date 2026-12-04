@@ -16,6 +16,8 @@ import Confetti from '../components/Confetti.vue'
 import LetterPick from '../components/LetterPick.vue'
 import ImagePick from '../components/ImagePick.vue'
 import MatchPairs from '../components/MatchPairs.vue'
+import PhonicsBlend from '../components/PhonicsBlend.vue'
+import SentenceBuild from '../components/SentenceBuild.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -57,6 +59,10 @@ const HINTS = prompts.zh as PromptTable
  */
 function contentParts(q: Question): SpeechPart[] {
   if (q.type === 'match-pairs') return []
+  // 拼读题先逐块读音、再读完整单词，给孩子「拼—合」的示范
+  if (q.type === 'phonics-blend') {
+    return [...q.sounds.map((sound) => ({ text: sound.say })), { text: q.speak }]
+  }
   return [{ text: q.speak }]
 }
 
@@ -90,6 +96,17 @@ function handlePairWrong(): void {
 }
 
 function handlePairComplete(): void {
+  if (transitioning.value) return
+  advance()
+}
+
+/** 句子题点错词块：组件已朗读该词，这里只计错并给音效反馈 */
+function handleSentenceWrong(): void {
+  errors.value++
+  audio.playWrong()
+}
+
+function handleSentenceComplete(): void {
   if (transitioning.value) return
   advance()
 }
@@ -157,6 +174,19 @@ onUnmounted(() => speech.cancel())
         :question="question"
         :disabled="transitioning"
         @select="handlePick"
+      />
+      <PhonicsBlend
+        v-else-if="question.type === 'phonics-blend'"
+        :question="question"
+        :disabled="transitioning"
+        @select="handlePick"
+      />
+      <SentenceBuild
+        v-else-if="question.type === 'sentence-build'"
+        :question="question"
+        :disabled="transitioning"
+        @wrong="handleSentenceWrong"
+        @complete="handleSentenceComplete"
       />
       <MatchPairs
         v-else
