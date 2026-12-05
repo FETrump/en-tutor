@@ -54,7 +54,7 @@ describe('单词统计工具', () => {
   })
 
   it('统计所有题型答案中的唯一单词总数', () => {
-    expect(countTotalWords(units)).toBe(113)
+    expect(countTotalWords(units)).toBe(200)
     expect(countTotalWords(units)).toBe(collectPhonicsWords(units).length)
   })
 

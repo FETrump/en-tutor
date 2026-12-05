@@ -14,9 +14,12 @@ import type {
 const units = content.units as Unit[]
 
 describe('关卡数据校验', () => {
-  it('包含 u1–u8 及生活扩展单元共 12 个单元，id 唯一且顺序正确', () => {
+  it('包含字母、单词、句子与复习共 20 个单元，id 唯一且按循序渐进排序', () => {
     expect(units.map((u) => u.id)).toEqual([
-      'u1', 'u2', 'u3', 'u4', 'u5', 'u5a', 'u5b', 'u5c', 'u5d', 'u6', 'u7', 'u8',
+      'u1', 'u2', 'u3', 'u4', 'u5', 'u5a', 'u5b', 'u5c', 'u5d',
+      'u6', 'u15', 'u16',
+      'u9', 'u10', 'u11', 'u12', 'u13', 'u14',
+      'u7', 'u8',
     ])
   })
 
@@ -340,6 +343,79 @@ describe('生活扩展单元数据校验', () => {
       }
     })
   }
+})
+
+describe('U9–U16 单词与句子混合单元', () => {
+  const expectedWords: Record<string, string[]> = {
+    u9: [
+      'bread', 'milk', 'water', 'egg', 'rice', 'cake', 'cookie', 'candy', 'juice', 'tea',
+      'pizza', 'hamburger', 'noodles', 'soup', 'corn', 'carrot', 'tomato', 'potato', 'onion', 'lemon', 'peach', 'pineapple',
+    ],
+    u11: [
+      'cow', 'horse', 'mouse', 'frog', 'snake', 'turtle', 'lion', 'bear', 'panda', 'fox', 'whale',
+      'dolphin', 'penguin', 'owl', 'crab', 'butterfly', 'ant', 'spider', 'ladybug', 'dinosaur', 'giraffe', 'kangaroo',
+    ],
+    u13: [
+      'sofa', 'toilet', 'bathtub', 'broom', 'box', 'doll', 'gift', 'balloon', 'phone', 'computer', 'tv',
+      'camera', 'knife', 'bottle', 'candle', 'mirror', 'taxi', 'truck', 'rocket', 'helicopter', 'umbrella', 'moon',
+    ],
+    u15: [
+      'I', 'you', 'he', 'she', 'we', 'they', 'seven', 'eight', 'nine', 'ten', 'purple',
+      'brown', 'white', 'dress', 'gloves', 'scarf', 'boots', 'cap', 'glasses', 'watch', 'heart',
+    ],
+  }
+
+  it('新增单元按「单词-句子」交替排列', () => {
+    const ids = ['u9', 'u10', 'u11', 'u12', 'u13', 'u14', 'u15', 'u16']
+    ids.forEach((id, index) => {
+      const unit = units.find((u) => u.id === id)!
+      const types = new Set(unit.levels.flatMap((l) => l.questions.map((q) => q.type)))
+      expect(types, `${id} 题型不符合交替规则`).toEqual(new Set([index % 2 === 0 ? 'image-pick' : 'sentence-build']))
+    })
+  })
+
+  for (const [id, words] of Object.entries(expectedWords)) {
+    const unit = units.find((u) => u.id === id)!
+
+    it(`${id} active，共 4 关且覆盖常用词`, () => {
+      expect(unit.status).toBe('active')
+      expect(unit.levels).toHaveLength(4)
+      const picks = unit.levels
+        .flatMap((l) => l.questions)
+        .filter((q): q is ImagePickQuestion => q.type === 'image-pick')
+      const answers = new Set(picks.map((q) => q.answer))
+      for (const word of words) {
+        expect(answers.has(word), `${id} 缺少单词 ${word}`).toBe(true)
+      }
+      picks.forEach((q) => {
+        expect(q.options).toHaveLength(4)
+        expect(new Set(q.options.map((o) => o.word)).size).toBe(4)
+        expect(q.options.map((o) => o.word)).toContain(q.answer)
+        q.options.forEach((o) => {
+          expect(o.phonetic.length).toBeGreaterThan(1)
+          expect(existsSync(join(process.cwd(), 'public', o.src)), `缺少图片 ${o.src}`).toBe(true)
+        })
+      })
+    })
+  }
+
+  it('新增句子单元每关 6 题，词块可拼回句子且图片存在', () => {
+    for (const id of ['u10', 'u12', 'u14', 'u16']) {
+      const unit = units.find((u) => u.id === id)!
+      expect(unit.status).toBe('active')
+      expect(unit.levels).toHaveLength(2)
+      unit.levels.forEach((l) => expect(l.questions).toHaveLength(6))
+      const sentences = unit.levels
+        .flatMap((l) => l.questions)
+        .filter((q): q is SentenceBuildQuestion => q.type === 'sentence-build')
+      expect(sentences).toHaveLength(12)
+      sentences.forEach((q) => {
+        expect(q.words.join(' ')).toBe(q.speak)
+        expect(existsSync(join(process.cwd(), 'public', q.image.src)), `缺少图片 ${q.image.src}`).toBe(true)
+        expect(q.zh?.length ?? 0).toBeGreaterThan(0)
+      })
+    }
+  })
 })
 
 describe('U6 句子进阶数据校验', () => {
