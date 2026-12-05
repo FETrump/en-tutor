@@ -14,8 +14,8 @@ import type {
 const units = content.units as Unit[]
 
 describe('关卡数据校验', () => {
-  it('包含 u1–u4 与 u6–u8 共 7 个单元，id 唯一且顺序正确', () => {
-    expect(units.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4', 'u6', 'u7', 'u8'])
+  it('包含 u1–u8 共 8 个单元，id 唯一且顺序正确', () => {
+    expect(units.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8'])
   })
 
   it('全部单元均为 active 且都有关卡', () => {
@@ -262,35 +262,82 @@ describe('双语提示', () => {
   })
 })
 
-describe('U6 句子进阶数据校验', () => {
-  const u6 = units.find((u) => u.id === 'u6')!
-  const sentences = u6.levels
+describe('U5 生活单词数据校验', () => {
+  const u5 = units.find((u) => u.id === 'u5')!
+  const picks = u5.levels
     .flatMap((l) => l.questions)
-    .filter((q): q is SentenceBuildQuestion => q.type === 'sentence-build')
+    .filter((q): q is ImagePickQuestion => q.type === 'image-pick')
 
-  it('u6 active，共 4 关且每关 4–6 题', () => {
-    expect(u6.status).toBe('active')
-    expect(u6.levels).toHaveLength(4)
-    u6.levels.forEach((l) => {
-      expect(l.questions.length).toBeGreaterThanOrEqual(4)
-      expect(l.questions.length).toBeLessThanOrEqual(6)
+  it('u5 active，共 4 关且每关 6 题', () => {
+    expect(u5.status).toBe('active')
+    expect(u5.levels).toHaveLength(4)
+    u5.levels.forEach((l) => expect(l.questions).toHaveLength(6))
+  })
+
+  it('每题 4 个唯一图片选项，答案命中，图片与音标完整', () => {
+    picks.forEach((q) => {
+      expect(q.options).toHaveLength(4)
+      expect(new Set(q.options.map((o) => o.word)).size).toBe(4)
+      expect(q.options.map((o) => o.word)).toContain(q.answer)
+      q.options.forEach((o) => {
+        expect(o.phonetic.length).toBeGreaterThan(1)
+        expect(existsSync(join(process.cwd(), 'public', o.src)), `缺少图片 ${o.src}`).toBe(true)
+      })
     })
   })
 
-  it('句子题：词块可拼回完整句子，语义图存在', () => {
+  it('覆盖新增生活词汇', () => {
+    const answers = new Set(picks.map((q) => q.answer))
+    for (const word of [
+      'tree', 'flower', 'seed', 'earth', 'star', 'cloud',
+      'cheese', 'cherry', 'strawberry', 'watermelon', 'pear', 'grape',
+      'sheep', 'shark', 'chick', 'chicken', 'cheetah', 'goat',
+      'bee', 'ship', 'cup', 'lock', 'log', 'hot',
+    ]) {
+      expect(answers.has(word), `缺少生活词 ${word}`).toBe(true)
+    }
+  })
+})
+
+describe('U6 句子进阶数据校验', () => {
+  const u6 = units.find((u) => u.id === 'u6')!
+  const questions = u6.levels.flatMap((l) => l.questions)
+  const sentences = questions.filter((q): q is SentenceBuildQuestion => q.type === 'sentence-build')
+  const picks = questions.filter((q): q is ImagePickQuestion => q.type === 'image-pick')
+
+  it('u6 active，共 5 关且每关 6 题', () => {
+    expect(u6.status).toBe('active')
+    expect(u6.levels).toHaveLength(5)
+    u6.levels.forEach((l) => expect(l.questions).toHaveLength(6))
+  })
+
+  it('每关先看图学词，再练短句', () => {
+    u6.levels.forEach((l) => {
+      expect(l.questions.filter((q) => q.type === 'image-pick').length).toBeGreaterThanOrEqual(2)
+      expect(l.questions.filter((q) => q.type === 'sentence-build').length).toBeGreaterThanOrEqual(3)
+    })
+    picks.forEach((q) => {
+      expect(new Set(q.options.map((o) => o.word)).size).toBe(4)
+      expect(q.options.map((o) => o.word)).toContain(q.answer)
+    })
+  })
+
+  it('句子题：词块可拼回完整句子，语义图存在，句子不超过 5 个词', () => {
     expect(sentences.length).toBeGreaterThan(0)
     sentences.forEach((q) => {
       expect(q.words.join(' ')).toBe(q.speak)
       expect(q.words.length).toBeGreaterThanOrEqual(3)
+      expect(q.words.length).toBeLessThanOrEqual(5)
       expect(existsSync(join(process.cwd(), 'public', q.image.src)), `缺少图片 ${q.image.src}`).toBe(true)
     })
   })
 
-  it('覆盖 What\'s this / Do you like / I can 三类表达', () => {
+  it('覆盖 I am / I have / I see / I like 四类短句', () => {
     const speaks = sentences.map((q) => q.speak)
-    expect(speaks.some((s) => s.startsWith("What's this?"))).toBe(true)
-    expect(speaks.some((s) => s.startsWith('Do you like'))).toBe(true)
-    expect(speaks.some((s) => s.startsWith('I can'))).toBe(true)
+    expect(speaks.some((s) => s.startsWith('I am'))).toBe(true)
+    expect(speaks.some((s) => s.startsWith('I have'))).toBe(true)
+    expect(speaks.some((s) => s.startsWith('I see'))).toBe(true)
+    expect(speaks.some((s) => s.startsWith('I like'))).toBe(true)
   })
 })
 
