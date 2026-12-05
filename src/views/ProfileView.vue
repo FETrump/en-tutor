@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import content from '../content/units.json'
 import type { Unit } from '../types/content'
 import { useProgress } from '../composables/useProgress'
-import { collectPhonicsWords } from '../utils/phonics'
+import { countTotalWords } from '../utils/phonics'
 import SceneBackground from '../components/SceneBackground.vue'
 import { assetURL } from '../utils/asset'
 
@@ -16,7 +16,7 @@ const totalLevels = units.flatMap((u) => u.levels).length
 const totalStars = units.flatMap((u) => u.levels).reduce((sum, l) => sum + progress.getStars(l.id), 0)
 const doneLevels = units.flatMap((u) => u.levels).filter((l) => progress.getStars(l.id) >= 1).length
 /** 单词总量来自现有题库，新增单词后自动更新 */
-const wordCount = collectPhonicsWords(content.units as Unit[]).length
+const wordCount = countTotalWords(content.units as Unit[])
 
 /** 每个单元的完成度：已通关关卡数 / 总关卡数 */
 const unitStats = computed(() =>
@@ -76,7 +76,7 @@ function iconIsImage(icon?: string): boolean {
       </div>
       <div class="stat">
         <span class="stat-num">{{ wordCount }}</span>
-        <span class="stat-label">单词卡片</span>
+        <span class="stat-label">单词总数</span>
       </div>
     </section>
 

@@ -5,12 +5,12 @@ import ProfileView from '../src/views/ProfileView.vue'
 import { useProgress } from '../src/composables/useProgress'
 import content from '../src/content/units.json'
 import type { Unit } from '../src/types/content'
-import { collectPhonicsWords } from '../src/utils/phonics'
+import { countTotalWords } from '../src/utils/phonics'
 
 const Blank = { template: '<div />' }
 const progress = useProgress()
 const totalLevels = (content.units as Unit[]).flatMap((u) => u.levels).length
-const wordCount = collectPhonicsWords(content.units as Unit[]).length
+const wordCount = countTotalWords(content.units as Unit[])
 
 async function mountProfile() {
   const router = createRouter({
@@ -42,6 +42,7 @@ describe('「我的」页', () => {
     expect(nums[0]).toBe(`2/${totalLevels}`)
     expect(nums[1]).toBe('4')
     expect(nums[2]).toBe(String(wordCount))
+    expect(w.findAll('.stat-label').map((n) => n.text())).toContain('单词总数')
   })
 
   it('按单元显示通关进度，并能进入家长设置', async () => {

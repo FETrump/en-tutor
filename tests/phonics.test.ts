@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import content from '../src/content/units.json'
 import phonemes from '../src/content/phonemes.json'
 import type { PhonemeGroup, Unit } from '../src/types/content'
-import { collectPhonemes, collectPhonicsWords } from '../src/utils/phonics'
+import { collectPhonemes, collectPhonicsWords, countTotalWords } from '../src/utils/phonics'
 
 const groups = phonemes.groups as PhonemeGroup[]
 const units = content.units as Unit[]
@@ -51,6 +51,11 @@ describe('单词统计工具', () => {
     expect(new Set(names).size).toBe(names.length)
     expect(names.filter((name) => name === 'cat')).toHaveLength(1)
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)))
+  })
+
+  it('统计所有题型答案中的唯一单词总数', () => {
+    expect(countTotalWords(units)).toBe(113)
+    expect(countTotalWords(units)).toBe(collectPhonicsWords(units).length)
   })
 
   it('每张单词卡都有音标、中文释义与本地图片', () => {

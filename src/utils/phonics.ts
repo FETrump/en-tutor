@@ -44,6 +44,26 @@ export function collectPhonicsWords(units: Unit[]): PhonicsWord[] {
   return [...words.values()].sort((a, b) => a.word.localeCompare(b.word))
 }
 
+/**
+ * 统计所有关卡里作为答案出现过的唯一单词数（图片、拼读、字母组合），
+ * 用于「我的」页展示单词总数；新增单元或单词后自动更新。
+ */
+export function countTotalWords(units: Unit[]): number {
+  const words = new Set<string>()
+  for (const unit of units) {
+    for (const level of unit.levels) {
+      for (const question of level.questions) {
+        if (question.type === 'image-pick' || question.type === 'phonics-blend') {
+          words.add(question.answer)
+        } else if (question.type === 'digraph-pick') {
+          words.add(question.word)
+        }
+      }
+    }
+  }
+  return words.size
+}
+
 /** 按首字母分组，组内保持字母序，组间按 A–Z 排列 */
 export function groupPhonicsWords(words: PhonicsWord[]): PhonicsGroup[] {
   const groups = new Map<string, PhonicsWord[]>()
