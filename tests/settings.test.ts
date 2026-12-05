@@ -39,6 +39,19 @@ describe('家长设置', () => {
     expect(window.localStorage.getItem(PHONETIC_STORAGE_KEY)).toBe('1')
   })
 
+  it('勾选某关时连同其上方所有关卡一起勾选', async () => {
+    const w = await mountSettings()
+    const unit1 = w.findAll('.set-unit')[0]
+    const rows = unit1.findAll('.set-row')
+
+    await rows[2].find('input').setValue(true)
+
+    expect(progress.getStars('u1l1')).toBe(1)
+    expect(progress.getStars('u1l2')).toBe(1)
+    expect(progress.getStars('u1l3')).toBe(1)
+    expect(progress.getStars('u1l4')).toBe(0)
+  })
+
   it('清空进度需要二次确认', async () => {
     progress.recordResult('u1l1', 3)
     const w = await mountSettings()

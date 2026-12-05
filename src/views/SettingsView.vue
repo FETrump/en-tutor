@@ -10,6 +10,8 @@ import SceneBackground from '../components/SceneBackground.vue'
 const router = useRouter()
 const progress = useProgress()
 const units = content.units as Unit[]
+/** 全部关卡按解锁链顺序展开，用于勾选时连带勾上其上方所有关卡 */
+const orderedLevels = units.flatMap((u) => u.levels)
 
 const { showPhonetic, setShowPhonetic } = usePhoneticSetting()
 
@@ -18,9 +20,18 @@ const confirmReset = ref(false)
 let confirmTimer = 0
 
 function toggle(levelId: string, done: boolean): void {
-  // 手动恢复：勾选时至少补 1 星（满足解锁链），已有更高星则保持不变；取消勾选即清除该关
-  if (done) progress.setLevelCompleted(levelId, Math.max(1, progress.getStars(levelId)))
-  else progress.clearLevel(levelId)
+  if (!done) {
+    progress.clearLevel(levelId)
+    return
+  }
+  // 勾选时连同它上面（解锁链更靠前）的所有关卡一起勾上，至少补 1 星；
+  // 已有更高星则保持不变，满足线性解锁链
+  const idx = orderedLevels.findIndex((l) => l.id === levelId)
+  if (idx < 0) return
+  for (let i = 0; i <= idx; i++) {
+    const id = orderedLevels[i].id
+    progress.setLevelCompleted(id, Math.max(1, progress.getStars(id)))
+  }
 }
 
 function requestReset(): void {
