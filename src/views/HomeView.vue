@@ -3,12 +3,14 @@ import { useRouter } from 'vue-router'
 import content from '../content/units.json'
 import type { Unit } from '../types/content'
 import { useProgress } from '../composables/useProgress'
+import { useScrollRestore } from '../composables/useScrollRestore'
 import SceneBackground from '../components/SceneBackground.vue'
 import LevelNode from '../components/LevelNode.vue'
 import { assetURL } from '../utils/asset'
 
 const router = useRouter()
 const progress = useProgress()
+useScrollRestore()
 const units = content.units as Unit[]
 
 /** 总星数：地图顶部展示收集感 */
