@@ -14,8 +14,10 @@ import type {
 const units = content.units as Unit[]
 
 describe('关卡数据校验', () => {
-  it('包含 u1–u8 共 8 个单元，id 唯一且顺序正确', () => {
-    expect(units.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8'])
+  it('包含 u1–u8 及生活扩展单元共 12 个单元，id 唯一且顺序正确', () => {
+    expect(units.map((u) => u.id)).toEqual([
+      'u1', 'u2', 'u3', 'u4', 'u5', 'u5a', 'u5b', 'u5c', 'u5d', 'u6', 'u7', 'u8',
+    ])
   })
 
   it('全部单元均为 active 且都有关卡', () => {
@@ -299,6 +301,47 @@ describe('U5 生活单词数据校验', () => {
   })
 })
 
+describe('生活扩展单元数据校验', () => {
+  const expected: Record<string, string[]> = {
+    u5a: ['mother', 'father', 'sister', 'brother', 'baby', 'family', 'grandma', 'grandpa'],
+    u5b: ['house', 'door', 'window', 'bed', 'chair', 'clock', 'key', 'lamp'],
+    u5c: ['spoon', 'fork', 'plate', 'bowl', 'cup', 'soap', 'towel', 'toothbrush'],
+    u5d: ['run', 'jump', 'walk', 'sleep', 'read', 'play', 'happy', 'sad'],
+  }
+
+  for (const [id, words] of Object.entries(expected)) {
+    const unit = units.find((u) => u.id === id)!
+    const picks = unit.levels
+      .flatMap((l) => l.questions)
+      .filter((q): q is ImagePickQuestion => q.type === 'image-pick')
+
+    it(`${id} active，共 2 关且每关 6 题`, () => {
+      expect(unit.status).toBe('active')
+      expect(unit.levels).toHaveLength(2)
+      unit.levels.forEach((l) => expect(l.questions).toHaveLength(6))
+    })
+
+    it(`${id} 图片选项、答案与音标完整`, () => {
+      picks.forEach((q) => {
+        expect(q.options).toHaveLength(4)
+        expect(new Set(q.options.map((o) => o.word)).size).toBe(4)
+        expect(q.options.map((o) => o.word)).toContain(q.answer)
+        q.options.forEach((o) => {
+          expect(o.phonetic.length).toBeGreaterThan(1)
+          expect(existsSync(join(process.cwd(), 'public', o.src)), `缺少图片 ${o.src}`).toBe(true)
+        })
+      })
+    })
+
+    it(`${id} 覆盖主题词`, () => {
+      const answers = new Set(picks.map((q) => q.answer))
+      for (const word of words) {
+        expect(answers.has(word), `缺少单词 ${word}`).toBe(true)
+      }
+    })
+  }
+})
+
 describe('U6 句子进阶数据校验', () => {
   const u6 = units.find((u) => u.id === 'u6')!
   const questions = u6.levels.flatMap((l) => l.questions)
@@ -347,17 +390,14 @@ describe('U7 小故事阅读数据校验', () => {
     .flatMap((l) => l.questions)
     .filter((q): q is SentenceBuildQuestion => q.type === 'sentence-build')
 
-  it('u7 active，共 5 关且每关 4–6 题', () => {
+  it('u7 active，共 5 关且每关 6 题', () => {
     expect(u7.status).toBe('active')
     expect(u7.levels).toHaveLength(5)
-    u7.levels.forEach((l) => {
-      expect(l.questions.length).toBeGreaterThanOrEqual(4)
-      expect(l.questions.length).toBeLessThanOrEqual(6)
-    })
+    u7.levels.forEach((l) => expect(l.questions).toHaveLength(6))
   })
 
   it('故事句子：词块可拼回完整句子，语义图存在', () => {
-    expect(sentences.length).toBeGreaterThanOrEqual(20)
+    expect(sentences.length).toBe(30)
     sentences.forEach((q) => {
       expect(q.words.join(' ')).toBe(q.speak)
       expect(existsSync(join(process.cwd(), 'public', q.image.src)), `缺少图片 ${q.image.src}`).toBe(true)
@@ -403,5 +443,41 @@ describe('U8 半年总复习数据校验', () => {
         expect(existsSync(join(process.cwd(), 'public', q.image.src)), `缺少图片 ${q.image.src}`).toBe(true)
       }
     })
+  })
+})
+
+describe('词汇先行校验', () => {
+  const STOPWORDS = new Set([
+    'a', 'an', 'the', 'i', 'you', 'it', 'is', 'am', 'are', 'this', 'my', 'your',
+    'see', 'have', 'has', 'like', 'likes', 'can', 'and', 'to', 'we', 'go',
+    'they', 'do', 'does', 'yes', 'no', 'not', 'in', 'on', 'at', 'of', 'with',
+    'for', 'up', 'down', 'here', 'there', 'what', 's', 't',
+  ])
+
+  it('后续单元句子中的内容词都在前面单元学过', () => {
+    const learned = new Set<string>()
+    for (const unit of units) {
+      for (const level of unit.levels) {
+        for (const q of level.questions) {
+          if (q.type === 'sentence-build') {
+            const tokens = q.speak.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean)
+            for (const token of tokens) {
+              if (STOPWORDS.has(token)) continue
+              const singular = token.endsWith('s') ? token.slice(0, -1) : token
+              expect(
+                learned.has(token) || learned.has(singular),
+                `${unit.id} 句子 "${q.speak}" 中的单词 ${token} 未在前面的单元学过`,
+              ).toBe(true)
+            }
+          } else if (q.type === 'image-pick') {
+            learned.add(q.answer)
+          } else if (q.type === 'phonics-blend') {
+            learned.add(q.answer)
+          } else if (q.type === 'digraph-pick') {
+            learned.add(q.word)
+          }
+        }
+      }
+    }
   })
 })

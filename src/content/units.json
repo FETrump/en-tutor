@@ -262,7 +262,7 @@
             {"type":"sentence-build","speak":"It is a cat.","words":["It","is","a","cat."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"这是一只猫。"},
             {"type":"sentence-build","speak":"It is a dog.","words":["It","is","a","dog."],"image":{"src":"/emoji/dog.svg","alt":"狗"},"zh":"这是一只狗。"},
             {"type":"sentence-build","speak":"It is a red apple.","words":["It","is","a","red","apple."],"image":{"src":"/emoji/apple.svg","alt":"苹果"},"zh":"这是一个红苹果。"},
-            {"type":"sentence-build","speak":"It is a big bus.","words":["It","is","a","big","bus."],"image":{"src":"/emoji/bus.svg","alt":"公交车"},"zh":"这是一辆大公交车。"}
+            {"type":"sentence-build","speak":"It is a bus.","words":["It","is","a","bus."],"image":{"src":"/emoji/bus.svg","alt":"公交车"},"zh":"这是一辆公交车。"}
           ]
         },
         {
@@ -284,7 +284,7 @@
             {"type":"sentence-build","speak":"I see a bird.","words":["I","see","a","bird."],"image":{"src":"/emoji/bird.svg","alt":"鸟"},"zh":"我看见一只鸟。"},
             {"type":"sentence-build","speak":"I see a fish.","words":["I","see","a","fish."],"image":{"src":"/emoji/fish.svg","alt":"鱼"},"zh":"我看见一条鱼。"},
             {"type":"sentence-build","speak":"I see the sun.","words":["I","see","the","sun."],"image":{"src":"/emoji/sun.svg","alt":"太阳"},"zh":"我看见太阳。"},
-            {"type":"sentence-build","speak":"I see a car.","words":["I","see","a","car."],"image":{"src":"/emoji/car.svg","alt":"汽车"},"zh":"我看见一辆汽车。"}
+            {"type":"sentence-build","speak":"I see a duck.","words":["I","see","a","duck."],"image":{"src":"/emoji/duck.svg","alt":"鸭子"},"zh":"我看见一只鸭子。"}
           ]
         },
         {
@@ -440,6 +440,150 @@
       ]
     },
     {
+      "id": "u5a",
+      "title": "家庭成员",
+      "icon": "/emoji/family.svg",
+      "subtitle": "爸爸妈妈和家人",
+      "color": "#FF6F91",
+      "status": "active",
+      "levels": [
+        {
+          "id": "u5al1",
+          "title": "爸爸妈妈",
+          "icon": "/emoji/family.svg",
+          "questions": [
+            {"type":"image-pick","speak":"mother","phonics":"M","answer":"mother","options":[{"word":"mother","src":"/emoji/woman.svg","alt":"妈妈","phonetic":"ˈmʌðər"},{"word":"father","src":"/emoji/man.svg","alt":"爸爸","phonetic":"ˈfɑːðər"},{"word":"sister","src":"/emoji/girl.svg","alt":"姐姐","phonetic":"ˈsɪstər"},{"word":"brother","src":"/emoji/boy.svg","alt":"哥哥","phonetic":"ˈbrʌðər"}]},
+            {"type":"image-pick","speak":"father","phonics":"F","answer":"father","options":[{"word":"father","src":"/emoji/man.svg","alt":"爸爸","phonetic":"ˈfɑːðər"},{"word":"mother","src":"/emoji/woman.svg","alt":"妈妈","phonetic":"ˈmʌðər"},{"word":"brother","src":"/emoji/boy.svg","alt":"哥哥","phonetic":"ˈbrʌðər"},{"word":"grandpa","src":"/emoji/grandpa.svg","alt":"爷爷","phonetic":"ˈɡrænpɑː"}]},
+            {"type":"image-pick","speak":"sister","phonics":"S","answer":"sister","options":[{"word":"sister","src":"/emoji/girl.svg","alt":"姐姐","phonetic":"ˈsɪstər"},{"word":"brother","src":"/emoji/boy.svg","alt":"哥哥","phonetic":"ˈbrʌðər"},{"word":"mother","src":"/emoji/woman.svg","alt":"妈妈","phonetic":"ˈmʌðər"},{"word":"grandma","src":"/emoji/grandma.svg","alt":"奶奶","phonetic":"ˈɡrænmɑː"}]},
+            {"type":"image-pick","speak":"brother","phonics":"B","answer":"brother","options":[{"word":"brother","src":"/emoji/boy.svg","alt":"哥哥","phonetic":"ˈbrʌðər"},{"word":"sister","src":"/emoji/girl.svg","alt":"姐姐","phonetic":"ˈsɪstər"},{"word":"father","src":"/emoji/man.svg","alt":"爸爸","phonetic":"ˈfɑːðər"},{"word":"grandpa","src":"/emoji/grandpa.svg","alt":"爷爷","phonetic":"ˈɡrænpɑː"}]},
+            {"type":"image-pick","speak":"baby","phonics":"B","answer":"baby","options":[{"word":"baby","src":"/emoji/baby.svg","alt":"宝宝","phonetic":"ˈbeɪbi"},{"word":"boy","src":"/emoji/boy.svg","alt":"男孩","phonetic":"bɔɪ"},{"word":"girl","src":"/emoji/girl.svg","alt":"女孩","phonetic":"ɡɜːrl"},{"word":"family","src":"/emoji/family.svg","alt":"家庭","phonetic":"ˈfæməli"}]},
+            {"type":"image-pick","speak":"family","phonics":"F","answer":"family","options":[{"word":"family","src":"/emoji/family.svg","alt":"家庭","phonetic":"ˈfæməli"},{"word":"mother","src":"/emoji/woman.svg","alt":"妈妈","phonetic":"ˈmʌðər"},{"word":"father","src":"/emoji/man.svg","alt":"爸爸","phonetic":"ˈfɑːðər"},{"word":"baby","src":"/emoji/baby.svg","alt":"宝宝","phonetic":"ˈbeɪbi"}]}
+          ]
+        },
+        {
+          "id": "u5al2",
+          "title": "家人复习",
+          "icon": "/emoji/grandma.svg",
+          "questions": [
+            {"type":"image-pick","speak":"sister","phonics":"S","answer":"sister","options":[{"word":"sister","src":"/emoji/girl.svg","alt":"姐姐","phonetic":"ˈsɪstər"},{"word":"brother","src":"/emoji/boy.svg","alt":"哥哥","phonetic":"ˈbrʌðər"},{"word":"mother","src":"/emoji/woman.svg","alt":"妈妈","phonetic":"ˈmʌðər"},{"word":"grandma","src":"/emoji/grandma.svg","alt":"奶奶","phonetic":"ˈɡrænmɑː"}]},
+            {"type":"image-pick","speak":"brother","phonics":"B","answer":"brother","options":[{"word":"brother","src":"/emoji/boy.svg","alt":"哥哥","phonetic":"ˈbrʌðər"},{"word":"sister","src":"/emoji/girl.svg","alt":"姐姐","phonetic":"ˈsɪstər"},{"word":"father","src":"/emoji/man.svg","alt":"爸爸","phonetic":"ˈfɑːðər"},{"word":"grandpa","src":"/emoji/grandpa.svg","alt":"爷爷","phonetic":"ˈɡrænpɑː"}]},
+            {"type":"image-pick","speak":"baby","phonics":"B","answer":"baby","options":[{"word":"baby","src":"/emoji/baby.svg","alt":"宝宝","phonetic":"ˈbeɪbi"},{"word":"boy","src":"/emoji/boy.svg","alt":"男孩","phonetic":"bɔɪ"},{"word":"girl","src":"/emoji/girl.svg","alt":"女孩","phonetic":"ɡɜːrl"},{"word":"family","src":"/emoji/family.svg","alt":"家庭","phonetic":"ˈfæməli"}]},
+            {"type":"image-pick","speak":"family","phonics":"F","answer":"family","options":[{"word":"family","src":"/emoji/family.svg","alt":"家庭","phonetic":"ˈfæməli"},{"word":"mother","src":"/emoji/woman.svg","alt":"妈妈","phonetic":"ˈmʌðər"},{"word":"father","src":"/emoji/man.svg","alt":"爸爸","phonetic":"ˈfɑːðər"},{"word":"baby","src":"/emoji/baby.svg","alt":"宝宝","phonetic":"ˈbeɪbi"}]},
+            {"type":"image-pick","speak":"grandma","phonics":"G","answer":"grandma","options":[{"word":"grandma","src":"/emoji/grandma.svg","alt":"奶奶","phonetic":"ˈɡrænmɑː"},{"word":"grandpa","src":"/emoji/grandpa.svg","alt":"爷爷","phonetic":"ˈɡrænpɑː"},{"word":"mother","src":"/emoji/woman.svg","alt":"妈妈","phonetic":"ˈmʌðər"},{"word":"father","src":"/emoji/man.svg","alt":"爸爸","phonetic":"ˈfɑːðər"}]},
+            {"type":"image-pick","speak":"grandpa","phonics":"G","answer":"grandpa","options":[{"word":"grandpa","src":"/emoji/grandpa.svg","alt":"爷爷","phonetic":"ˈɡrænpɑː"},{"word":"grandma","src":"/emoji/grandma.svg","alt":"奶奶","phonetic":"ˈɡrænmɑː"},{"word":"father","src":"/emoji/man.svg","alt":"爸爸","phonetic":"ˈfɑːðər"},{"word":"mother","src":"/emoji/woman.svg","alt":"妈妈","phonetic":"ˈmʌðər"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5b",
+      "title": "我的家",
+      "icon": "/emoji/house.svg",
+      "subtitle": "家里的物品",
+      "color": "#5C7CFA",
+      "status": "active",
+      "levels": [
+        {
+          "id": "u5bl1",
+          "title": "我的房间",
+          "icon": "/emoji/house.svg",
+          "questions": [
+            {"type":"image-pick","speak":"house","phonics":"H","answer":"house","options":[{"word":"house","src":"/emoji/house.svg","alt":"房子","phonetic":"haʊs"},{"word":"door","src":"/emoji/door.svg","alt":"门","phonetic":"dɔːr"},{"word":"window","src":"/emoji/window.svg","alt":"窗户","phonetic":"ˈwɪndəʊ"},{"word":"bed","src":"/emoji/bed.svg","alt":"床","phonetic":"bed"}]},
+            {"type":"image-pick","speak":"door","phonics":"D","answer":"door","options":[{"word":"door","src":"/emoji/door.svg","alt":"门","phonetic":"dɔːr"},{"word":"window","src":"/emoji/window.svg","alt":"窗户","phonetic":"ˈwɪndəʊ"},{"word":"house","src":"/emoji/house.svg","alt":"房子","phonetic":"haʊs"},{"word":"key","src":"/emoji/key.svg","alt":"钥匙","phonetic":"kiː"}]},
+            {"type":"image-pick","speak":"window","phonics":"W","answer":"window","options":[{"word":"window","src":"/emoji/window.svg","alt":"窗户","phonetic":"ˈwɪndəʊ"},{"word":"door","src":"/emoji/door.svg","alt":"门","phonetic":"dɔːr"},{"word":"house","src":"/emoji/house.svg","alt":"房子","phonetic":"haʊs"},{"word":"bed","src":"/emoji/bed.svg","alt":"床","phonetic":"bed"}]},
+            {"type":"image-pick","speak":"bed","phonics":"B","answer":"bed","options":[{"word":"bed","src":"/emoji/bed.svg","alt":"床","phonetic":"bed"},{"word":"chair","src":"/emoji/chair.svg","alt":"椅子","phonetic":"tʃeər"},{"word":"window","src":"/emoji/window.svg","alt":"窗户","phonetic":"ˈwɪndəʊ"},{"word":"house","src":"/emoji/house.svg","alt":"房子","phonetic":"haʊs"}]},
+            {"type":"image-pick","speak":"chair","phonics":"C","answer":"chair","options":[{"word":"chair","src":"/emoji/chair.svg","alt":"椅子","phonetic":"tʃeər"},{"word":"bed","src":"/emoji/bed.svg","alt":"床","phonetic":"bed"},{"word":"door","src":"/emoji/door.svg","alt":"门","phonetic":"dɔːr"},{"word":"window","src":"/emoji/window.svg","alt":"窗户","phonetic":"ˈwɪndəʊ"}]},
+            {"type":"image-pick","speak":"lamp","phonics":"L","answer":"lamp","options":[{"word":"lamp","src":"/emoji/lamp.svg","alt":"台灯","phonetic":"læmp"},{"word":"clock","src":"/emoji/clock.svg","alt":"时钟","phonetic":"klɒk"},{"word":"key","src":"/emoji/key.svg","alt":"钥匙","phonetic":"kiː"},{"word":"bed","src":"/emoji/bed.svg","alt":"床","phonetic":"bed"}]}
+          ]
+        },
+        {
+          "id": "u5bl2",
+          "title": "家里的东西",
+          "icon": "/emoji/clock.svg",
+          "questions": [
+            {"type":"image-pick","speak":"door","phonics":"D","answer":"door","options":[{"word":"door","src":"/emoji/door.svg","alt":"门","phonetic":"dɔːr"},{"word":"window","src":"/emoji/window.svg","alt":"窗户","phonetic":"ˈwɪndəʊ"},{"word":"house","src":"/emoji/house.svg","alt":"房子","phonetic":"haʊs"},{"word":"key","src":"/emoji/key.svg","alt":"钥匙","phonetic":"kiː"}]},
+            {"type":"image-pick","speak":"window","phonics":"W","answer":"window","options":[{"word":"window","src":"/emoji/window.svg","alt":"窗户","phonetic":"ˈwɪndəʊ"},{"word":"door","src":"/emoji/door.svg","alt":"门","phonetic":"dɔːr"},{"word":"house","src":"/emoji/house.svg","alt":"房子","phonetic":"haʊs"},{"word":"bed","src":"/emoji/bed.svg","alt":"床","phonetic":"bed"}]},
+            {"type":"image-pick","speak":"bed","phonics":"B","answer":"bed","options":[{"word":"bed","src":"/emoji/bed.svg","alt":"床","phonetic":"bed"},{"word":"chair","src":"/emoji/chair.svg","alt":"椅子","phonetic":"tʃeər"},{"word":"window","src":"/emoji/window.svg","alt":"窗户","phonetic":"ˈwɪndəʊ"},{"word":"house","src":"/emoji/house.svg","alt":"房子","phonetic":"haʊs"}]},
+            {"type":"image-pick","speak":"clock","phonics":"C","answer":"clock","options":[{"word":"clock","src":"/emoji/clock.svg","alt":"时钟","phonetic":"klɒk"},{"word":"lamp","src":"/emoji/lamp.svg","alt":"台灯","phonetic":"læmp"},{"word":"key","src":"/emoji/key.svg","alt":"钥匙","phonetic":"kiː"},{"word":"window","src":"/emoji/window.svg","alt":"窗户","phonetic":"ˈwɪndəʊ"}]},
+            {"type":"image-pick","speak":"key","phonics":"K","answer":"key","options":[{"word":"key","src":"/emoji/key.svg","alt":"钥匙","phonetic":"kiː"},{"word":"clock","src":"/emoji/clock.svg","alt":"时钟","phonetic":"klɒk"},{"word":"lamp","src":"/emoji/lamp.svg","alt":"台灯","phonetic":"læmp"},{"word":"door","src":"/emoji/door.svg","alt":"门","phonetic":"dɔːr"}]},
+            {"type":"image-pick","speak":"lamp","phonics":"L","answer":"lamp","options":[{"word":"lamp","src":"/emoji/lamp.svg","alt":"台灯","phonetic":"læmp"},{"word":"clock","src":"/emoji/clock.svg","alt":"时钟","phonetic":"klɒk"},{"word":"key","src":"/emoji/key.svg","alt":"钥匙","phonetic":"kiː"},{"word":"bed","src":"/emoji/bed.svg","alt":"床","phonetic":"bed"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5c",
+      "title": "生活用品",
+      "icon": "/emoji/spoon.svg",
+      "subtitle": "每天用到的小东西",
+      "color": "#FF9600",
+      "status": "active",
+      "levels": [
+        {
+          "id": "u5cl1",
+          "title": "吃饭啦",
+          "icon": "/emoji/spoon.svg",
+          "questions": [
+            {"type":"image-pick","speak":"spoon","phonics":"S","answer":"spoon","options":[{"word":"spoon","src":"/emoji/spoon.svg","alt":"勺子","phonetic":"spuːn"},{"word":"fork","src":"/emoji/fork.svg","alt":"叉子","phonetic":"fɔːrk"},{"word":"plate","src":"/emoji/plate.svg","alt":"盘子","phonetic":"pleɪt"},{"word":"bowl","src":"/emoji/bowl.svg","alt":"碗","phonetic":"bəʊl"}]},
+            {"type":"image-pick","speak":"fork","phonics":"F","answer":"fork","options":[{"word":"fork","src":"/emoji/fork.svg","alt":"叉子","phonetic":"fɔːrk"},{"word":"spoon","src":"/emoji/spoon.svg","alt":"勺子","phonetic":"spuːn"},{"word":"plate","src":"/emoji/plate.svg","alt":"盘子","phonetic":"pleɪt"},{"word":"bowl","src":"/emoji/bowl.svg","alt":"碗","phonetic":"bəʊl"}]},
+            {"type":"image-pick","speak":"plate","phonics":"P","answer":"plate","options":[{"word":"plate","src":"/emoji/plate.svg","alt":"盘子","phonetic":"pleɪt"},{"word":"bowl","src":"/emoji/bowl.svg","alt":"碗","phonetic":"bəʊl"},{"word":"spoon","src":"/emoji/spoon.svg","alt":"勺子","phonetic":"spuːn"},{"word":"fork","src":"/emoji/fork.svg","alt":"叉子","phonetic":"fɔːrk"}]},
+            {"type":"image-pick","speak":"bowl","phonics":"B","answer":"bowl","options":[{"word":"bowl","src":"/emoji/bowl.svg","alt":"碗","phonetic":"bəʊl"},{"word":"plate","src":"/emoji/plate.svg","alt":"盘子","phonetic":"pleɪt"},{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"fork","src":"/emoji/fork.svg","alt":"叉子","phonetic":"fɔːrk"}]},
+            {"type":"image-pick","speak":"cup","phonics":"C","answer":"cup","options":[{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"bowl","src":"/emoji/bowl.svg","alt":"碗","phonetic":"bəʊl"},{"word":"plate","src":"/emoji/plate.svg","alt":"盘子","phonetic":"pleɪt"},{"word":"spoon","src":"/emoji/spoon.svg","alt":"勺子","phonetic":"spuːn"}]},
+            {"type":"image-pick","speak":"soap","phonics":"S","answer":"soap","options":[{"word":"soap","src":"/emoji/soap.svg","alt":"肥皂","phonetic":"səʊp"},{"word":"towel","src":"/emoji/towel.svg","alt":"毛巾","phonetic":"ˈtaʊəl"},{"word":"toothbrush","src":"/emoji/toothbrush.svg","alt":"牙刷","phonetic":"ˈtuːθbrʌʃ"},{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"}]}
+          ]
+        },
+        {
+          "id": "u5cl2",
+          "title": "洗干净",
+          "icon": "/emoji/soap.svg",
+          "questions": [
+            {"type":"image-pick","speak":"plate","phonics":"P","answer":"plate","options":[{"word":"plate","src":"/emoji/plate.svg","alt":"盘子","phonetic":"pleɪt"},{"word":"bowl","src":"/emoji/bowl.svg","alt":"碗","phonetic":"bəʊl"},{"word":"spoon","src":"/emoji/spoon.svg","alt":"勺子","phonetic":"spuːn"},{"word":"fork","src":"/emoji/fork.svg","alt":"叉子","phonetic":"fɔːrk"}]},
+            {"type":"image-pick","speak":"bowl","phonics":"B","answer":"bowl","options":[{"word":"bowl","src":"/emoji/bowl.svg","alt":"碗","phonetic":"bəʊl"},{"word":"plate","src":"/emoji/plate.svg","alt":"盘子","phonetic":"pleɪt"},{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"fork","src":"/emoji/fork.svg","alt":"叉子","phonetic":"fɔːrk"}]},
+            {"type":"image-pick","speak":"cup","phonics":"C","answer":"cup","options":[{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"bowl","src":"/emoji/bowl.svg","alt":"碗","phonetic":"bəʊl"},{"word":"plate","src":"/emoji/plate.svg","alt":"盘子","phonetic":"pleɪt"},{"word":"spoon","src":"/emoji/spoon.svg","alt":"勺子","phonetic":"spuːn"}]},
+            {"type":"image-pick","speak":"soap","phonics":"S","answer":"soap","options":[{"word":"soap","src":"/emoji/soap.svg","alt":"肥皂","phonetic":"səʊp"},{"word":"towel","src":"/emoji/towel.svg","alt":"毛巾","phonetic":"ˈtaʊəl"},{"word":"toothbrush","src":"/emoji/toothbrush.svg","alt":"牙刷","phonetic":"ˈtuːθbrʌʃ"},{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"}]},
+            {"type":"image-pick","speak":"towel","phonics":"T","answer":"towel","options":[{"word":"towel","src":"/emoji/towel.svg","alt":"毛巾","phonetic":"ˈtaʊəl"},{"word":"soap","src":"/emoji/soap.svg","alt":"肥皂","phonetic":"səʊp"},{"word":"toothbrush","src":"/emoji/toothbrush.svg","alt":"牙刷","phonetic":"ˈtuːθbrʌʃ"},{"word":"plate","src":"/emoji/plate.svg","alt":"盘子","phonetic":"pleɪt"}]},
+            {"type":"image-pick","speak":"toothbrush","phonics":"T","answer":"toothbrush","options":[{"word":"toothbrush","src":"/emoji/toothbrush.svg","alt":"牙刷","phonetic":"ˈtuːθbrʌʃ"},{"word":"soap","src":"/emoji/soap.svg","alt":"肥皂","phonetic":"səʊp"},{"word":"towel","src":"/emoji/towel.svg","alt":"毛巾","phonetic":"ˈtaʊəl"},{"word":"spoon","src":"/emoji/spoon.svg","alt":"勺子","phonetic":"spuːn"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5d",
+      "title": "动作与心情",
+      "icon": "/emoji/happy.svg",
+      "subtitle": "动一动，说一说",
+      "color": "#2ECC71",
+      "status": "active",
+      "levels": [
+        {
+          "id": "u5dl1",
+          "title": "动一动",
+          "icon": "/emoji/run.svg",
+          "questions": [
+            {"type":"image-pick","speak":"run","phonics":"R","answer":"run","options":[{"word":"run","src":"/emoji/run.svg","alt":"跑","phonetic":"rʌn"},{"word":"jump","src":"/emoji/jump.svg","alt":"跳","phonetic":"dʒʌmp"},{"word":"walk","src":"/emoji/walk.svg","alt":"走","phonetic":"wɔːk"},{"word":"sleep","src":"/emoji/sleep.svg","alt":"睡觉","phonetic":"sliːp"}]},
+            {"type":"image-pick","speak":"jump","phonics":"J","answer":"jump","options":[{"word":"jump","src":"/emoji/jump.svg","alt":"跳","phonetic":"dʒʌmp"},{"word":"run","src":"/emoji/run.svg","alt":"跑","phonetic":"rʌn"},{"word":"walk","src":"/emoji/walk.svg","alt":"走","phonetic":"wɔːk"},{"word":"play","src":"/emoji/play.svg","alt":"玩","phonetic":"pleɪ"}]},
+            {"type":"image-pick","speak":"walk","phonics":"W","answer":"walk","options":[{"word":"walk","src":"/emoji/walk.svg","alt":"走","phonetic":"wɔːk"},{"word":"run","src":"/emoji/run.svg","alt":"跑","phonetic":"rʌn"},{"word":"jump","src":"/emoji/jump.svg","alt":"跳","phonetic":"dʒʌmp"},{"word":"sleep","src":"/emoji/sleep.svg","alt":"睡觉","phonetic":"sliːp"}]},
+            {"type":"image-pick","speak":"sleep","phonics":"S","answer":"sleep","options":[{"word":"sleep","src":"/emoji/sleep.svg","alt":"睡觉","phonetic":"sliːp"},{"word":"walk","src":"/emoji/walk.svg","alt":"走","phonetic":"wɔːk"},{"word":"run","src":"/emoji/run.svg","alt":"跑","phonetic":"rʌn"},{"word":"happy","src":"/emoji/happy.svg","alt":"开心","phonetic":"ˈhæpi"}]},
+            {"type":"image-pick","speak":"play","phonics":"P","answer":"play","options":[{"word":"play","src":"/emoji/play.svg","alt":"玩","phonetic":"pleɪ"},{"word":"run","src":"/emoji/run.svg","alt":"跑","phonetic":"rʌn"},{"word":"jump","src":"/emoji/jump.svg","alt":"跳","phonetic":"dʒʌmp"},{"word":"happy","src":"/emoji/happy.svg","alt":"开心","phonetic":"ˈhæpi"}]},
+            {"type":"image-pick","speak":"happy","phonics":"H","answer":"happy","options":[{"word":"happy","src":"/emoji/happy.svg","alt":"开心","phonetic":"ˈhæpi"},{"word":"sad","src":"/emoji/sad.svg","alt":"难过","phonetic":"sæd"},{"word":"sleep","src":"/emoji/sleep.svg","alt":"睡觉","phonetic":"sliːp"},{"word":"play","src":"/emoji/play.svg","alt":"玩","phonetic":"pleɪ"}]}
+          ]
+        },
+        {
+          "id": "u5dl2",
+          "title": "心情与动作",
+          "icon": "/emoji/sleep.svg",
+          "questions": [
+            {"type":"image-pick","speak":"run","phonics":"R","answer":"run","options":[{"word":"run","src":"/emoji/run.svg","alt":"跑","phonetic":"rʌn"},{"word":"jump","src":"/emoji/jump.svg","alt":"跳","phonetic":"dʒʌmp"},{"word":"walk","src":"/emoji/walk.svg","alt":"走","phonetic":"wɔːk"},{"word":"sleep","src":"/emoji/sleep.svg","alt":"睡觉","phonetic":"sliːp"}]},
+            {"type":"image-pick","speak":"walk","phonics":"W","answer":"walk","options":[{"word":"walk","src":"/emoji/walk.svg","alt":"走","phonetic":"wɔːk"},{"word":"run","src":"/emoji/run.svg","alt":"跑","phonetic":"rʌn"},{"word":"jump","src":"/emoji/jump.svg","alt":"跳","phonetic":"dʒʌmp"},{"word":"sleep","src":"/emoji/sleep.svg","alt":"睡觉","phonetic":"sliːp"}]},
+            {"type":"image-pick","speak":"sleep","phonics":"S","answer":"sleep","options":[{"word":"sleep","src":"/emoji/sleep.svg","alt":"睡觉","phonetic":"sliːp"},{"word":"walk","src":"/emoji/walk.svg","alt":"走","phonetic":"wɔːk"},{"word":"run","src":"/emoji/run.svg","alt":"跑","phonetic":"rʌn"},{"word":"happy","src":"/emoji/happy.svg","alt":"开心","phonetic":"ˈhæpi"}]},
+            {"type":"image-pick","speak":"read","phonics":"R","answer":"read","options":[{"word":"read","src":"/emoji/read.svg","alt":"读书","phonetic":"riːd"},{"word":"play","src":"/emoji/play.svg","alt":"玩","phonetic":"pleɪ"},{"word":"walk","src":"/emoji/walk.svg","alt":"走","phonetic":"wɔːk"},{"word":"sleep","src":"/emoji/sleep.svg","alt":"睡觉","phonetic":"sliːp"}]},
+            {"type":"image-pick","speak":"happy","phonics":"H","answer":"happy","options":[{"word":"happy","src":"/emoji/happy.svg","alt":"开心","phonetic":"ˈhæpi"},{"word":"sad","src":"/emoji/sad.svg","alt":"难过","phonetic":"sæd"},{"word":"sleep","src":"/emoji/sleep.svg","alt":"睡觉","phonetic":"sliːp"},{"word":"play","src":"/emoji/play.svg","alt":"玩","phonetic":"pleɪ"}]},
+            {"type":"image-pick","speak":"sad","phonics":"S","answer":"sad","options":[{"word":"sad","src":"/emoji/sad.svg","alt":"难过","phonetic":"sæd"},{"word":"happy","src":"/emoji/happy.svg","alt":"开心","phonetic":"ˈhæpi"},{"word":"sleep","src":"/emoji/sleep.svg","alt":"睡觉","phonetic":"sliːp"},{"word":"play","src":"/emoji/play.svg","alt":"玩","phonetic":"pleɪ"}]}
+          ]
+        }
+      ]
+    },
+    {
       "id": "u6",
       "title": "句子进阶",
       "icon": "/emoji/book.svg",
@@ -524,46 +668,54 @@
       "levels": [
         {
           "id": "u7l1",
-          "title": "小猫和小狗",
-          "icon": "/emoji/cat.svg",
+          "title": "我的家人",
+          "icon": "/emoji/family.svg",
           "questions": [
-            {"type":"sentence-build","speak":"A cat and a dog play.","words":["A","cat","and","a","dog","play."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"一只猫和一只狗在玩。"},
-            {"type":"sentence-build","speak":"The cat sees a bird.","words":["The","cat","sees","a","bird."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"小猫看见一只鸟。"},
-            {"type":"sentence-build","speak":"The dog sees a fish.","words":["The","dog","sees","a","fish."],"image":{"src":"/emoji/dog.svg","alt":"狗"},"zh":"小狗看见一条鱼。"},
-            {"type":"sentence-build","speak":"They are happy.","words":["They","are","happy."],"image":{"src":"/emoji/dog.svg","alt":"狗"},"zh":"它们很开心。"}
+            {"type":"sentence-build","speak":"This is my mother.","words":["This","is","my","mother."],"image":{"src":"/emoji/woman.svg","alt":"妈妈"},"zh":"这是我的妈妈。"},
+            {"type":"sentence-build","speak":"This is my father.","words":["This","is","my","father."],"image":{"src":"/emoji/man.svg","alt":"爸爸"},"zh":"这是我的爸爸。"},
+            {"type":"sentence-build","speak":"This is my sister.","words":["This","is","my","sister."],"image":{"src":"/emoji/girl.svg","alt":"姐姐"},"zh":"这是我的姐姐。"},
+            {"type":"sentence-build","speak":"This is my brother.","words":["This","is","my","brother."],"image":{"src":"/emoji/boy.svg","alt":"哥哥"},"zh":"这是我的哥哥。"},
+            {"type":"sentence-build","speak":"This is my family.","words":["This","is","my","family."],"image":{"src":"/emoji/family.svg","alt":"家庭"},"zh":"这是我的家。"},
+            {"type":"sentence-build","speak":"I am happy.","words":["I","am","happy."],"image":{"src":"/emoji/happy.svg","alt":"开心"},"zh":"我很开心。"}
           ]
         },
         {
           "id": "u7l2",
-          "title": "去公园",
-          "icon": "/emoji/tree.svg",
+          "title": "我的家",
+          "icon": "/emoji/house.svg",
           "questions": [
-            {"type":"sentence-build","speak":"It is a sunny day.","words":["It","is","a","sunny","day."],"image":{"src":"/emoji/sun.svg","alt":"太阳"},"zh":"这是一个晴天。"},
-            {"type":"sentence-build","speak":"We go to the park.","words":["We","go","to","the","park."],"image":{"src":"/emoji/tree.svg","alt":"树"},"zh":"我们去公园。"},
-            {"type":"sentence-build","speak":"We see a red flower.","words":["We","see","a","red","flower."],"image":{"src":"/emoji/flower.svg","alt":"花"},"zh":"我们看见一朵红花。"},
-            {"type":"sentence-build","speak":"We see a rainbow.","words":["We","see","a","rainbow."],"image":{"src":"/emoji/rainbow.svg","alt":"彩虹"},"zh":"我们看见一道彩虹。"}
+            {"type":"sentence-build","speak":"This is my house.","words":["This","is","my","house."],"image":{"src":"/emoji/house.svg","alt":"房子"},"zh":"这是我的房子。"},
+            {"type":"sentence-build","speak":"I see a door.","words":["I","see","a","door."],"image":{"src":"/emoji/door.svg","alt":"门"},"zh":"我看见一扇门。"},
+            {"type":"sentence-build","speak":"I see a window.","words":["I","see","a","window."],"image":{"src":"/emoji/window.svg","alt":"窗户"},"zh":"我看见一扇窗户。"},
+            {"type":"sentence-build","speak":"This is my bed.","words":["This","is","my","bed."],"image":{"src":"/emoji/bed.svg","alt":"床"},"zh":"这是我的床。"},
+            {"type":"sentence-build","speak":"This is my chair.","words":["This","is","my","chair."],"image":{"src":"/emoji/chair.svg","alt":"椅子"},"zh":"这是我的椅子。"},
+            {"type":"sentence-build","speak":"I see a lamp.","words":["I","see","a","lamp."],"image":{"src":"/emoji/lamp.svg","alt":"台灯"},"zh":"我看见一盏台灯。"}
           ]
         },
         {
           "id": "u7l3",
-          "title": "下雨了",
-          "icon": "/emoji/rain.svg",
+          "title": "吃饭时间",
+          "icon": "/emoji/spoon.svg",
           "questions": [
-            {"type":"sentence-build","speak":"It is raining.","words":["It","is","raining."],"image":{"src":"/emoji/rain.svg","alt":"雨"},"zh":"下雨了。"},
-            {"type":"sentence-build","speak":"I have a red coat.","words":["I","have","a","red","coat."],"image":{"src":"/emoji/coat.svg","alt":"外套"},"zh":"我有一件红外套。"},
-            {"type":"sentence-build","speak":"I have blue shoes.","words":["I","have","blue","shoes."],"image":{"src":"/emoji/shoes.svg","alt":"鞋子"},"zh":"我有一双蓝鞋子。"},
-            {"type":"sentence-build","speak":"I see a big cloud.","words":["I","see","a","big","cloud."],"image":{"src":"/emoji/cloud.svg","alt":"云"},"zh":"我看见一大片云。"}
+            {"type":"sentence-build","speak":"This is my spoon.","words":["This","is","my","spoon."],"image":{"src":"/emoji/spoon.svg","alt":"勺子"},"zh":"这是我的勺子。"},
+            {"type":"sentence-build","speak":"This is my fork.","words":["This","is","my","fork."],"image":{"src":"/emoji/fork.svg","alt":"叉子"},"zh":"这是我的叉子。"},
+            {"type":"sentence-build","speak":"This is my plate.","words":["This","is","my","plate."],"image":{"src":"/emoji/plate.svg","alt":"盘子"},"zh":"这是我的盘子。"},
+            {"type":"sentence-build","speak":"This is my bowl.","words":["This","is","my","bowl."],"image":{"src":"/emoji/bowl.svg","alt":"碗"},"zh":"这是我的碗。"},
+            {"type":"sentence-build","speak":"This is my cup.","words":["This","is","my","cup."],"image":{"src":"/emoji/cup.svg","alt":"杯子"},"zh":"这是我的杯子。"},
+            {"type":"sentence-build","speak":"This is my toothbrush.","words":["This","is","my","toothbrush."],"image":{"src":"/emoji/toothbrush.svg","alt":"牙刷"},"zh":"这是我的牙刷。"}
           ]
         },
         {
           "id": "u7l4",
-          "title": "我的家人",
-          "icon": "/emoji/baby.svg",
+          "title": "动一动",
+          "icon": "/emoji/run.svg",
           "questions": [
-            {"type":"sentence-build","speak":"This is my mother.","words":["This","is","my","mother."],"image":{"src":"/emoji/woman.svg","alt":"妈妈"},"zh":"这是我的妈妈。"},
-            {"type":"sentence-build","speak":"This is my father.","words":["This","is","my","father."],"image":{"src":"/emoji/man.svg","alt":"爸爸"},"zh":"这是我的爸爸。"},
-            {"type":"sentence-build","speak":"This is my sister.","words":["This","is","my","sister."],"image":{"src":"/emoji/girl.svg","alt":"女孩"},"zh":"这是我的姐姐。"},
-            {"type":"sentence-build","speak":"This is my brother.","words":["This","is","my","brother."],"image":{"src":"/emoji/boy.svg","alt":"男孩"},"zh":"这是我的哥哥。"}
+            {"type":"sentence-build","speak":"I can run.","words":["I","can","run."],"image":{"src":"/emoji/run.svg","alt":"跑"},"zh":"我会跑。"},
+            {"type":"sentence-build","speak":"I can jump.","words":["I","can","jump."],"image":{"src":"/emoji/jump.svg","alt":"跳"},"zh":"我会跳。"},
+            {"type":"sentence-build","speak":"I can walk.","words":["I","can","walk."],"image":{"src":"/emoji/walk.svg","alt":"走"},"zh":"我会走。"},
+            {"type":"sentence-build","speak":"I can play.","words":["I","can","play."],"image":{"src":"/emoji/play.svg","alt":"玩"},"zh":"我会玩。"},
+            {"type":"sentence-build","speak":"I can sleep.","words":["I","can","sleep."],"image":{"src":"/emoji/sleep.svg","alt":"睡觉"},"zh":"我会睡觉。"},
+            {"type":"sentence-build","speak":"I can read.","words":["I","can","read."],"image":{"src":"/emoji/read.svg","alt":"读书"},"zh":"我会读书。"}
           ]
         },
         {
@@ -571,12 +723,12 @@
           "title": "故事大闯关",
           "icon": "/emoji/trophy.svg",
           "questions": [
-            {"type":"sentence-build","speak":"A cat and a dog play.","words":["A","cat","and","a","dog","play."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"一只猫和一只狗在玩。"},
-            {"type":"sentence-build","speak":"It is a sunny day.","words":["It","is","a","sunny","day."],"image":{"src":"/emoji/sun.svg","alt":"太阳"},"zh":"这是一个晴天。"},
-            {"type":"sentence-build","speak":"I have a red coat.","words":["I","have","a","red","coat."],"image":{"src":"/emoji/coat.svg","alt":"外套"},"zh":"我有一件红外套。"},
             {"type":"sentence-build","speak":"This is my mother.","words":["This","is","my","mother."],"image":{"src":"/emoji/woman.svg","alt":"妈妈"},"zh":"这是我的妈妈。"},
-            {"type":"sentence-build","speak":"We see a rainbow.","words":["We","see","a","rainbow."],"image":{"src":"/emoji/rainbow.svg","alt":"彩虹"},"zh":"我们看见一道彩虹。"},
-            {"type":"sentence-build","speak":"They are happy.","words":["They","are","happy."],"image":{"src":"/emoji/dog.svg","alt":"狗"},"zh":"它们很开心。"}
+            {"type":"sentence-build","speak":"This is my house.","words":["This","is","my","house."],"image":{"src":"/emoji/house.svg","alt":"房子"},"zh":"这是我的房子。"},
+            {"type":"sentence-build","speak":"I see a window.","words":["I","see","a","window."],"image":{"src":"/emoji/window.svg","alt":"窗户"},"zh":"我看见一扇窗户。"},
+            {"type":"sentence-build","speak":"This is my spoon.","words":["This","is","my","spoon."],"image":{"src":"/emoji/spoon.svg","alt":"勺子"},"zh":"这是我的勺子。"},
+            {"type":"sentence-build","speak":"I can run.","words":["I","can","run."],"image":{"src":"/emoji/run.svg","alt":"跑"},"zh":"我会跑。"},
+            {"type":"sentence-build","speak":"I am happy.","words":["I","am","happy."],"image":{"src":"/emoji/happy.svg","alt":"开心"},"zh":"我很开心。"}
           ]
         }
       ]
