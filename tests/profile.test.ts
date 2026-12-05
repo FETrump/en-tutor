@@ -49,7 +49,7 @@ describe('「我的」页', () => {
     const w = await mountProfile()
 
     const rows = w.findAll('.unit-row')
-    expect(rows).toHaveLength(5)
+    expect(rows).toHaveLength(7)
     expect(rows[0].text()).toContain('1/7 关')
     expect(rows[0].find('.bar-fill').attributes('style')).toContain('width: 14%')
 

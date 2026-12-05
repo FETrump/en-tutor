@@ -14,11 +14,11 @@
           "title": "A – E",
           "icon": "A",
           "questions": [
-            { "type": "letter-pick", "speak": "A", "options": ["A", "E", "M", "S"], "answer": "A" },
-            { "type": "letter-pick", "speak": "B", "options": ["B", "D", "P", "R"], "answer": "B" },
-            { "type": "letter-pick", "speak": "C", "options": ["C", "G", "O", "Q"], "answer": "C" },
-            { "type": "letter-pick", "speak": "D", "options": ["D", "F", "L", "T"], "answer": "D" },
-            { "type": "letter-pick", "speak": "E", "options": ["E", "W", "M", "N"], "answer": "E" }
+            {"type":"letter-pick","speak":"A","options":["A","E","M","S"],"answer":"A"},
+            {"type":"letter-pick","speak":"B","options":["B","D","P","R"],"answer":"B"},
+            {"type":"letter-pick","speak":"C","options":["C","G","O","Q"],"answer":"C"},
+            {"type":"letter-pick","speak":"D","options":["D","F","L","T"],"answer":"D"},
+            {"type":"letter-pick","speak":"E","options":["E","W","M","N"],"answer":"E"}
           ]
         },
         {
@@ -26,11 +26,11 @@
           "title": "F – J",
           "icon": "F",
           "questions": [
-            { "type": "letter-pick", "speak": "F", "options": ["F", "E", "P", "R"], "answer": "F" },
-            { "type": "letter-pick", "speak": "G", "options": ["G", "C", "Q", "O"], "answer": "G" },
-            { "type": "letter-pick", "speak": "H", "options": ["H", "N", "M", "U"], "answer": "H" },
-            { "type": "letter-pick", "speak": "I", "options": ["I", "J", "L", "T"], "answer": "I" },
-            { "type": "letter-pick", "speak": "J", "options": ["J", "U", "V", "Y"], "answer": "J" }
+            {"type":"letter-pick","speak":"F","options":["F","E","P","R"],"answer":"F"},
+            {"type":"letter-pick","speak":"G","options":["G","C","Q","O"],"answer":"G"},
+            {"type":"letter-pick","speak":"H","options":["H","N","M","U"],"answer":"H"},
+            {"type":"letter-pick","speak":"I","options":["I","J","L","T"],"answer":"I"},
+            {"type":"letter-pick","speak":"J","options":["J","U","V","Y"],"answer":"J"}
           ]
         },
         {
@@ -38,11 +38,11 @@
           "title": "K – O",
           "icon": "K",
           "questions": [
-            { "type": "letter-pick", "speak": "K", "options": ["K", "X", "R", "H"], "answer": "K" },
-            { "type": "letter-pick", "speak": "L", "options": ["L", "I", "T", "J"], "answer": "L" },
-            { "type": "letter-pick", "speak": "M", "options": ["M", "W", "N", "U"], "answer": "M" },
-            { "type": "letter-pick", "speak": "N", "options": ["N", "H", "Z", "R"], "answer": "N" },
-            { "type": "letter-pick", "speak": "O", "options": ["O", "C", "Q", "G"], "answer": "O" }
+            {"type":"letter-pick","speak":"K","options":["K","X","R","H"],"answer":"K"},
+            {"type":"letter-pick","speak":"L","options":["L","I","T","J"],"answer":"L"},
+            {"type":"letter-pick","speak":"M","options":["M","W","N","U"],"answer":"M"},
+            {"type":"letter-pick","speak":"N","options":["N","H","Z","R"],"answer":"N"},
+            {"type":"letter-pick","speak":"O","options":["O","C","Q","G"],"answer":"O"}
           ]
         },
         {
@@ -50,11 +50,11 @@
           "title": "P – T",
           "icon": "P",
           "questions": [
-            { "type": "letter-pick", "speak": "P", "options": ["P", "B", "R", "F"], "answer": "P" },
-            { "type": "letter-pick", "speak": "Q", "options": ["Q", "O", "G", "C"], "answer": "Q" },
-            { "type": "letter-pick", "speak": "R", "options": ["R", "B", "K", "X"], "answer": "R" },
-            { "type": "letter-pick", "speak": "S", "options": ["S", "C", "E", "Z"], "answer": "S" },
-            { "type": "letter-pick", "speak": "T", "options": ["T", "I", "F", "J"], "answer": "T" }
+            {"type":"letter-pick","speak":"P","options":["P","B","R","F"],"answer":"P"},
+            {"type":"letter-pick","speak":"Q","options":["Q","O","G","C"],"answer":"Q"},
+            {"type":"letter-pick","speak":"R","options":["R","B","K","X"],"answer":"R"},
+            {"type":"letter-pick","speak":"S","options":["S","C","E","Z"],"answer":"S"},
+            {"type":"letter-pick","speak":"T","options":["T","I","F","J"],"answer":"T"}
           ]
         },
         {
@@ -62,12 +62,12 @@
           "title": "U – Z",
           "icon": "U",
           "questions": [
-            { "type": "letter-pick", "speak": "U", "options": ["U", "V", "N", "W"], "answer": "U" },
-            { "type": "letter-pick", "speak": "V", "options": ["V", "U", "Y", "X"], "answer": "V" },
-            { "type": "letter-pick", "speak": "W", "options": ["W", "M", "E", "N"], "answer": "W" },
-            { "type": "letter-pick", "speak": "X", "options": ["X", "K", "Y", "Z"], "answer": "X" },
-            { "type": "letter-pick", "speak": "Y", "options": ["Y", "V", "X", "U"], "answer": "Y" },
-            { "type": "letter-pick", "speak": "Z", "options": ["Z", "N", "S", "X"], "answer": "Z" }
+            {"type":"letter-pick","speak":"U","options":["U","V","N","W"],"answer":"U"},
+            {"type":"letter-pick","speak":"V","options":["V","U","Y","X"],"answer":"V"},
+            {"type":"letter-pick","speak":"W","options":["W","M","E","N"],"answer":"W"},
+            {"type":"letter-pick","speak":"X","options":["X","K","Y","Z"],"answer":"X"},
+            {"type":"letter-pick","speak":"Y","options":["Y","V","X","U"],"answer":"Y"},
+            {"type":"letter-pick","speak":"Z","options":["Z","N","S","X"],"answer":"Z"}
           ]
         },
         {
@@ -75,10 +75,10 @@
           "title": "大小写配对",
           "icon": "Aa",
           "questions": [
-            { "type": "match-pairs", "pairs": [["A", "a"], ["B", "b"], ["C", "c"], ["D", "d"]] },
-            { "type": "match-pairs", "pairs": [["E", "e"], ["F", "f"], ["G", "g"], ["H", "h"]] },
-            { "type": "match-pairs", "pairs": [["I", "i"], ["J", "j"], ["K", "k"], ["L", "l"]] },
-            { "type": "match-pairs", "pairs": [["M", "m"], ["N", "n"], ["O", "o"], ["P", "p"]] }
+            {"type":"match-pairs","pairs":[["A","a"],["B","b"],["C","c"],["D","d"]]},
+            {"type":"match-pairs","pairs":[["E","e"],["F","f"],["G","g"],["H","h"]]},
+            {"type":"match-pairs","pairs":[["I","i"],["J","j"],["K","k"],["L","l"]]},
+            {"type":"match-pairs","pairs":[["M","m"],["N","n"],["O","o"],["P","p"]]}
           ]
         },
         {
@@ -86,12 +86,12 @@
           "title": "字母大闯关",
           "icon": "/emoji/trophy.svg",
           "questions": [
-            { "type": "letter-pick", "speak": "q", "options": ["q", "p", "b", "d"], "answer": "q" },
-            { "type": "letter-pick", "speak": "R", "options": ["R", "B", "P", "K"], "answer": "R" },
-            { "type": "letter-pick", "speak": "s", "options": ["s", "c", "e", "o"], "answer": "s" },
-            { "type": "letter-pick", "speak": "T", "options": ["T", "F", "L", "I"], "answer": "T" },
-            { "type": "letter-pick", "speak": "u", "options": ["u", "v", "n", "m"], "answer": "u" },
-            { "type": "letter-pick", "speak": "W", "options": ["W", "M", "V", "U"], "answer": "W" }
+            {"type":"letter-pick","speak":"q","options":["q","p","b","d"],"answer":"q"},
+            {"type":"letter-pick","speak":"R","options":["R","B","P","K"],"answer":"R"},
+            {"type":"letter-pick","speak":"s","options":["s","c","e","o"],"answer":"s"},
+            {"type":"letter-pick","speak":"T","options":["T","F","L","I"],"answer":"T"},
+            {"type":"letter-pick","speak":"u","options":["u","v","n","m"],"answer":"u"},
+            {"type":"letter-pick","speak":"W","options":["W","M","V","U"],"answer":"W"}
           ]
         }
       ]
@@ -104,242 +104,107 @@
       "color": "#58CC72",
       "status": "active",
       "levels": [
-        { "id": "u2l1", "title": "动物 1", "icon": "/emoji/cat.svg", "questions": [
-          { "type": "image-pick", "speak": "cat", "phonics": "C", "answer": "cat", "options": [
-            { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" },
-            { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" },
-            { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟", "phonetic": "bɜːrd" },
-            { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼", "phonetic": "fɪʃ" } ] },
-          { "type": "image-pick", "speak": "dog", "phonics": "D", "answer": "dog", "options": [
-            { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" },
-            { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" },
-            { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼", "phonetic": "fɪʃ" },
-            { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟", "phonetic": "bɜːrd" } ] },
-          { "type": "image-pick", "speak": "bird", "phonics": "B", "answer": "bird", "options": [
-            { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟", "phonetic": "bɜːrd" },
-            { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" },
-            { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" },
-            { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼", "phonetic": "fɪʃ" } ] },
-          { "type": "image-pick", "speak": "fish", "phonics": "F", "answer": "fish", "options": [
-            { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼", "phonetic": "fɪʃ" },
-            { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟", "phonetic": "bɜːrd" },
-            { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" },
-            { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" } ] }
-        ]},
-        { "id": "u2l2", "title": "动物 2", "icon": "/emoji/monkey.svg", "questions": [
-          { "type": "image-pick", "speak": "duck", "phonics": "D", "answer": "duck", "options": [
-            { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子", "phonetic": "dʌk" },
-            { "word": "rabbit", "src": "/emoji/rabbit.svg", "alt": "兔子", "phonetic": "ˈræbɪt" },
-            { "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎", "phonetic": "ˈtaɪɡər" },
-            { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子", "phonetic": "ˈmʌŋki" } ] },
-          { "type": "image-pick", "speak": "rabbit", "phonics": "R", "answer": "rabbit", "options": [
-            { "word": "rabbit", "src": "/emoji/rabbit.svg", "alt": "兔子", "phonetic": "ˈræbɪt" },
-            { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子", "phonetic": "dʌk" },
-            { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子", "phonetic": "ˈmʌŋki" },
-            { "word": "elephant", "src": "/emoji/elephant.svg", "alt": "大象", "phonetic": "ˈɛlɪfənt" } ] },
-          { "type": "image-pick", "speak": "tiger", "phonics": "T", "answer": "tiger", "options": [
-            { "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎", "phonetic": "ˈtaɪɡər" },
-            { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子", "phonetic": "ˈmʌŋki" },
-            { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子", "phonetic": "dʌk" },
-            { "word": "rabbit", "src": "/emoji/rabbit.svg", "alt": "兔子", "phonetic": "ˈræbɪt" } ] },
-          { "type": "image-pick", "speak": "monkey", "phonics": "M", "answer": "monkey", "options": [
-            { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子", "phonetic": "ˈmʌŋki" },
-            { "word": "elephant", "src": "/emoji/elephant.svg", "alt": "大象", "phonetic": "ˈɛlɪfənt" },
-            { "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎", "phonetic": "ˈtaɪɡər" },
-            { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子", "phonetic": "dʌk" } ] },
-          { "type": "image-pick", "speak": "elephant", "phonics": "E", "answer": "elephant", "options": [
-            { "word": "elephant", "src": "/emoji/elephant.svg", "alt": "大象", "phonetic": "ˈɛlɪfənt" },
-            { "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎", "phonetic": "ˈtaɪɡər" },
-            { "word": "rabbit", "src": "/emoji/rabbit.svg", "alt": "兔子", "phonetic": "ˈræbɪt" },
-            { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子", "phonetic": "ˈmʌŋki" } ] }
-        ]},
-        { "id": "u2l3", "title": "水果", "icon": "/emoji/apple.svg", "questions": [
-          { "type": "image-pick", "speak": "apple", "phonics": "A", "answer": "apple", "options": [
-            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果", "phonetic": "ˈæpəl" },
-            { "word": "banana", "src": "/emoji/banana.svg", "alt": "香蕉", "phonetic": "bəˈnænə" },
-            { "word": "orange", "src": "/emoji/orange.svg", "alt": "橙子", "phonetic": "ˈɔːrɪndʒ" },
-            { "word": "grape", "src": "/emoji/grape.svg", "alt": "葡萄", "phonetic": "ɡreɪp" } ] },
-          { "type": "image-pick", "speak": "banana", "phonics": "B", "answer": "banana", "options": [
-            { "word": "banana", "src": "/emoji/banana.svg", "alt": "香蕉", "phonetic": "bəˈnænə" },
-            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果", "phonetic": "ˈæpəl" },
-            { "word": "pear", "src": "/emoji/pear.svg", "alt": "梨", "phonetic": "pɛr" },
-            { "word": "orange", "src": "/emoji/orange.svg", "alt": "橙子", "phonetic": "ˈɔːrɪndʒ" } ] },
-          { "type": "image-pick", "speak": "orange", "phonics": "O", "answer": "orange", "options": [
-            { "word": "orange", "src": "/emoji/orange.svg", "alt": "橙子", "phonetic": "ˈɔːrɪndʒ" },
-            { "word": "grape", "src": "/emoji/grape.svg", "alt": "葡萄", "phonetic": "ɡreɪp" },
-            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果", "phonetic": "ˈæpəl" },
-            { "word": "banana", "src": "/emoji/banana.svg", "alt": "香蕉", "phonetic": "bəˈnænə" } ] },
-          { "type": "image-pick", "speak": "grape", "phonics": "G", "answer": "grape", "options": [
-            { "word": "grape", "src": "/emoji/grape.svg", "alt": "葡萄", "phonetic": "ɡreɪp" },
-            { "word": "pear", "src": "/emoji/pear.svg", "alt": "梨", "phonetic": "pɛr" },
-            { "word": "orange", "src": "/emoji/orange.svg", "alt": "橙子", "phonetic": "ˈɔːrɪndʒ" },
-            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果", "phonetic": "ˈæpəl" } ] },
-          { "type": "image-pick", "speak": "pear", "phonics": "P", "answer": "pear", "options": [
-            { "word": "pear", "src": "/emoji/pear.svg", "alt": "梨", "phonetic": "pɛr" },
-            { "word": "grape", "src": "/emoji/grape.svg", "alt": "葡萄", "phonetic": "ɡreɪp" },
-            { "word": "banana", "src": "/emoji/banana.svg", "alt": "香蕉", "phonetic": "bəˈnænə" },
-            { "word": "strawberry", "src": "/emoji/strawberry.svg", "alt": "草莓", "phonetic": "ˈstrɔːbɛri" } ] },
-          { "type": "image-pick", "speak": "strawberry", "phonics": "S", "answer": "strawberry", "options": [
-            { "word": "strawberry", "src": "/emoji/strawberry.svg", "alt": "草莓", "phonetic": "ˈstrɔːbɛri" },
-            { "word": "watermelon", "src": "/emoji/watermelon.svg", "alt": "西瓜", "phonetic": "ˈwɔːtərmɛlən" },
-            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果", "phonetic": "ˈæpəl" },
-            { "word": "pear", "src": "/emoji/pear.svg", "alt": "梨", "phonetic": "pɛr" } ] }
-        ]},
-        { "id": "u2l4", "title": "颜色", "icon": "/emoji/blue.svg", "questions": [
-          { "type": "image-pick", "speak": "red", "phonics": "R", "answer": "red", "options": [
-            { "word": "red", "src": "/emoji/red.svg", "alt": "红色", "phonetic": "rɛd" },
-            { "word": "blue", "src": "/emoji/blue.svg", "alt": "蓝色", "phonetic": "bluː" },
-            { "word": "yellow", "src": "/emoji/yellow.svg", "alt": "黄色", "phonetic": "ˈjɛloʊ" },
-            { "word": "green", "src": "/emoji/green.svg", "alt": "绿色", "phonetic": "ɡriːn" } ] },
-          { "type": "image-pick", "speak": "blue", "phonics": "B", "answer": "blue", "options": [
-            { "word": "blue", "src": "/emoji/blue.svg", "alt": "蓝色", "phonetic": "bluː" },
-            { "word": "red", "src": "/emoji/red.svg", "alt": "红色", "phonetic": "rɛd" },
-            { "word": "green", "src": "/emoji/green.svg", "alt": "绿色", "phonetic": "ɡriːn" },
-            { "word": "pink", "src": "/emoji/pink.svg", "alt": "粉色", "phonetic": "pɪŋk" } ] },
-          { "type": "image-pick", "speak": "yellow", "phonics": "Y", "answer": "yellow", "options": [
-            { "word": "yellow", "src": "/emoji/yellow.svg", "alt": "黄色", "phonetic": "ˈjɛloʊ" },
-            { "word": "green", "src": "/emoji/green.svg", "alt": "绿色", "phonetic": "ɡriːn" },
-            { "word": "blue", "src": "/emoji/blue.svg", "alt": "蓝色", "phonetic": "bluː" },
-            { "word": "black", "src": "/emoji/black.svg", "alt": "黑色", "phonetic": "blæk" } ] },
-          { "type": "image-pick", "speak": "green", "phonics": "G", "answer": "green", "options": [
-            { "word": "green", "src": "/emoji/green.svg", "alt": "绿色", "phonetic": "ɡriːn" },
-            { "word": "yellow", "src": "/emoji/yellow.svg", "alt": "黄色", "phonetic": "ˈjɛloʊ" },
-            { "word": "pink", "src": "/emoji/pink.svg", "alt": "粉色", "phonetic": "pɪŋk" },
-            { "word": "red", "src": "/emoji/red.svg", "alt": "红色", "phonetic": "rɛd" } ] },
-          { "type": "image-pick", "speak": "pink", "phonics": "P", "answer": "pink", "options": [
-            { "word": "pink", "src": "/emoji/pink.svg", "alt": "粉色", "phonetic": "pɪŋk" },
-            { "word": "black", "src": "/emoji/black.svg", "alt": "黑色", "phonetic": "blæk" },
-            { "word": "blue", "src": "/emoji/blue.svg", "alt": "蓝色", "phonetic": "bluː" },
-            { "word": "yellow", "src": "/emoji/yellow.svg", "alt": "黄色", "phonetic": "ˈjɛloʊ" } ] },
-          { "type": "image-pick", "speak": "black", "phonics": "B", "answer": "black", "options": [
-            { "word": "black", "src": "/emoji/black.svg", "alt": "黑色", "phonetic": "blæk" },
-            { "word": "pink", "src": "/emoji/pink.svg", "alt": "粉色", "phonetic": "pɪŋk" },
-            { "word": "red", "src": "/emoji/red.svg", "alt": "红色", "phonetic": "rɛd" },
-            { "word": "green", "src": "/emoji/green.svg", "alt": "绿色", "phonetic": "ɡriːn" } ] }
-        ]},
-        { "id": "u2l5", "title": "数字 1–6", "icon": "/emoji/one.svg", "shuffle": true, "questions": [
-          { "type": "image-pick", "speak": "one", "phonics": "O", "answer": "one", "options": [
-            { "word": "one", "src": "/emoji/one.svg", "alt": "一", "phonetic": "wʌn" },
-            { "word": "two", "src": "/emoji/two.svg", "alt": "二", "phonetic": "tuː" },
-            { "word": "three", "src": "/emoji/three.svg", "alt": "三", "phonetic": "θriː" },
-            { "word": "four", "src": "/emoji/four.svg", "alt": "四", "phonetic": "fɔːr" } ] },
-          { "type": "image-pick", "speak": "two", "phonics": "T", "answer": "two", "options": [
-            { "word": "two", "src": "/emoji/two.svg", "alt": "二", "phonetic": "tuː" },
-            { "word": "one", "src": "/emoji/one.svg", "alt": "一", "phonetic": "wʌn" },
-            { "word": "three", "src": "/emoji/three.svg", "alt": "三", "phonetic": "θriː" },
-            { "word": "five", "src": "/emoji/five.svg", "alt": "五", "phonetic": "faɪv" } ] },
-          { "type": "image-pick", "speak": "three", "phonics": "T", "answer": "three", "options": [
-            { "word": "three", "src": "/emoji/three.svg", "alt": "三", "phonetic": "θriː" },
-            { "word": "four", "src": "/emoji/four.svg", "alt": "四", "phonetic": "fɔːr" },
-            { "word": "six", "src": "/emoji/six.svg", "alt": "六", "phonetic": "sɪks" },
-            { "word": "two", "src": "/emoji/two.svg", "alt": "二", "phonetic": "tuː" } ] },
-          { "type": "image-pick", "speak": "four", "phonics": "F", "answer": "four", "options": [
-            { "word": "four", "src": "/emoji/four.svg", "alt": "四", "phonetic": "fɔːr" },
-            { "word": "five", "src": "/emoji/five.svg", "alt": "五", "phonetic": "faɪv" },
-            { "word": "one", "src": "/emoji/one.svg", "alt": "一", "phonetic": "wʌn" },
-            { "word": "three", "src": "/emoji/three.svg", "alt": "三", "phonetic": "θriː" } ] },
-          { "type": "image-pick", "speak": "five", "phonics": "F", "answer": "five", "options": [
-            { "word": "five", "src": "/emoji/five.svg", "alt": "五", "phonetic": "faɪv" },
-            { "word": "six", "src": "/emoji/six.svg", "alt": "六", "phonetic": "sɪks" },
-            { "word": "two", "src": "/emoji/two.svg", "alt": "二", "phonetic": "tuː" },
-            { "word": "four", "src": "/emoji/four.svg", "alt": "四", "phonetic": "fɔːr" } ] },
-          { "type": "image-pick", "speak": "six", "phonics": "S", "answer": "six", "options": [
-            { "word": "six", "src": "/emoji/six.svg", "alt": "六", "phonetic": "sɪks" },
-            { "word": "five", "src": "/emoji/five.svg", "alt": "五", "phonetic": "faɪv" },
-            { "word": "three", "src": "/emoji/three.svg", "alt": "三", "phonetic": "θriː" },
-            { "word": "one", "src": "/emoji/one.svg", "alt": "一", "phonetic": "wʌn" } ] }
-        ]},
-        { "id": "u2l6", "title": "身体", "icon": "/emoji/eye.svg", "questions": [
-          { "type": "image-pick", "speak": "eye", "phonics": "E", "answer": "eye", "options": [
-            { "word": "eye", "src": "/emoji/eye.svg", "alt": "眼睛", "phonetic": "aɪ" },
-            { "word": "ear", "src": "/emoji/ear.svg", "alt": "耳朵", "phonetic": "ɪr" },
-            { "word": "nose", "src": "/emoji/nose.svg", "alt": "鼻子", "phonetic": "noʊz" },
-            { "word": "mouth", "src": "/emoji/mouth.svg", "alt": "嘴巴", "phonetic": "maʊθ" } ] },
-          { "type": "image-pick", "speak": "ear", "phonics": "E", "answer": "ear", "options": [
-            { "word": "ear", "src": "/emoji/ear.svg", "alt": "耳朵", "phonetic": "ɪr" },
-            { "word": "eye", "src": "/emoji/eye.svg", "alt": "眼睛", "phonetic": "aɪ" },
-            { "word": "hand", "src": "/emoji/hand.svg", "alt": "手", "phonetic": "hænd" },
-            { "word": "foot", "src": "/emoji/foot.svg", "alt": "脚", "phonetic": "fʊt" } ] },
-          { "type": "image-pick", "speak": "nose", "phonics": "N", "answer": "nose", "options": [
-            { "word": "nose", "src": "/emoji/nose.svg", "alt": "鼻子", "phonetic": "noʊz" },
-            { "word": "mouth", "src": "/emoji/mouth.svg", "alt": "嘴巴", "phonetic": "maʊθ" },
-            { "word": "eye", "src": "/emoji/eye.svg", "alt": "眼睛", "phonetic": "aɪ" },
-            { "word": "ear", "src": "/emoji/ear.svg", "alt": "耳朵", "phonetic": "ɪr" } ] },
-          { "type": "image-pick", "speak": "mouth", "phonics": "M", "answer": "mouth", "options": [
-            { "word": "mouth", "src": "/emoji/mouth.svg", "alt": "嘴巴", "phonetic": "maʊθ" },
-            { "word": "nose", "src": "/emoji/nose.svg", "alt": "鼻子", "phonetic": "noʊz" },
-            { "word": "hand", "src": "/emoji/hand.svg", "alt": "手", "phonetic": "hænd" },
-            { "word": "foot", "src": "/emoji/foot.svg", "alt": "脚", "phonetic": "fʊt" } ] },
-          { "type": "image-pick", "speak": "hand", "phonics": "H", "answer": "hand", "options": [
-            { "word": "hand", "src": "/emoji/hand.svg", "alt": "手", "phonetic": "hænd" },
-            { "word": "foot", "src": "/emoji/foot.svg", "alt": "脚", "phonetic": "fʊt" },
-            { "word": "mouth", "src": "/emoji/mouth.svg", "alt": "嘴巴", "phonetic": "maʊθ" },
-            { "word": "eye", "src": "/emoji/eye.svg", "alt": "眼睛", "phonetic": "aɪ" } ] },
-          { "type": "image-pick", "speak": "foot", "phonics": "F", "answer": "foot", "options": [
-            { "word": "foot", "src": "/emoji/foot.svg", "alt": "脚", "phonetic": "fʊt" },
-            { "word": "hand", "src": "/emoji/hand.svg", "alt": "手", "phonetic": "hænd" },
-            { "word": "ear", "src": "/emoji/ear.svg", "alt": "耳朵", "phonetic": "ɪr" },
-            { "word": "mouth", "src": "/emoji/mouth.svg", "alt": "嘴巴", "phonetic": "maʊθ" } ] }
-        ]},
-        { "id": "u2l7", "title": "家人", "icon": "/emoji/baby.svg", "questions": [
-          { "type": "image-pick", "speak": "baby", "phonics": "B", "answer": "baby", "options": [
-            { "word": "baby", "src": "/emoji/baby.svg", "alt": "宝宝", "phonetic": "ˈbeɪbi" },
-            { "word": "boy", "src": "/emoji/boy.svg", "alt": "男孩", "phonetic": "bɔɪ" },
-            { "word": "girl", "src": "/emoji/girl.svg", "alt": "女孩", "phonetic": "ɡɜːrl" },
-            { "word": "man", "src": "/emoji/man.svg", "alt": "男人", "phonetic": "mæn" } ] },
-          { "type": "image-pick", "speak": "boy", "phonics": "B", "answer": "boy", "options": [
-            { "word": "boy", "src": "/emoji/boy.svg", "alt": "男孩", "phonetic": "bɔɪ" },
-            { "word": "girl", "src": "/emoji/girl.svg", "alt": "女孩", "phonetic": "ɡɜːrl" },
-            { "word": "baby", "src": "/emoji/baby.svg", "alt": "宝宝", "phonetic": "ˈbeɪbi" },
-            { "word": "woman", "src": "/emoji/woman.svg", "alt": "女人", "phonetic": "ˈwʊmən" } ] },
-          { "type": "image-pick", "speak": "girl", "phonics": "G", "answer": "girl", "options": [
-            { "word": "girl", "src": "/emoji/girl.svg", "alt": "女孩", "phonetic": "ɡɜːrl" },
-            { "word": "boy", "src": "/emoji/boy.svg", "alt": "男孩", "phonetic": "bɔɪ" },
-            { "word": "man", "src": "/emoji/man.svg", "alt": "男人", "phonetic": "mæn" },
-            { "word": "woman", "src": "/emoji/woman.svg", "alt": "女人", "phonetic": "ˈwʊmən" } ] },
-          { "type": "image-pick", "speak": "man", "phonics": "M", "answer": "man", "options": [
-            { "word": "man", "src": "/emoji/man.svg", "alt": "男人", "phonetic": "mæn" },
-            { "word": "woman", "src": "/emoji/woman.svg", "alt": "女人", "phonetic": "ˈwʊmən" },
-            { "word": "boy", "src": "/emoji/boy.svg", "alt": "男孩", "phonetic": "bɔɪ" },
-            { "word": "baby", "src": "/emoji/baby.svg", "alt": "宝宝", "phonetic": "ˈbeɪbi" } ] },
-          { "type": "image-pick", "speak": "woman", "phonics": "W", "answer": "woman", "options": [
-            { "word": "woman", "src": "/emoji/woman.svg", "alt": "女人", "phonetic": "ˈwʊmən" },
-            { "word": "man", "src": "/emoji/man.svg", "alt": "男人", "phonetic": "mæn" },
-            { "word": "girl", "src": "/emoji/girl.svg", "alt": "女孩", "phonetic": "ɡɜːrl" },
-            { "word": "baby", "src": "/emoji/baby.svg", "alt": "宝宝", "phonetic": "ˈbeɪbi" } ] }
-        ]},
-        { "id": "u2l8", "title": "单词大复习", "icon": "/emoji/trophy.svg", "questions": [
-          { "type": "image-pick", "speak": "cat", "phonics": "C", "answer": "cat", "options": [
-            { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" },
-            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果", "phonetic": "ˈæpəl" },
-            { "word": "red", "src": "/emoji/red.svg", "alt": "红色", "phonetic": "rɛd" },
-            { "word": "eye", "src": "/emoji/eye.svg", "alt": "眼睛", "phonetic": "aɪ" } ] },
-          { "type": "image-pick", "speak": "apple", "phonics": "A", "answer": "apple", "options": [
-            { "word": "apple", "src": "/emoji/apple.svg", "alt": "苹果", "phonetic": "ˈæpəl" },
-            { "word": "watermelon", "src": "/emoji/watermelon.svg", "alt": "西瓜", "phonetic": "ˈwɔːtərmɛlən" },
-            { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子", "phonetic": "dʌk" },
-            { "word": "three", "src": "/emoji/three.svg", "alt": "三", "phonetic": "θriː" } ] },
-          { "type": "image-pick", "speak": "blue", "phonics": "B", "answer": "blue", "options": [
-            { "word": "blue", "src": "/emoji/blue.svg", "alt": "蓝色", "phonetic": "bluː" },
-            { "word": "pink", "src": "/emoji/pink.svg", "alt": "粉色", "phonetic": "pɪŋk" },
-            { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟", "phonetic": "bɜːrd" },
-            { "word": "girl", "src": "/emoji/girl.svg", "alt": "女孩", "phonetic": "ɡɜːrl" } ] },
-          { "type": "image-pick", "speak": "four", "phonics": "F", "answer": "four", "options": [
-            { "word": "four", "src": "/emoji/four.svg", "alt": "四", "phonetic": "fɔːr" },
-            { "word": "five", "src": "/emoji/five.svg", "alt": "五", "phonetic": "faɪv" },
-            { "word": "pear", "src": "/emoji/pear.svg", "alt": "梨", "phonetic": "pɛr" },
-            { "word": "hand", "src": "/emoji/hand.svg", "alt": "手", "phonetic": "hænd" } ] },
-          { "type": "image-pick", "speak": "dog", "phonics": "D", "answer": "dog", "options": [
-            { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" },
-            { "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎", "phonetic": "ˈtaɪɡər" },
-            { "word": "banana", "src": "/emoji/banana.svg", "alt": "香蕉", "phonetic": "bəˈnænə" },
-            { "word": "woman", "src": "/emoji/woman.svg", "alt": "女人", "phonetic": "ˈwʊmən" } ] },
-          { "type": "image-pick", "speak": "watermelon", "phonics": "W", "answer": "watermelon", "options": [
-            { "word": "watermelon", "src": "/emoji/watermelon.svg", "alt": "西瓜", "phonetic": "ˈwɔːtərmɛlən" },
-            { "word": "strawberry", "src": "/emoji/strawberry.svg", "alt": "草莓", "phonetic": "ˈstrɔːbɛri" },
-            { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼", "phonetic": "fɪʃ" },
-            { "word": "foot", "src": "/emoji/foot.svg", "alt": "脚", "phonetic": "fʊt" } ] }
-        ]}
+        {
+          "id": "u2l1",
+          "title": "动物 1",
+          "icon": "/emoji/cat.svg",
+          "questions": [
+            {"type":"image-pick","speak":"cat","phonics":"C","answer":"cat","options":[{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"},{"word":"fish","src":"/emoji/fish.svg","alt":"鱼","phonetic":"fɪʃ"}]},
+            {"type":"image-pick","speak":"dog","phonics":"D","answer":"dog","options":[{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"fish","src":"/emoji/fish.svg","alt":"鱼","phonetic":"fɪʃ"},{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"}]},
+            {"type":"image-pick","speak":"bird","phonics":"B","answer":"bird","options":[{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"fish","src":"/emoji/fish.svg","alt":"鱼","phonetic":"fɪʃ"}]},
+            {"type":"image-pick","speak":"fish","phonics":"F","answer":"fish","options":[{"word":"fish","src":"/emoji/fish.svg","alt":"鱼","phonetic":"fɪʃ"},{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"},{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"}]}
+          ]
+        },
+        {
+          "id": "u2l2",
+          "title": "动物 2",
+          "icon": "/emoji/monkey.svg",
+          "questions": [
+            {"type":"image-pick","speak":"duck","phonics":"D","answer":"duck","options":[{"word":"duck","src":"/emoji/duck.svg","alt":"鸭子","phonetic":"dʌk"},{"word":"rabbit","src":"/emoji/rabbit.svg","alt":"兔子","phonetic":"ˈræbɪt"},{"word":"tiger","src":"/emoji/tiger.svg","alt":"老虎","phonetic":"ˈtaɪɡər"},{"word":"monkey","src":"/emoji/monkey.svg","alt":"猴子","phonetic":"ˈmʌŋki"}]},
+            {"type":"image-pick","speak":"rabbit","phonics":"R","answer":"rabbit","options":[{"word":"rabbit","src":"/emoji/rabbit.svg","alt":"兔子","phonetic":"ˈræbɪt"},{"word":"duck","src":"/emoji/duck.svg","alt":"鸭子","phonetic":"dʌk"},{"word":"monkey","src":"/emoji/monkey.svg","alt":"猴子","phonetic":"ˈmʌŋki"},{"word":"elephant","src":"/emoji/elephant.svg","alt":"大象","phonetic":"ˈɛlɪfənt"}]},
+            {"type":"image-pick","speak":"tiger","phonics":"T","answer":"tiger","options":[{"word":"tiger","src":"/emoji/tiger.svg","alt":"老虎","phonetic":"ˈtaɪɡər"},{"word":"monkey","src":"/emoji/monkey.svg","alt":"猴子","phonetic":"ˈmʌŋki"},{"word":"duck","src":"/emoji/duck.svg","alt":"鸭子","phonetic":"dʌk"},{"word":"rabbit","src":"/emoji/rabbit.svg","alt":"兔子","phonetic":"ˈræbɪt"}]},
+            {"type":"image-pick","speak":"monkey","phonics":"M","answer":"monkey","options":[{"word":"monkey","src":"/emoji/monkey.svg","alt":"猴子","phonetic":"ˈmʌŋki"},{"word":"elephant","src":"/emoji/elephant.svg","alt":"大象","phonetic":"ˈɛlɪfənt"},{"word":"tiger","src":"/emoji/tiger.svg","alt":"老虎","phonetic":"ˈtaɪɡər"},{"word":"duck","src":"/emoji/duck.svg","alt":"鸭子","phonetic":"dʌk"}]},
+            {"type":"image-pick","speak":"elephant","phonics":"E","answer":"elephant","options":[{"word":"elephant","src":"/emoji/elephant.svg","alt":"大象","phonetic":"ˈɛlɪfənt"},{"word":"tiger","src":"/emoji/tiger.svg","alt":"老虎","phonetic":"ˈtaɪɡər"},{"word":"rabbit","src":"/emoji/rabbit.svg","alt":"兔子","phonetic":"ˈræbɪt"},{"word":"monkey","src":"/emoji/monkey.svg","alt":"猴子","phonetic":"ˈmʌŋki"}]}
+          ]
+        },
+        {
+          "id": "u2l3",
+          "title": "水果",
+          "icon": "/emoji/apple.svg",
+          "questions": [
+            {"type":"image-pick","speak":"apple","phonics":"A","answer":"apple","options":[{"word":"apple","src":"/emoji/apple.svg","alt":"苹果","phonetic":"ˈæpəl"},{"word":"banana","src":"/emoji/banana.svg","alt":"香蕉","phonetic":"bəˈnænə"},{"word":"orange","src":"/emoji/orange.svg","alt":"橙子","phonetic":"ˈɔːrɪndʒ"},{"word":"grape","src":"/emoji/grape.svg","alt":"葡萄","phonetic":"ɡreɪp"}]},
+            {"type":"image-pick","speak":"banana","phonics":"B","answer":"banana","options":[{"word":"banana","src":"/emoji/banana.svg","alt":"香蕉","phonetic":"bəˈnænə"},{"word":"apple","src":"/emoji/apple.svg","alt":"苹果","phonetic":"ˈæpəl"},{"word":"pear","src":"/emoji/pear.svg","alt":"梨","phonetic":"pɛr"},{"word":"orange","src":"/emoji/orange.svg","alt":"橙子","phonetic":"ˈɔːrɪndʒ"}]},
+            {"type":"image-pick","speak":"orange","phonics":"O","answer":"orange","options":[{"word":"orange","src":"/emoji/orange.svg","alt":"橙子","phonetic":"ˈɔːrɪndʒ"},{"word":"grape","src":"/emoji/grape.svg","alt":"葡萄","phonetic":"ɡreɪp"},{"word":"apple","src":"/emoji/apple.svg","alt":"苹果","phonetic":"ˈæpəl"},{"word":"banana","src":"/emoji/banana.svg","alt":"香蕉","phonetic":"bəˈnænə"}]},
+            {"type":"image-pick","speak":"grape","phonics":"G","answer":"grape","options":[{"word":"grape","src":"/emoji/grape.svg","alt":"葡萄","phonetic":"ɡreɪp"},{"word":"pear","src":"/emoji/pear.svg","alt":"梨","phonetic":"pɛr"},{"word":"orange","src":"/emoji/orange.svg","alt":"橙子","phonetic":"ˈɔːrɪndʒ"},{"word":"apple","src":"/emoji/apple.svg","alt":"苹果","phonetic":"ˈæpəl"}]},
+            {"type":"image-pick","speak":"pear","phonics":"P","answer":"pear","options":[{"word":"pear","src":"/emoji/pear.svg","alt":"梨","phonetic":"pɛr"},{"word":"grape","src":"/emoji/grape.svg","alt":"葡萄","phonetic":"ɡreɪp"},{"word":"banana","src":"/emoji/banana.svg","alt":"香蕉","phonetic":"bəˈnænə"},{"word":"strawberry","src":"/emoji/strawberry.svg","alt":"草莓","phonetic":"ˈstrɔːbɛri"}]},
+            {"type":"image-pick","speak":"strawberry","phonics":"S","answer":"strawberry","options":[{"word":"strawberry","src":"/emoji/strawberry.svg","alt":"草莓","phonetic":"ˈstrɔːbɛri"},{"word":"watermelon","src":"/emoji/watermelon.svg","alt":"西瓜","phonetic":"ˈwɔːtərmɛlən"},{"word":"apple","src":"/emoji/apple.svg","alt":"苹果","phonetic":"ˈæpəl"},{"word":"pear","src":"/emoji/pear.svg","alt":"梨","phonetic":"pɛr"}]}
+          ]
+        },
+        {
+          "id": "u2l4",
+          "title": "颜色",
+          "icon": "/emoji/blue.svg",
+          "questions": [
+            {"type":"image-pick","speak":"red","phonics":"R","answer":"red","options":[{"word":"red","src":"/emoji/red.svg","alt":"红色","phonetic":"rɛd"},{"word":"blue","src":"/emoji/blue.svg","alt":"蓝色","phonetic":"bluː"},{"word":"yellow","src":"/emoji/yellow.svg","alt":"黄色","phonetic":"ˈjɛloʊ"},{"word":"green","src":"/emoji/green.svg","alt":"绿色","phonetic":"ɡriːn"}]},
+            {"type":"image-pick","speak":"blue","phonics":"B","answer":"blue","options":[{"word":"blue","src":"/emoji/blue.svg","alt":"蓝色","phonetic":"bluː"},{"word":"red","src":"/emoji/red.svg","alt":"红色","phonetic":"rɛd"},{"word":"green","src":"/emoji/green.svg","alt":"绿色","phonetic":"ɡriːn"},{"word":"pink","src":"/emoji/pink.svg","alt":"粉色","phonetic":"pɪŋk"}]},
+            {"type":"image-pick","speak":"yellow","phonics":"Y","answer":"yellow","options":[{"word":"yellow","src":"/emoji/yellow.svg","alt":"黄色","phonetic":"ˈjɛloʊ"},{"word":"green","src":"/emoji/green.svg","alt":"绿色","phonetic":"ɡriːn"},{"word":"blue","src":"/emoji/blue.svg","alt":"蓝色","phonetic":"bluː"},{"word":"black","src":"/emoji/black.svg","alt":"黑色","phonetic":"blæk"}]},
+            {"type":"image-pick","speak":"green","phonics":"G","answer":"green","options":[{"word":"green","src":"/emoji/green.svg","alt":"绿色","phonetic":"ɡriːn"},{"word":"yellow","src":"/emoji/yellow.svg","alt":"黄色","phonetic":"ˈjɛloʊ"},{"word":"pink","src":"/emoji/pink.svg","alt":"粉色","phonetic":"pɪŋk"},{"word":"red","src":"/emoji/red.svg","alt":"红色","phonetic":"rɛd"}]},
+            {"type":"image-pick","speak":"pink","phonics":"P","answer":"pink","options":[{"word":"pink","src":"/emoji/pink.svg","alt":"粉色","phonetic":"pɪŋk"},{"word":"black","src":"/emoji/black.svg","alt":"黑色","phonetic":"blæk"},{"word":"blue","src":"/emoji/blue.svg","alt":"蓝色","phonetic":"bluː"},{"word":"yellow","src":"/emoji/yellow.svg","alt":"黄色","phonetic":"ˈjɛloʊ"}]},
+            {"type":"image-pick","speak":"black","phonics":"B","answer":"black","options":[{"word":"black","src":"/emoji/black.svg","alt":"黑色","phonetic":"blæk"},{"word":"pink","src":"/emoji/pink.svg","alt":"粉色","phonetic":"pɪŋk"},{"word":"red","src":"/emoji/red.svg","alt":"红色","phonetic":"rɛd"},{"word":"green","src":"/emoji/green.svg","alt":"绿色","phonetic":"ɡriːn"}]}
+          ]
+        },
+        {
+          "id": "u2l5",
+          "title": "数字 1–6",
+          "icon": "/emoji/one.svg",
+          "shuffle": true,
+          "questions": [
+            {"type":"image-pick","speak":"one","phonics":"O","answer":"one","options":[{"word":"one","src":"/emoji/one.svg","alt":"一","phonetic":"wʌn"},{"word":"two","src":"/emoji/two.svg","alt":"二","phonetic":"tuː"},{"word":"three","src":"/emoji/three.svg","alt":"三","phonetic":"θriː"},{"word":"four","src":"/emoji/four.svg","alt":"四","phonetic":"fɔːr"}]},
+            {"type":"image-pick","speak":"two","phonics":"T","answer":"two","options":[{"word":"two","src":"/emoji/two.svg","alt":"二","phonetic":"tuː"},{"word":"one","src":"/emoji/one.svg","alt":"一","phonetic":"wʌn"},{"word":"three","src":"/emoji/three.svg","alt":"三","phonetic":"θriː"},{"word":"five","src":"/emoji/five.svg","alt":"五","phonetic":"faɪv"}]},
+            {"type":"image-pick","speak":"three","phonics":"T","answer":"three","options":[{"word":"three","src":"/emoji/three.svg","alt":"三","phonetic":"θriː"},{"word":"four","src":"/emoji/four.svg","alt":"四","phonetic":"fɔːr"},{"word":"six","src":"/emoji/six.svg","alt":"六","phonetic":"sɪks"},{"word":"two","src":"/emoji/two.svg","alt":"二","phonetic":"tuː"}]},
+            {"type":"image-pick","speak":"four","phonics":"F","answer":"four","options":[{"word":"four","src":"/emoji/four.svg","alt":"四","phonetic":"fɔːr"},{"word":"five","src":"/emoji/five.svg","alt":"五","phonetic":"faɪv"},{"word":"one","src":"/emoji/one.svg","alt":"一","phonetic":"wʌn"},{"word":"three","src":"/emoji/three.svg","alt":"三","phonetic":"θriː"}]},
+            {"type":"image-pick","speak":"five","phonics":"F","answer":"five","options":[{"word":"five","src":"/emoji/five.svg","alt":"五","phonetic":"faɪv"},{"word":"six","src":"/emoji/six.svg","alt":"六","phonetic":"sɪks"},{"word":"two","src":"/emoji/two.svg","alt":"二","phonetic":"tuː"},{"word":"four","src":"/emoji/four.svg","alt":"四","phonetic":"fɔːr"}]},
+            {"type":"image-pick","speak":"six","phonics":"S","answer":"six","options":[{"word":"six","src":"/emoji/six.svg","alt":"六","phonetic":"sɪks"},{"word":"five","src":"/emoji/five.svg","alt":"五","phonetic":"faɪv"},{"word":"three","src":"/emoji/three.svg","alt":"三","phonetic":"θriː"},{"word":"one","src":"/emoji/one.svg","alt":"一","phonetic":"wʌn"}]}
+          ]
+        },
+        {
+          "id": "u2l6",
+          "title": "身体",
+          "icon": "/emoji/eye.svg",
+          "questions": [
+            {"type":"image-pick","speak":"eye","phonics":"E","answer":"eye","options":[{"word":"eye","src":"/emoji/eye.svg","alt":"眼睛","phonetic":"aɪ"},{"word":"ear","src":"/emoji/ear.svg","alt":"耳朵","phonetic":"ɪr"},{"word":"nose","src":"/emoji/nose.svg","alt":"鼻子","phonetic":"noʊz"},{"word":"mouth","src":"/emoji/mouth.svg","alt":"嘴巴","phonetic":"maʊθ"}]},
+            {"type":"image-pick","speak":"ear","phonics":"E","answer":"ear","options":[{"word":"ear","src":"/emoji/ear.svg","alt":"耳朵","phonetic":"ɪr"},{"word":"eye","src":"/emoji/eye.svg","alt":"眼睛","phonetic":"aɪ"},{"word":"hand","src":"/emoji/hand.svg","alt":"手","phonetic":"hænd"},{"word":"foot","src":"/emoji/foot.svg","alt":"脚","phonetic":"fʊt"}]},
+            {"type":"image-pick","speak":"nose","phonics":"N","answer":"nose","options":[{"word":"nose","src":"/emoji/nose.svg","alt":"鼻子","phonetic":"noʊz"},{"word":"mouth","src":"/emoji/mouth.svg","alt":"嘴巴","phonetic":"maʊθ"},{"word":"eye","src":"/emoji/eye.svg","alt":"眼睛","phonetic":"aɪ"},{"word":"ear","src":"/emoji/ear.svg","alt":"耳朵","phonetic":"ɪr"}]},
+            {"type":"image-pick","speak":"mouth","phonics":"M","answer":"mouth","options":[{"word":"mouth","src":"/emoji/mouth.svg","alt":"嘴巴","phonetic":"maʊθ"},{"word":"nose","src":"/emoji/nose.svg","alt":"鼻子","phonetic":"noʊz"},{"word":"hand","src":"/emoji/hand.svg","alt":"手","phonetic":"hænd"},{"word":"foot","src":"/emoji/foot.svg","alt":"脚","phonetic":"fʊt"}]},
+            {"type":"image-pick","speak":"hand","phonics":"H","answer":"hand","options":[{"word":"hand","src":"/emoji/hand.svg","alt":"手","phonetic":"hænd"},{"word":"foot","src":"/emoji/foot.svg","alt":"脚","phonetic":"fʊt"},{"word":"mouth","src":"/emoji/mouth.svg","alt":"嘴巴","phonetic":"maʊθ"},{"word":"eye","src":"/emoji/eye.svg","alt":"眼睛","phonetic":"aɪ"}]},
+            {"type":"image-pick","speak":"foot","phonics":"F","answer":"foot","options":[{"word":"foot","src":"/emoji/foot.svg","alt":"脚","phonetic":"fʊt"},{"word":"hand","src":"/emoji/hand.svg","alt":"手","phonetic":"hænd"},{"word":"ear","src":"/emoji/ear.svg","alt":"耳朵","phonetic":"ɪr"},{"word":"mouth","src":"/emoji/mouth.svg","alt":"嘴巴","phonetic":"maʊθ"}]}
+          ]
+        },
+        {
+          "id": "u2l7",
+          "title": "家人",
+          "icon": "/emoji/baby.svg",
+          "questions": [
+            {"type":"image-pick","speak":"baby","phonics":"B","answer":"baby","options":[{"word":"baby","src":"/emoji/baby.svg","alt":"宝宝","phonetic":"ˈbeɪbi"},{"word":"boy","src":"/emoji/boy.svg","alt":"男孩","phonetic":"bɔɪ"},{"word":"girl","src":"/emoji/girl.svg","alt":"女孩","phonetic":"ɡɜːrl"},{"word":"man","src":"/emoji/man.svg","alt":"男人","phonetic":"mæn"}]},
+            {"type":"image-pick","speak":"boy","phonics":"B","answer":"boy","options":[{"word":"boy","src":"/emoji/boy.svg","alt":"男孩","phonetic":"bɔɪ"},{"word":"girl","src":"/emoji/girl.svg","alt":"女孩","phonetic":"ɡɜːrl"},{"word":"baby","src":"/emoji/baby.svg","alt":"宝宝","phonetic":"ˈbeɪbi"},{"word":"woman","src":"/emoji/woman.svg","alt":"女人","phonetic":"ˈwʊmən"}]},
+            {"type":"image-pick","speak":"girl","phonics":"G","answer":"girl","options":[{"word":"girl","src":"/emoji/girl.svg","alt":"女孩","phonetic":"ɡɜːrl"},{"word":"boy","src":"/emoji/boy.svg","alt":"男孩","phonetic":"bɔɪ"},{"word":"man","src":"/emoji/man.svg","alt":"男人","phonetic":"mæn"},{"word":"woman","src":"/emoji/woman.svg","alt":"女人","phonetic":"ˈwʊmən"}]},
+            {"type":"image-pick","speak":"man","phonics":"M","answer":"man","options":[{"word":"man","src":"/emoji/man.svg","alt":"男人","phonetic":"mæn"},{"word":"woman","src":"/emoji/woman.svg","alt":"女人","phonetic":"ˈwʊmən"},{"word":"boy","src":"/emoji/boy.svg","alt":"男孩","phonetic":"bɔɪ"},{"word":"baby","src":"/emoji/baby.svg","alt":"宝宝","phonetic":"ˈbeɪbi"}]},
+            {"type":"image-pick","speak":"woman","phonics":"W","answer":"woman","options":[{"word":"woman","src":"/emoji/woman.svg","alt":"女人","phonetic":"ˈwʊmən"},{"word":"man","src":"/emoji/man.svg","alt":"男人","phonetic":"mæn"},{"word":"girl","src":"/emoji/girl.svg","alt":"女孩","phonetic":"ɡɜːrl"},{"word":"baby","src":"/emoji/baby.svg","alt":"宝宝","phonetic":"ˈbeɪbi"}]}
+          ]
+        },
+        {
+          "id": "u2l8",
+          "title": "单词大复习",
+          "icon": "/emoji/trophy.svg",
+          "questions": [
+            {"type":"image-pick","speak":"cat","phonics":"C","answer":"cat","options":[{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"apple","src":"/emoji/apple.svg","alt":"苹果","phonetic":"ˈæpəl"},{"word":"red","src":"/emoji/red.svg","alt":"红色","phonetic":"rɛd"},{"word":"eye","src":"/emoji/eye.svg","alt":"眼睛","phonetic":"aɪ"}]},
+            {"type":"image-pick","speak":"apple","phonics":"A","answer":"apple","options":[{"word":"apple","src":"/emoji/apple.svg","alt":"苹果","phonetic":"ˈæpəl"},{"word":"watermelon","src":"/emoji/watermelon.svg","alt":"西瓜","phonetic":"ˈwɔːtərmɛlən"},{"word":"duck","src":"/emoji/duck.svg","alt":"鸭子","phonetic":"dʌk"},{"word":"three","src":"/emoji/three.svg","alt":"三","phonetic":"θriː"}]},
+            {"type":"image-pick","speak":"blue","phonics":"B","answer":"blue","options":[{"word":"blue","src":"/emoji/blue.svg","alt":"蓝色","phonetic":"bluː"},{"word":"pink","src":"/emoji/pink.svg","alt":"粉色","phonetic":"pɪŋk"},{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"},{"word":"girl","src":"/emoji/girl.svg","alt":"女孩","phonetic":"ɡɜːrl"}]},
+            {"type":"image-pick","speak":"four","phonics":"F","answer":"four","options":[{"word":"four","src":"/emoji/four.svg","alt":"四","phonetic":"fɔːr"},{"word":"five","src":"/emoji/five.svg","alt":"五","phonetic":"faɪv"},{"word":"pear","src":"/emoji/pear.svg","alt":"梨","phonetic":"pɛr"},{"word":"hand","src":"/emoji/hand.svg","alt":"手","phonetic":"hænd"}]},
+            {"type":"image-pick","speak":"dog","phonics":"D","answer":"dog","options":[{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"tiger","src":"/emoji/tiger.svg","alt":"老虎","phonetic":"ˈtaɪɡər"},{"word":"banana","src":"/emoji/banana.svg","alt":"香蕉","phonetic":"bəˈnænə"},{"word":"woman","src":"/emoji/woman.svg","alt":"女人","phonetic":"ˈwʊmən"}]},
+            {"type":"image-pick","speak":"watermelon","phonics":"W","answer":"watermelon","options":[{"word":"watermelon","src":"/emoji/watermelon.svg","alt":"西瓜","phonetic":"ˈwɔːtərmɛlən"},{"word":"strawberry","src":"/emoji/strawberry.svg","alt":"草莓","phonetic":"ˈstrɔːbɛri"},{"word":"fish","src":"/emoji/fish.svg","alt":"鱼","phonetic":"fɪʃ"},{"word":"foot","src":"/emoji/foot.svg","alt":"脚","phonetic":"fʊt"}]}
+          ]
+        }
       ]
     },
     {
@@ -355,12 +220,12 @@
           "title": "拼读 cat",
           "icon": "/emoji/cat.svg",
           "questions": [
-            { "type": "phonics-blend", "speak": "cat", "sounds": [{ "ipa": "k", "say": "kuh" }, { "ipa": "æ", "say": "ah" }, { "ipa": "t", "say": "tuh" }], "answer": "cat", "options": [{ "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" }, { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" }, { "word": "pig", "src": "/emoji/pig.svg", "alt": "猪", "phonetic": "pɪɡ" }, { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟", "phonetic": "bɜːrd" }] },
-            { "type": "phonics-blend", "speak": "pen", "sounds": [{ "ipa": "p", "say": "puh" }, { "ipa": "e", "say": "eh" }, { "ipa": "n", "say": "nuh" }], "answer": "pen", "options": [{ "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "cup", "src": "/emoji/cup.svg", "alt": "杯子", "phonetic": "kʌp" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }] },
-            { "type": "phonics-blend", "speak": "pig", "sounds": [{ "ipa": "p", "say": "puh" }, { "ipa": "ɪ", "say": "ih" }, { "ipa": "ɡ", "say": "guh" }], "answer": "pig", "options": [{ "word": "pig", "src": "/emoji/pig.svg", "alt": "猪", "phonetic": "pɪɡ" }, { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" }, { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" }, { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子", "phonetic": "dʌk" }] },
-            { "type": "image-pick", "speak": "cat", "phonics": "C", "answer": "cat", "options": [{ "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" }, { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" }, { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟", "phonetic": "bɜːrd" }, { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼", "phonetic": "fɪʃ" }] },
-            { "type": "image-pick", "speak": "pen", "phonics": "P", "answer": "pen", "options": [{ "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "cup", "src": "/emoji/cup.svg", "alt": "杯子", "phonetic": "kʌp" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }] },
-            { "type": "image-pick", "speak": "pig", "phonics": "P", "answer": "pig", "options": [{ "word": "pig", "src": "/emoji/pig.svg", "alt": "猪", "phonetic": "pɪɡ" }, { "word": "duck", "src": "/emoji/duck.svg", "alt": "鸭子", "phonetic": "dʌk" }, { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" }, { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" }] }
+            {"type":"phonics-blend","speak":"cat","sounds":[{"ipa":"k","say":"kuh"},{"ipa":"æ","say":"ah"},{"ipa":"t","say":"tuh"}],"answer":"cat","options":[{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"pig","src":"/emoji/pig.svg","alt":"猪","phonetic":"pɪɡ"},{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"}]},
+            {"type":"phonics-blend","speak":"pen","sounds":[{"ipa":"p","say":"puh"},{"ipa":"e","say":"eh"},{"ipa":"n","say":"nuh"}],"answer":"pen","options":[{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"},{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"}]},
+            {"type":"phonics-blend","speak":"pig","sounds":[{"ipa":"p","say":"puh"},{"ipa":"ɪ","say":"ih"},{"ipa":"ɡ","say":"guh"}],"answer":"pig","options":[{"word":"pig","src":"/emoji/pig.svg","alt":"猪","phonetic":"pɪɡ"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"duck","src":"/emoji/duck.svg","alt":"鸭子","phonetic":"dʌk"}]},
+            {"type":"image-pick","speak":"cat","phonics":"C","answer":"cat","options":[{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"},{"word":"fish","src":"/emoji/fish.svg","alt":"鱼","phonetic":"fɪʃ"}]},
+            {"type":"image-pick","speak":"pen","phonics":"P","answer":"pen","options":[{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"},{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"}]},
+            {"type":"image-pick","speak":"pig","phonics":"P","answer":"pig","options":[{"word":"pig","src":"/emoji/pig.svg","alt":"猪","phonetic":"pɪɡ"},{"word":"duck","src":"/emoji/duck.svg","alt":"鸭子","phonetic":"dʌk"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"}]}
           ]
         },
         {
@@ -368,12 +233,12 @@
           "title": "拼读 dog",
           "icon": "/emoji/dog.svg",
           "questions": [
-            { "type": "phonics-blend", "speak": "dog", "sounds": [{ "ipa": "d", "say": "duh" }, { "ipa": "ɒ", "say": "aw" }, { "ipa": "ɡ", "say": "guh" }], "answer": "dog", "options": [{ "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" }, { "word": "pig", "src": "/emoji/pig.svg", "alt": "猪", "phonetic": "pɪɡ" }, { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟", "phonetic": "bɜːrd" }, { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼", "phonetic": "fɪʃ" }] },
-            { "type": "phonics-blend", "speak": "hot", "sounds": [{ "ipa": "h", "say": "huh" }, { "ipa": "ɒ", "say": "aw" }, { "ipa": "t", "say": "tuh" }], "answer": "hot", "options": [{ "word": "hot", "src": "/emoji/hot.svg", "alt": "热", "phonetic": "hɒt" }, { "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "cup", "src": "/emoji/cup.svg", "alt": "杯子", "phonetic": "kʌp" }, { "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }] },
-            { "type": "phonics-blend", "speak": "bus", "sounds": [{ "ipa": "b", "say": "buh" }, { "ipa": "ʌ", "say": "uh" }, { "ipa": "s", "say": "suh" }], "answer": "bus", "options": [{ "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }] },
-            { "type": "image-pick", "speak": "dog", "phonics": "D", "answer": "dog", "options": [{ "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" }, { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" }, { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟", "phonetic": "bɜːrd" }, { "word": "fish", "src": "/emoji/fish.svg", "alt": "鱼", "phonetic": "fɪʃ" }] },
-            { "type": "image-pick", "speak": "hot", "phonics": "H", "answer": "hot", "options": [{ "word": "hot", "src": "/emoji/hot.svg", "alt": "热", "phonetic": "hɒt" }, { "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }] },
-            { "type": "image-pick", "speak": "bus", "phonics": "B", "answer": "bus", "options": [{ "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }] }
+            {"type":"phonics-blend","speak":"dog","sounds":[{"ipa":"d","say":"duh"},{"ipa":"ɒ","say":"aw"},{"ipa":"ɡ","say":"guh"}],"answer":"dog","options":[{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"pig","src":"/emoji/pig.svg","alt":"猪","phonetic":"pɪɡ"},{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"},{"word":"fish","src":"/emoji/fish.svg","alt":"鱼","phonetic":"fɪʃ"}]},
+            {"type":"phonics-blend","speak":"hot","sounds":[{"ipa":"h","say":"huh"},{"ipa":"ɒ","say":"aw"},{"ipa":"t","say":"tuh"}],"answer":"hot","options":[{"word":"hot","src":"/emoji/hot.svg","alt":"热","phonetic":"hɒt"},{"word":"sun","src":"/emoji/sun.svg","alt":"太阳","phonetic":"sʌn"},{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"bus","src":"/emoji/bus.svg","alt":"公交车","phonetic":"bʌs"}]},
+            {"type":"phonics-blend","speak":"bus","sounds":[{"ipa":"b","say":"buh"},{"ipa":"ʌ","say":"uh"},{"ipa":"s","say":"suh"}],"answer":"bus","options":[{"word":"bus","src":"/emoji/bus.svg","alt":"公交车","phonetic":"bʌs"},{"word":"car","src":"/emoji/car.svg","alt":"汽车","phonetic":"kɑːr"},{"word":"boat","src":"/emoji/boat.svg","alt":"船","phonetic":"bəʊt"},{"word":"train","src":"/emoji/train.svg","alt":"火车","phonetic":"treɪn"}]},
+            {"type":"image-pick","speak":"dog","phonics":"D","answer":"dog","options":[{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"},{"word":"fish","src":"/emoji/fish.svg","alt":"鱼","phonetic":"fɪʃ"}]},
+            {"type":"image-pick","speak":"hot","phonics":"H","answer":"hot","options":[{"word":"hot","src":"/emoji/hot.svg","alt":"热","phonetic":"hɒt"},{"word":"sun","src":"/emoji/sun.svg","alt":"太阳","phonetic":"sʌn"},{"word":"rain","src":"/emoji/rain.svg","alt":"雨","phonetic":"reɪn"},{"word":"cloud","src":"/emoji/cloud.svg","alt":"云","phonetic":"klaʊd"}]},
+            {"type":"image-pick","speak":"bus","phonics":"B","answer":"bus","options":[{"word":"bus","src":"/emoji/bus.svg","alt":"公交车","phonetic":"bʌs"},{"word":"car","src":"/emoji/car.svg","alt":"汽车","phonetic":"kɑːr"},{"word":"train","src":"/emoji/train.svg","alt":"火车","phonetic":"treɪn"},{"word":"boat","src":"/emoji/boat.svg","alt":"船","phonetic":"bəʊt"}]}
           ]
         },
         {
@@ -381,12 +246,12 @@
           "title": "拼读 sun",
           "icon": "/emoji/sun.svg",
           "questions": [
-            { "type": "phonics-blend", "speak": "sun", "sounds": [{ "ipa": "s", "say": "suh" }, { "ipa": "ʌ", "say": "uh" }, { "ipa": "n", "say": "nuh" }], "answer": "sun", "options": [{ "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }] },
-            { "type": "phonics-blend", "speak": "cup", "sounds": [{ "ipa": "k", "say": "kuh" }, { "ipa": "ʌ", "say": "uh" }, { "ipa": "p", "say": "puh" }], "answer": "cup", "options": [{ "word": "cup", "src": "/emoji/cup.svg", "alt": "杯子", "phonetic": "kʌp" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }] },
-            { "type": "phonics-blend", "speak": "log", "sounds": [{ "ipa": "l", "say": "luh" }, { "ipa": "ɒ", "say": "aw" }, { "ipa": "ɡ", "say": "guh" }], "answer": "log", "options": [{ "word": "log", "src": "/emoji/log.svg", "alt": "木头", "phonetic": "lɔɡ" }, { "word": "cup", "src": "/emoji/cup.svg", "alt": "杯子", "phonetic": "kʌp" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }] },
-            { "type": "image-pick", "speak": "sun", "phonics": "S", "answer": "sun", "options": [{ "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }] },
-            { "type": "image-pick", "speak": "cup", "phonics": "C", "answer": "cup", "options": [{ "word": "cup", "src": "/emoji/cup.svg", "alt": "杯子", "phonetic": "kʌp" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }] },
-            { "type": "image-pick", "speak": "log", "phonics": "L", "answer": "log", "options": [{ "word": "log", "src": "/emoji/log.svg", "alt": "木头", "phonetic": "lɔɡ" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }] }
+            {"type":"phonics-blend","speak":"sun","sounds":[{"ipa":"s","say":"suh"},{"ipa":"ʌ","say":"uh"},{"ipa":"n","say":"nuh"}],"answer":"sun","options":[{"word":"sun","src":"/emoji/sun.svg","alt":"太阳","phonetic":"sʌn"},{"word":"rain","src":"/emoji/rain.svg","alt":"雨","phonetic":"reɪn"},{"word":"cloud","src":"/emoji/cloud.svg","alt":"云","phonetic":"klaʊd"},{"word":"snow","src":"/emoji/snow.svg","alt":"雪","phonetic":"snəʊ"}]},
+            {"type":"phonics-blend","speak":"cup","sounds":[{"ipa":"k","say":"kuh"},{"ipa":"ʌ","say":"uh"},{"ipa":"p","say":"puh"}],"answer":"cup","options":[{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"},{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"}]},
+            {"type":"phonics-blend","speak":"log","sounds":[{"ipa":"l","say":"luh"},{"ipa":"ɒ","say":"aw"},{"ipa":"ɡ","say":"guh"}],"answer":"log","options":[{"word":"log","src":"/emoji/log.svg","alt":"木头","phonetic":"lɔɡ"},{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"}]},
+            {"type":"image-pick","speak":"sun","phonics":"S","answer":"sun","options":[{"word":"sun","src":"/emoji/sun.svg","alt":"太阳","phonetic":"sʌn"},{"word":"rain","src":"/emoji/rain.svg","alt":"雨","phonetic":"reɪn"},{"word":"cloud","src":"/emoji/cloud.svg","alt":"云","phonetic":"klaʊd"},{"word":"snow","src":"/emoji/snow.svg","alt":"雪","phonetic":"snəʊ"}]},
+            {"type":"image-pick","speak":"cup","phonics":"C","answer":"cup","options":[{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"},{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"}]},
+            {"type":"image-pick","speak":"log","phonics":"L","answer":"log","options":[{"word":"log","src":"/emoji/log.svg","alt":"木头","phonetic":"lɔɡ"},{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"},{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"}]}
           ]
         },
         {
@@ -394,10 +259,10 @@
           "title": "It is…",
           "icon": "/emoji/cat.svg",
           "questions": [
-            { "type": "sentence-build", "speak": "It is a cat.", "words": ["It", "is", "a", "cat."], "image": { "src": "/emoji/cat.svg", "alt": "猫" }, "zh": "这是一只猫。" },
-            { "type": "sentence-build", "speak": "It is a dog.", "words": ["It", "is", "a", "dog."], "image": { "src": "/emoji/dog.svg", "alt": "狗" }, "zh": "这是一只狗。" },
-            { "type": "sentence-build", "speak": "It is a red apple.", "words": ["It", "is", "a", "red", "apple."], "image": { "src": "/emoji/apple.svg", "alt": "苹果" }, "zh": "这是一个红苹果。" },
-            { "type": "sentence-build", "speak": "It is a big bus.", "words": ["It", "is", "a", "big", "bus."], "image": { "src": "/emoji/bus.svg", "alt": "公交车" }, "zh": "这是一辆大公交车。" }
+            {"type":"sentence-build","speak":"It is a cat.","words":["It","is","a","cat."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"这是一只猫。"},
+            {"type":"sentence-build","speak":"It is a dog.","words":["It","is","a","dog."],"image":{"src":"/emoji/dog.svg","alt":"狗"},"zh":"这是一只狗。"},
+            {"type":"sentence-build","speak":"It is a red apple.","words":["It","is","a","red","apple."],"image":{"src":"/emoji/apple.svg","alt":"苹果"},"zh":"这是一个红苹果。"},
+            {"type":"sentence-build","speak":"It is a big bus.","words":["It","is","a","big","bus."],"image":{"src":"/emoji/bus.svg","alt":"公交车"},"zh":"这是一辆大公交车。"}
           ]
         },
         {
@@ -405,10 +270,10 @@
           "title": "I like…",
           "icon": "/emoji/apple.svg",
           "questions": [
-            { "type": "sentence-build", "speak": "I like apples.", "words": ["I", "like", "apples."], "image": { "src": "/emoji/apple.svg", "alt": "苹果" }, "zh": "我喜欢苹果。" },
-            { "type": "sentence-build", "speak": "I like cats.", "words": ["I", "like", "cats."], "image": { "src": "/emoji/cat.svg", "alt": "猫" }, "zh": "我喜欢猫。" },
-            { "type": "sentence-build", "speak": "I like blue.", "words": ["I", "like", "blue."], "image": { "src": "/emoji/blue.svg", "alt": "蓝色" }, "zh": "我喜欢蓝色。" },
-            { "type": "sentence-build", "speak": "I like bananas.", "words": ["I", "like", "bananas."], "image": { "src": "/emoji/banana.svg", "alt": "香蕉" }, "zh": "我喜欢香蕉。" }
+            {"type":"sentence-build","speak":"I like apples.","words":["I","like","apples."],"image":{"src":"/emoji/apple.svg","alt":"苹果"},"zh":"我喜欢苹果。"},
+            {"type":"sentence-build","speak":"I like cats.","words":["I","like","cats."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"我喜欢猫。"},
+            {"type":"sentence-build","speak":"I like blue.","words":["I","like","blue."],"image":{"src":"/emoji/blue.svg","alt":"蓝色"},"zh":"我喜欢蓝色。"},
+            {"type":"sentence-build","speak":"I like bananas.","words":["I","like","bananas."],"image":{"src":"/emoji/banana.svg","alt":"香蕉"},"zh":"我喜欢香蕉。"}
           ]
         },
         {
@@ -416,10 +281,10 @@
           "title": "I see…",
           "icon": "/emoji/bird.svg",
           "questions": [
-            { "type": "sentence-build", "speak": "I see a bird.", "words": ["I", "see", "a", "bird."], "image": { "src": "/emoji/bird.svg", "alt": "鸟" }, "zh": "我看见一只鸟。" },
-            { "type": "sentence-build", "speak": "I see a fish.", "words": ["I", "see", "a", "fish."], "image": { "src": "/emoji/fish.svg", "alt": "鱼" }, "zh": "我看见一条鱼。" },
-            { "type": "sentence-build", "speak": "I see the sun.", "words": ["I", "see", "the", "sun."], "image": { "src": "/emoji/sun.svg", "alt": "太阳" }, "zh": "我看见太阳。" },
-            { "type": "sentence-build", "speak": "I see a car.", "words": ["I", "see", "a", "car."], "image": { "src": "/emoji/car.svg", "alt": "汽车" }, "zh": "我看见一辆汽车。" }
+            {"type":"sentence-build","speak":"I see a bird.","words":["I","see","a","bird."],"image":{"src":"/emoji/bird.svg","alt":"鸟"},"zh":"我看见一只鸟。"},
+            {"type":"sentence-build","speak":"I see a fish.","words":["I","see","a","fish."],"image":{"src":"/emoji/fish.svg","alt":"鱼"},"zh":"我看见一条鱼。"},
+            {"type":"sentence-build","speak":"I see the sun.","words":["I","see","the","sun."],"image":{"src":"/emoji/sun.svg","alt":"太阳"},"zh":"我看见太阳。"},
+            {"type":"sentence-build","speak":"I see a car.","words":["I","see","a","car."],"image":{"src":"/emoji/car.svg","alt":"汽车"},"zh":"我看见一辆汽车。"}
           ]
         },
         {
@@ -427,12 +292,12 @@
           "title": "拼读句子大闯关",
           "icon": "/emoji/star.svg",
           "questions": [
-            { "type": "phonics-blend", "speak": "cat", "sounds": [{ "ipa": "k", "say": "kuh" }, { "ipa": "æ", "say": "ah" }, { "ipa": "t", "say": "tuh" }], "answer": "cat", "options": [{ "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" }, { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" }, { "word": "pig", "src": "/emoji/pig.svg", "alt": "猪", "phonetic": "pɪɡ" }, { "word": "bird", "src": "/emoji/bird.svg", "alt": "鸟", "phonetic": "bɜːrd" }] },
-            { "type": "phonics-blend", "speak": "bus", "sounds": [{ "ipa": "b", "say": "buh" }, { "ipa": "ʌ", "say": "uh" }, { "ipa": "s", "say": "suh" }], "answer": "bus", "options": [{ "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }] },
-            { "type": "phonics-blend", "speak": "sun", "sounds": [{ "ipa": "s", "say": "suh" }, { "ipa": "ʌ", "say": "uh" }, { "ipa": "n", "say": "nuh" }], "answer": "sun", "options": [{ "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }] },
-            { "type": "sentence-build", "speak": "It is a dog.", "words": ["It", "is", "a", "dog."], "image": { "src": "/emoji/dog.svg", "alt": "狗" }, "zh": "这是一只狗。" },
-            { "type": "sentence-build", "speak": "I like apples.", "words": ["I", "like", "apples."], "image": { "src": "/emoji/apple.svg", "alt": "苹果" }, "zh": "我喜欢苹果。" },
-            { "type": "sentence-build", "speak": "I see a bird.", "words": ["I", "see", "a", "bird."], "image": { "src": "/emoji/bird.svg", "alt": "鸟" } }
+            {"type":"phonics-blend","speak":"cat","sounds":[{"ipa":"k","say":"kuh"},{"ipa":"æ","say":"ah"},{"ipa":"t","say":"tuh"}],"answer":"cat","options":[{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"pig","src":"/emoji/pig.svg","alt":"猪","phonetic":"pɪɡ"},{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"}]},
+            {"type":"phonics-blend","speak":"bus","sounds":[{"ipa":"b","say":"buh"},{"ipa":"ʌ","say":"uh"},{"ipa":"s","say":"suh"}],"answer":"bus","options":[{"word":"bus","src":"/emoji/bus.svg","alt":"公交车","phonetic":"bʌs"},{"word":"car","src":"/emoji/car.svg","alt":"汽车","phonetic":"kɑːr"},{"word":"boat","src":"/emoji/boat.svg","alt":"船","phonetic":"bəʊt"},{"word":"train","src":"/emoji/train.svg","alt":"火车","phonetic":"treɪn"}]},
+            {"type":"phonics-blend","speak":"sun","sounds":[{"ipa":"s","say":"suh"},{"ipa":"ʌ","say":"uh"},{"ipa":"n","say":"nuh"}],"answer":"sun","options":[{"word":"sun","src":"/emoji/sun.svg","alt":"太阳","phonetic":"sʌn"},{"word":"rain","src":"/emoji/rain.svg","alt":"雨","phonetic":"reɪn"},{"word":"cloud","src":"/emoji/cloud.svg","alt":"云","phonetic":"klaʊd"},{"word":"snow","src":"/emoji/snow.svg","alt":"雪","phonetic":"snəʊ"}]},
+            {"type":"sentence-build","speak":"It is a dog.","words":["It","is","a","dog."],"image":{"src":"/emoji/dog.svg","alt":"狗"},"zh":"这是一只狗。"},
+            {"type":"sentence-build","speak":"I like apples.","words":["I","like","apples."],"image":{"src":"/emoji/apple.svg","alt":"苹果"},"zh":"我喜欢苹果。"},
+            {"type":"sentence-build","speak":"I see a bird.","words":["I","see","a","bird."],"image":{"src":"/emoji/bird.svg","alt":"鸟"}}
           ]
         }
       ]
@@ -450,12 +315,12 @@
           "title": "衣服",
           "icon": "/emoji/shirt.svg",
           "questions": [
-            { "type": "image-pick", "speak": "hat", "phonics": "H", "answer": "hat", "options": [{ "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }, { "word": "shirt", "src": "/emoji/shirt.svg", "alt": "衬衫", "phonetic": "ʃɜːrt" }, { "word": "socks", "src": "/emoji/socks.svg", "alt": "袜子", "phonetic": "sɒks" }, { "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }] },
-            { "type": "image-pick", "speak": "shirt", "phonics": "S", "answer": "shirt", "options": [{ "word": "shirt", "src": "/emoji/shirt.svg", "alt": "衬衫", "phonetic": "ʃɜːrt" }, { "word": "pants", "src": "/emoji/pants.svg", "alt": "裤子", "phonetic": "pænts" }, { "word": "shoes", "src": "/emoji/shoes.svg", "alt": "鞋子", "phonetic": "ʃuːz" }, { "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }] },
-            { "type": "image-pick", "speak": "pants", "phonics": "P", "answer": "pants", "options": [{ "word": "pants", "src": "/emoji/pants.svg", "alt": "裤子", "phonetic": "pænts" }, { "word": "shoes", "src": "/emoji/shoes.svg", "alt": "鞋子", "phonetic": "ʃuːz" }, { "word": "socks", "src": "/emoji/socks.svg", "alt": "袜子", "phonetic": "sɒks" }, { "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }] },
-            { "type": "image-pick", "speak": "shoes", "phonics": "S", "answer": "shoes", "options": [{ "word": "shoes", "src": "/emoji/shoes.svg", "alt": "鞋子", "phonetic": "ʃuːz" }, { "word": "socks", "src": "/emoji/socks.svg", "alt": "袜子", "phonetic": "sɒks" }, { "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }, { "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }] },
-            { "type": "image-pick", "speak": "socks", "phonics": "S", "answer": "socks", "options": [{ "word": "socks", "src": "/emoji/socks.svg", "alt": "袜子", "phonetic": "sɒks" }, { "word": "pants", "src": "/emoji/pants.svg", "alt": "裤子", "phonetic": "pænts" }, { "word": "shirt", "src": "/emoji/shirt.svg", "alt": "衬衫", "phonetic": "ʃɜːrt" }, { "word": "shoes", "src": "/emoji/shoes.svg", "alt": "鞋子", "phonetic": "ʃuːz" }] },
-            { "type": "image-pick", "speak": "coat", "phonics": "C", "answer": "coat", "options": [{ "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }, { "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }, { "word": "pants", "src": "/emoji/pants.svg", "alt": "裤子", "phonetic": "pænts" }, { "word": "shirt", "src": "/emoji/shirt.svg", "alt": "衬衫", "phonetic": "ʃɜːrt" }] }
+            {"type":"image-pick","speak":"hat","phonics":"H","answer":"hat","options":[{"word":"hat","src":"/emoji/hat.svg","alt":"帽子","phonetic":"hæt"},{"word":"shirt","src":"/emoji/shirt.svg","alt":"衬衫","phonetic":"ʃɜːrt"},{"word":"socks","src":"/emoji/socks.svg","alt":"袜子","phonetic":"sɒks"},{"word":"coat","src":"/emoji/coat.svg","alt":"外套","phonetic":"kəʊt"}]},
+            {"type":"image-pick","speak":"shirt","phonics":"S","answer":"shirt","options":[{"word":"shirt","src":"/emoji/shirt.svg","alt":"衬衫","phonetic":"ʃɜːrt"},{"word":"pants","src":"/emoji/pants.svg","alt":"裤子","phonetic":"pænts"},{"word":"shoes","src":"/emoji/shoes.svg","alt":"鞋子","phonetic":"ʃuːz"},{"word":"coat","src":"/emoji/coat.svg","alt":"外套","phonetic":"kəʊt"}]},
+            {"type":"image-pick","speak":"pants","phonics":"P","answer":"pants","options":[{"word":"pants","src":"/emoji/pants.svg","alt":"裤子","phonetic":"pænts"},{"word":"shoes","src":"/emoji/shoes.svg","alt":"鞋子","phonetic":"ʃuːz"},{"word":"socks","src":"/emoji/socks.svg","alt":"袜子","phonetic":"sɒks"},{"word":"hat","src":"/emoji/hat.svg","alt":"帽子","phonetic":"hæt"}]},
+            {"type":"image-pick","speak":"shoes","phonics":"S","answer":"shoes","options":[{"word":"shoes","src":"/emoji/shoes.svg","alt":"鞋子","phonetic":"ʃuːz"},{"word":"socks","src":"/emoji/socks.svg","alt":"袜子","phonetic":"sɒks"},{"word":"hat","src":"/emoji/hat.svg","alt":"帽子","phonetic":"hæt"},{"word":"coat","src":"/emoji/coat.svg","alt":"外套","phonetic":"kəʊt"}]},
+            {"type":"image-pick","speak":"socks","phonics":"S","answer":"socks","options":[{"word":"socks","src":"/emoji/socks.svg","alt":"袜子","phonetic":"sɒks"},{"word":"pants","src":"/emoji/pants.svg","alt":"裤子","phonetic":"pænts"},{"word":"shirt","src":"/emoji/shirt.svg","alt":"衬衫","phonetic":"ʃɜːrt"},{"word":"shoes","src":"/emoji/shoes.svg","alt":"鞋子","phonetic":"ʃuːz"}]},
+            {"type":"image-pick","speak":"coat","phonics":"C","answer":"coat","options":[{"word":"coat","src":"/emoji/coat.svg","alt":"外套","phonetic":"kəʊt"},{"word":"hat","src":"/emoji/hat.svg","alt":"帽子","phonetic":"hæt"},{"word":"pants","src":"/emoji/pants.svg","alt":"裤子","phonetic":"pænts"},{"word":"shirt","src":"/emoji/shirt.svg","alt":"衬衫","phonetic":"ʃɜːrt"}]}
           ]
         },
         {
@@ -463,12 +328,12 @@
           "title": "天气",
           "icon": "/emoji/sun.svg",
           "questions": [
-            { "type": "image-pick", "speak": "sun", "phonics": "S", "answer": "sun", "options": [{ "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }] },
-            { "type": "image-pick", "speak": "rain", "phonics": "R", "answer": "rain", "options": [{ "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "wind", "src": "/emoji/wind.svg", "alt": "风", "phonetic": "wɪnd" }] },
-            { "type": "image-pick", "speak": "snow", "phonics": "S", "answer": "snow", "options": [{ "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "wind", "src": "/emoji/wind.svg", "alt": "风", "phonetic": "wɪnd" }, { "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }] },
-            { "type": "image-pick", "speak": "cloud", "phonics": "C", "answer": "cloud", "options": [{ "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "wind", "src": "/emoji/wind.svg", "alt": "风", "phonetic": "wɪnd" }, { "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }, { "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }] },
-            { "type": "image-pick", "speak": "wind", "phonics": "W", "answer": "wind", "options": [{ "word": "wind", "src": "/emoji/wind.svg", "alt": "风", "phonetic": "wɪnd" }, { "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }, { "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }] },
-            { "type": "image-pick", "speak": "rainbow", "phonics": "R", "answer": "rainbow", "options": [{ "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }, { "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }] }
+            {"type":"image-pick","speak":"sun","phonics":"S","answer":"sun","options":[{"word":"sun","src":"/emoji/sun.svg","alt":"太阳","phonetic":"sʌn"},{"word":"rain","src":"/emoji/rain.svg","alt":"雨","phonetic":"reɪn"},{"word":"snow","src":"/emoji/snow.svg","alt":"雪","phonetic":"snəʊ"},{"word":"cloud","src":"/emoji/cloud.svg","alt":"云","phonetic":"klaʊd"}]},
+            {"type":"image-pick","speak":"rain","phonics":"R","answer":"rain","options":[{"word":"rain","src":"/emoji/rain.svg","alt":"雨","phonetic":"reɪn"},{"word":"snow","src":"/emoji/snow.svg","alt":"雪","phonetic":"snəʊ"},{"word":"cloud","src":"/emoji/cloud.svg","alt":"云","phonetic":"klaʊd"},{"word":"wind","src":"/emoji/wind.svg","alt":"风","phonetic":"wɪnd"}]},
+            {"type":"image-pick","speak":"snow","phonics":"S","answer":"snow","options":[{"word":"snow","src":"/emoji/snow.svg","alt":"雪","phonetic":"snəʊ"},{"word":"cloud","src":"/emoji/cloud.svg","alt":"云","phonetic":"klaʊd"},{"word":"wind","src":"/emoji/wind.svg","alt":"风","phonetic":"wɪnd"},{"word":"rainbow","src":"/emoji/rainbow.svg","alt":"彩虹","phonetic":"ˈreɪnbəʊ"}]},
+            {"type":"image-pick","speak":"cloud","phonics":"C","answer":"cloud","options":[{"word":"cloud","src":"/emoji/cloud.svg","alt":"云","phonetic":"klaʊd"},{"word":"wind","src":"/emoji/wind.svg","alt":"风","phonetic":"wɪnd"},{"word":"rainbow","src":"/emoji/rainbow.svg","alt":"彩虹","phonetic":"ˈreɪnbəʊ"},{"word":"sun","src":"/emoji/sun.svg","alt":"太阳","phonetic":"sʌn"}]},
+            {"type":"image-pick","speak":"wind","phonics":"W","answer":"wind","options":[{"word":"wind","src":"/emoji/wind.svg","alt":"风","phonetic":"wɪnd"},{"word":"rainbow","src":"/emoji/rainbow.svg","alt":"彩虹","phonetic":"ˈreɪnbəʊ"},{"word":"sun","src":"/emoji/sun.svg","alt":"太阳","phonetic":"sʌn"},{"word":"rain","src":"/emoji/rain.svg","alt":"雨","phonetic":"reɪn"}]},
+            {"type":"image-pick","speak":"rainbow","phonics":"R","answer":"rainbow","options":[{"word":"rainbow","src":"/emoji/rainbow.svg","alt":"彩虹","phonetic":"ˈreɪnbəʊ"},{"word":"sun","src":"/emoji/sun.svg","alt":"太阳","phonetic":"sʌn"},{"word":"rain","src":"/emoji/rain.svg","alt":"雨","phonetic":"reɪn"},{"word":"snow","src":"/emoji/snow.svg","alt":"雪","phonetic":"snəʊ"}]}
           ]
         },
         {
@@ -476,12 +341,12 @@
           "title": "交通工具",
           "icon": "/emoji/car.svg",
           "questions": [
-            { "type": "image-pick", "speak": "car", "phonics": "C", "answer": "car", "options": [{ "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }, { "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "bike", "src": "/emoji/bike.svg", "alt": "自行车", "phonetic": "baɪk" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }] },
-            { "type": "image-pick", "speak": "bus", "phonics": "B", "answer": "bus", "options": [{ "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "bike", "src": "/emoji/bike.svg", "alt": "自行车", "phonetic": "baɪk" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }, { "word": "plane", "src": "/emoji/plane.svg", "alt": "飞机", "phonetic": "pleɪn" }] },
-            { "type": "image-pick", "speak": "bike", "phonics": "B", "answer": "bike", "options": [{ "word": "bike", "src": "/emoji/bike.svg", "alt": "自行车", "phonetic": "baɪk" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }, { "word": "plane", "src": "/emoji/plane.svg", "alt": "飞机", "phonetic": "pleɪn" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }] },
-            { "type": "image-pick", "speak": "train", "phonics": "T", "answer": "train", "options": [{ "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }, { "word": "plane", "src": "/emoji/plane.svg", "alt": "飞机", "phonetic": "pleɪn" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }, { "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }] },
-            { "type": "image-pick", "speak": "plane", "phonics": "P", "answer": "plane", "options": [{ "word": "plane", "src": "/emoji/plane.svg", "alt": "飞机", "phonetic": "pleɪn" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }, { "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }, { "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }] },
-            { "type": "image-pick", "speak": "boat", "phonics": "B", "answer": "boat", "options": [{ "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }, { "word": "car", "src": "/emoji/car.svg", "alt": "汽车", "phonetic": "kɑːr" }, { "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "bike", "src": "/emoji/bike.svg", "alt": "自行车", "phonetic": "baɪk" }] }
+            {"type":"image-pick","speak":"car","phonics":"C","answer":"car","options":[{"word":"car","src":"/emoji/car.svg","alt":"汽车","phonetic":"kɑːr"},{"word":"bus","src":"/emoji/bus.svg","alt":"公交车","phonetic":"bʌs"},{"word":"bike","src":"/emoji/bike.svg","alt":"自行车","phonetic":"baɪk"},{"word":"train","src":"/emoji/train.svg","alt":"火车","phonetic":"treɪn"}]},
+            {"type":"image-pick","speak":"bus","phonics":"B","answer":"bus","options":[{"word":"bus","src":"/emoji/bus.svg","alt":"公交车","phonetic":"bʌs"},{"word":"bike","src":"/emoji/bike.svg","alt":"自行车","phonetic":"baɪk"},{"word":"train","src":"/emoji/train.svg","alt":"火车","phonetic":"treɪn"},{"word":"plane","src":"/emoji/plane.svg","alt":"飞机","phonetic":"pleɪn"}]},
+            {"type":"image-pick","speak":"bike","phonics":"B","answer":"bike","options":[{"word":"bike","src":"/emoji/bike.svg","alt":"自行车","phonetic":"baɪk"},{"word":"train","src":"/emoji/train.svg","alt":"火车","phonetic":"treɪn"},{"word":"plane","src":"/emoji/plane.svg","alt":"飞机","phonetic":"pleɪn"},{"word":"boat","src":"/emoji/boat.svg","alt":"船","phonetic":"bəʊt"}]},
+            {"type":"image-pick","speak":"train","phonics":"T","answer":"train","options":[{"word":"train","src":"/emoji/train.svg","alt":"火车","phonetic":"treɪn"},{"word":"plane","src":"/emoji/plane.svg","alt":"飞机","phonetic":"pleɪn"},{"word":"boat","src":"/emoji/boat.svg","alt":"船","phonetic":"bəʊt"},{"word":"car","src":"/emoji/car.svg","alt":"汽车","phonetic":"kɑːr"}]},
+            {"type":"image-pick","speak":"plane","phonics":"P","answer":"plane","options":[{"word":"plane","src":"/emoji/plane.svg","alt":"飞机","phonetic":"pleɪn"},{"word":"boat","src":"/emoji/boat.svg","alt":"船","phonetic":"bəʊt"},{"word":"car","src":"/emoji/car.svg","alt":"汽车","phonetic":"kɑːr"},{"word":"bus","src":"/emoji/bus.svg","alt":"公交车","phonetic":"bʌs"}]},
+            {"type":"image-pick","speak":"boat","phonics":"B","answer":"boat","options":[{"word":"boat","src":"/emoji/boat.svg","alt":"船","phonetic":"bəʊt"},{"word":"car","src":"/emoji/car.svg","alt":"汽车","phonetic":"kɑːr"},{"word":"bus","src":"/emoji/bus.svg","alt":"公交车","phonetic":"bʌs"},{"word":"bike","src":"/emoji/bike.svg","alt":"自行车","phonetic":"baɪk"}]}
           ]
         },
         {
@@ -489,12 +354,12 @@
           "title": "学校物品",
           "icon": "/emoji/book.svg",
           "questions": [
-            { "type": "image-pick", "speak": "book", "phonics": "B", "answer": "book", "options": [{ "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }] },
-            { "type": "image-pick", "speak": "pen", "phonics": "P", "answer": "pen", "options": [{ "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }, { "word": "ruler", "src": "/emoji/ruler.svg", "alt": "尺子", "phonetic": "ˈruːlər" }] },
-            { "type": "image-pick", "speak": "pencil", "phonics": "P", "answer": "pencil", "options": [{ "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }, { "word": "ruler", "src": "/emoji/ruler.svg", "alt": "尺子", "phonetic": "ˈruːlər" }, { "word": "scissors", "src": "/emoji/scissors.svg", "alt": "剪刀", "phonetic": "ˈsɪzərz" }] },
-            { "type": "image-pick", "speak": "bag", "phonics": "B", "answer": "bag", "options": [{ "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }, { "word": "ruler", "src": "/emoji/ruler.svg", "alt": "尺子", "phonetic": "ˈruːlər" }, { "word": "scissors", "src": "/emoji/scissors.svg", "alt": "剪刀", "phonetic": "ˈsɪzərz" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }] },
-            { "type": "image-pick", "speak": "ruler", "phonics": "R", "answer": "ruler", "options": [{ "word": "ruler", "src": "/emoji/ruler.svg", "alt": "尺子", "phonetic": "ˈruːlər" }, { "word": "scissors", "src": "/emoji/scissors.svg", "alt": "剪刀", "phonetic": "ˈsɪzərz" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }] },
-            { "type": "image-pick", "speak": "scissors", "phonics": "S", "answer": "scissors", "options": [{ "word": "scissors", "src": "/emoji/scissors.svg", "alt": "剪刀", "phonetic": "ˈsɪzərz" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }, { "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }] }
+            {"type":"image-pick","speak":"book","phonics":"B","answer":"book","options":[{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"},{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"pencil","src":"/emoji/pencil.svg","alt":"铅笔","phonetic":"ˈpensl"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"}]},
+            {"type":"image-pick","speak":"pen","phonics":"P","answer":"pen","options":[{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"pencil","src":"/emoji/pencil.svg","alt":"铅笔","phonetic":"ˈpensl"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"},{"word":"ruler","src":"/emoji/ruler.svg","alt":"尺子","phonetic":"ˈruːlər"}]},
+            {"type":"image-pick","speak":"pencil","phonics":"P","answer":"pencil","options":[{"word":"pencil","src":"/emoji/pencil.svg","alt":"铅笔","phonetic":"ˈpensl"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"},{"word":"ruler","src":"/emoji/ruler.svg","alt":"尺子","phonetic":"ˈruːlər"},{"word":"scissors","src":"/emoji/scissors.svg","alt":"剪刀","phonetic":"ˈsɪzərz"}]},
+            {"type":"image-pick","speak":"bag","phonics":"B","answer":"bag","options":[{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"},{"word":"ruler","src":"/emoji/ruler.svg","alt":"尺子","phonetic":"ˈruːlər"},{"word":"scissors","src":"/emoji/scissors.svg","alt":"剪刀","phonetic":"ˈsɪzərz"},{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"}]},
+            {"type":"image-pick","speak":"ruler","phonics":"R","answer":"ruler","options":[{"word":"ruler","src":"/emoji/ruler.svg","alt":"尺子","phonetic":"ˈruːlər"},{"word":"scissors","src":"/emoji/scissors.svg","alt":"剪刀","phonetic":"ˈsɪzərz"},{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"},{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"}]},
+            {"type":"image-pick","speak":"scissors","phonics":"S","answer":"scissors","options":[{"word":"scissors","src":"/emoji/scissors.svg","alt":"剪刀","phonetic":"ˈsɪzərz"},{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"},{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"pencil","src":"/emoji/pencil.svg","alt":"铅笔","phonetic":"ˈpensl"}]}
           ]
         },
         {
@@ -502,90 +367,213 @@
           "title": "单词大复习",
           "icon": "/emoji/trophy.svg",
           "questions": [
-            { "type": "image-pick", "speak": "hat", "phonics": "H", "answer": "hat", "options": [{ "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }, { "word": "rain", "src": "/emoji/rain.svg", "alt": "雨", "phonetic": "reɪn" }, { "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "book", "src": "/emoji/book.svg", "alt": "书", "phonetic": "bʊk" }] },
-            { "type": "image-pick", "speak": "rainbow", "phonics": "R", "answer": "rainbow", "options": [{ "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }, { "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }, { "word": "train", "src": "/emoji/train.svg", "alt": "火车", "phonetic": "treɪn" }, { "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }] },
-            { "type": "image-pick", "speak": "bus", "phonics": "B", "answer": "bus", "options": [{ "word": "bus", "src": "/emoji/bus.svg", "alt": "公交车", "phonetic": "bʌs" }, { "word": "hat", "src": "/emoji/hat.svg", "alt": "帽子", "phonetic": "hæt" }, { "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }, { "word": "ruler", "src": "/emoji/ruler.svg", "alt": "尺子", "phonetic": "ˈruːlər" }] },
-            { "type": "image-pick", "speak": "pencil", "phonics": "P", "answer": "pencil", "options": [{ "word": "pencil", "src": "/emoji/pencil.svg", "alt": "铅笔", "phonetic": "ˈpensl" }, { "word": "socks", "src": "/emoji/socks.svg", "alt": "袜子", "phonetic": "sɒks" }, { "word": "wind", "src": "/emoji/wind.svg", "alt": "风", "phonetic": "wɪnd" }, { "word": "plane", "src": "/emoji/plane.svg", "alt": "飞机", "phonetic": "pleɪn" }] },
-            { "type": "image-pick", "speak": "coat", "phonics": "C", "answer": "coat", "options": [{ "word": "coat", "src": "/emoji/coat.svg", "alt": "外套", "phonetic": "kəʊt" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "bike", "src": "/emoji/bike.svg", "alt": "自行车", "phonetic": "baɪk" }, { "word": "bag", "src": "/emoji/bag.svg", "alt": "书包", "phonetic": "bæɡ" }] },
-            { "type": "image-pick", "speak": "snow", "phonics": "S", "answer": "snow", "options": [{ "word": "snow", "src": "/emoji/snow.svg", "alt": "雪", "phonetic": "snəʊ" }, { "word": "shoes", "src": "/emoji/shoes.svg", "alt": "鞋子", "phonetic": "ʃuːz" }, { "word": "boat", "src": "/emoji/boat.svg", "alt": "船", "phonetic": "bəʊt" }, { "word": "pen", "src": "/emoji/pen.svg", "alt": "钢笔", "phonetic": "pen" }] }
+            {"type":"image-pick","speak":"hat","phonics":"H","answer":"hat","options":[{"word":"hat","src":"/emoji/hat.svg","alt":"帽子","phonetic":"hæt"},{"word":"rain","src":"/emoji/rain.svg","alt":"雨","phonetic":"reɪn"},{"word":"bus","src":"/emoji/bus.svg","alt":"公交车","phonetic":"bʌs"},{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"}]},
+            {"type":"image-pick","speak":"rainbow","phonics":"R","answer":"rainbow","options":[{"word":"rainbow","src":"/emoji/rainbow.svg","alt":"彩虹","phonetic":"ˈreɪnbəʊ"},{"word":"coat","src":"/emoji/coat.svg","alt":"外套","phonetic":"kəʊt"},{"word":"train","src":"/emoji/train.svg","alt":"火车","phonetic":"treɪn"},{"word":"pencil","src":"/emoji/pencil.svg","alt":"铅笔","phonetic":"ˈpensl"}]},
+            {"type":"image-pick","speak":"bus","phonics":"B","answer":"bus","options":[{"word":"bus","src":"/emoji/bus.svg","alt":"公交车","phonetic":"bʌs"},{"word":"hat","src":"/emoji/hat.svg","alt":"帽子","phonetic":"hæt"},{"word":"snow","src":"/emoji/snow.svg","alt":"雪","phonetic":"snəʊ"},{"word":"ruler","src":"/emoji/ruler.svg","alt":"尺子","phonetic":"ˈruːlər"}]},
+            {"type":"image-pick","speak":"pencil","phonics":"P","answer":"pencil","options":[{"word":"pencil","src":"/emoji/pencil.svg","alt":"铅笔","phonetic":"ˈpensl"},{"word":"socks","src":"/emoji/socks.svg","alt":"袜子","phonetic":"sɒks"},{"word":"wind","src":"/emoji/wind.svg","alt":"风","phonetic":"wɪnd"},{"word":"plane","src":"/emoji/plane.svg","alt":"飞机","phonetic":"pleɪn"}]},
+            {"type":"image-pick","speak":"coat","phonics":"C","answer":"coat","options":[{"word":"coat","src":"/emoji/coat.svg","alt":"外套","phonetic":"kəʊt"},{"word":"cloud","src":"/emoji/cloud.svg","alt":"云","phonetic":"klaʊd"},{"word":"bike","src":"/emoji/bike.svg","alt":"自行车","phonetic":"baɪk"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"}]},
+            {"type":"image-pick","speak":"snow","phonics":"S","answer":"snow","options":[{"word":"snow","src":"/emoji/snow.svg","alt":"雪","phonetic":"snəʊ"},{"word":"shoes","src":"/emoji/shoes.svg","alt":"鞋子","phonetic":"ʃuːz"},{"word":"boat","src":"/emoji/boat.svg","alt":"船","phonetic":"bəʊt"},{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"}]}
           ]
         }
       ]
     },
     {
-      "id": "u5",
-      "title": "拼读进阶",
-      "icon": "/emoji/abc.svg",
-      "subtitle": "字母组合与双音节词",
-      "color": "#CE82FF",
+      "id": "u6",
+      "title": "句子进阶",
+      "icon": "/emoji/book.svg",
+      "subtitle": "问答与表达",
+      "color": "#FF9600",
       "status": "active",
       "levels": [
         {
-          "id": "u5l1",
-          "title": "拼读 sh",
-          "icon": "/emoji/ship.svg",
+          "id": "u6l1",
+          "title": "What's this?",
+          "icon": "/emoji/cat.svg",
           "questions": [
-            { "type": "digraph-pick", "word": "ship", "image": { "src": "/emoji/ship.svg", "alt": "轮船" }, "options": ["sh", "ch", "th", "ee"], "answer": "sh" },
-            { "type": "digraph-pick", "word": "fish", "image": { "src": "/emoji/fish.svg", "alt": "鱼" }, "options": ["sh", "ch", "th", "oa"], "answer": "sh" },
-            { "type": "digraph-pick", "word": "shoes", "image": { "src": "/emoji/shoes.svg", "alt": "鞋子" }, "options": ["sh", "ch", "ee", "oa"], "answer": "sh" },
-            { "type": "digraph-pick", "word": "sheep", "image": { "src": "/emoji/sheep.svg", "alt": "绵羊" }, "options": ["sh", "th", "ee", "oa"], "answer": "sh" },
-            { "type": "digraph-pick", "word": "shark", "image": { "src": "/emoji/shark.svg", "alt": "鲨鱼" }, "options": ["sh", "ch", "th", "oa"], "answer": "sh" }
+            {"type":"sentence-build","speak":"What's this? It's a cat.","words":["What's","this?","It's","a","cat."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"这是什么？这是一只猫。"},
+            {"type":"sentence-build","speak":"What's this? It's a dog.","words":["What's","this?","It's","a","dog."],"image":{"src":"/emoji/dog.svg","alt":"狗"},"zh":"这是什么？这是一只狗。"},
+            {"type":"sentence-build","speak":"What's this? It's an apple.","words":["What's","this?","It's","an","apple."],"image":{"src":"/emoji/apple.svg","alt":"苹果"},"zh":"这是什么？这是一个苹果。"},
+            {"type":"sentence-build","speak":"What's this? It's a bus.","words":["What's","this?","It's","a","bus."],"image":{"src":"/emoji/bus.svg","alt":"公交车"},"zh":"这是什么？这是一辆公交车。"}
           ]
         },
         {
-          "id": "u5l2",
-          "title": "拼读 ch",
-          "icon": "/emoji/cheese.svg",
+          "id": "u6l2",
+          "title": "Do you like…?",
+          "icon": "/emoji/apple.svg",
           "questions": [
-            { "type": "digraph-pick", "word": "chair", "image": { "src": "/emoji/chair.svg", "alt": "椅子" }, "options": ["ch", "sh", "th", "ee"], "answer": "ch" },
-            { "type": "digraph-pick", "word": "cheese", "image": { "src": "/emoji/cheese.svg", "alt": "奶酪" }, "options": ["ch", "sh", "ee", "oa"], "answer": "ch" },
-            { "type": "digraph-pick", "word": "chicken", "image": { "src": "/emoji/chicken.svg", "alt": "小鸡" }, "options": ["ch", "sh", "th", "oa"], "answer": "ch" },
-            { "type": "digraph-pick", "word": "cherry", "image": { "src": "/emoji/cherry.svg", "alt": "樱桃" }, "options": ["ch", "sh", "ee", "th"], "answer": "ch" },
-            { "type": "digraph-pick", "word": "chick", "image": { "src": "/emoji/chick.svg", "alt": "雏鸡" }, "options": ["ch", "th", "ee", "oa"], "answer": "ch" }
+            {"type":"sentence-build","speak":"Do you like apples? Yes, I do.","words":["Do","you","like","apples?","Yes,","I","do."],"image":{"src":"/emoji/apple.svg","alt":"苹果"},"zh":"你喜欢苹果吗？是的，我喜欢。"},
+            {"type":"sentence-build","speak":"Do you like cats? Yes, I do.","words":["Do","you","like","cats?","Yes,","I","do."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"你喜欢猫吗？是的，我喜欢。"},
+            {"type":"sentence-build","speak":"Do you like bananas? Yes, I do.","words":["Do","you","like","bananas?","Yes,","I","do."],"image":{"src":"/emoji/banana.svg","alt":"香蕉"},"zh":"你喜欢香蕉吗？是的，我喜欢。"},
+            {"type":"sentence-build","speak":"Do you like fish? Yes, I do.","words":["Do","you","like","fish?","Yes,","I","do."],"image":{"src":"/emoji/fish.svg","alt":"鱼"},"zh":"你喜欢鱼吗？是的，我喜欢。"}
           ]
         },
         {
-          "id": "u5l3",
-          "title": "拼读 th",
-          "icon": "/emoji/three.svg",
+          "id": "u6l3",
+          "title": "I can…",
+          "icon": "/emoji/bike.svg",
           "questions": [
-            { "type": "digraph-pick", "word": "three", "image": { "src": "/emoji/three.svg", "alt": "数字三" }, "options": ["th", "sh", "ch", "ee"], "answer": "th" },
-            { "type": "digraph-pick", "word": "thumb", "image": { "src": "/emoji/thumb.svg", "alt": "大拇指" }, "options": ["th", "sh", "ch", "oa"], "answer": "th" },
-            { "type": "digraph-pick", "word": "mouth", "image": { "src": "/emoji/mouth.svg", "alt": "嘴巴" }, "options": ["th", "sh", "ee", "oa"], "answer": "th" },
-            { "type": "digraph-pick", "word": "teeth", "image": { "src": "/emoji/teeth.svg", "alt": "牙齿" }, "options": ["th", "ch", "ee", "oa"], "answer": "th" },
-            { "type": "digraph-pick", "word": "earth", "image": { "src": "/emoji/earth.svg", "alt": "地球" }, "options": ["th", "sh", "ch", "ee"], "answer": "th" }
+            {"type":"sentence-build","speak":"I can ride a bike.","words":["I","can","ride","a","bike."],"image":{"src":"/emoji/bike.svg","alt":"自行车"},"zh":"我会骑自行车。"},
+            {"type":"sentence-build","speak":"I can read a book.","words":["I","can","read","a","book."],"image":{"src":"/emoji/book.svg","alt":"书"},"zh":"我会读书。"},
+            {"type":"sentence-build","speak":"I can eat an apple.","words":["I","can","eat","an","apple."],"image":{"src":"/emoji/apple.svg","alt":"苹果"},"zh":"我会吃苹果。"},
+            {"type":"sentence-build","speak":"I can see a bird.","words":["I","can","see","a","bird."],"image":{"src":"/emoji/bird.svg","alt":"鸟"},"zh":"我能看见一只鸟。"}
           ]
         },
         {
-          "id": "u5l4",
-          "title": "拼读 ee / oa",
-          "icon": "/emoji/tree.svg",
+          "id": "u6l4",
+          "title": "句子大闯关",
+          "icon": "/emoji/star.svg",
           "questions": [
-            { "type": "digraph-pick", "word": "tree", "image": { "src": "/emoji/tree.svg", "alt": "树" }, "options": ["ee", "oa", "sh", "ch"], "answer": "ee" },
-            { "type": "digraph-pick", "word": "bee", "image": { "src": "/emoji/bee.svg", "alt": "蜜蜂" }, "options": ["ee", "oa", "th", "sh"], "answer": "ee" },
-            { "type": "digraph-pick", "word": "seed", "image": { "src": "/emoji/seed.svg", "alt": "种子" }, "options": ["ee", "oa", "ch", "th"], "answer": "ee" },
-            { "type": "digraph-pick", "word": "boat", "image": { "src": "/emoji/boat.svg", "alt": "船" }, "options": ["oa", "ee", "sh", "ch"], "answer": "oa" },
-            { "type": "digraph-pick", "word": "coat", "image": { "src": "/emoji/coat.svg", "alt": "外套" }, "options": ["oa", "ee", "th", "sh"], "answer": "oa" },
-            { "type": "digraph-pick", "word": "goat", "image": { "src": "/emoji/goat.svg", "alt": "山羊" }, "options": ["oa", "ee", "ch", "th"], "answer": "oa" }
-          ]
-        },
-        {
-          "id": "u5l5",
-          "title": "双音节复习",
-          "icon": "/emoji/trophy.svg",
-          "questions": [
-            { "type": "digraph-pick", "word": "seashell", "image": { "src": "/emoji/seashell.svg", "alt": "贝壳" }, "options": ["sh", "ch", "th", "ee"], "answer": "sh" },
-            { "type": "digraph-pick", "word": "cheetah", "image": { "src": "/emoji/cheetah.svg", "alt": "猎豹" }, "options": ["ch", "sh", "ee", "oa"], "answer": "ch" },
-            { "type": "digraph-pick", "word": "toothbrush", "image": { "src": "/emoji/toothbrush.svg", "alt": "牙刷" }, "options": ["th", "sh", "ch", "ee"], "answer": "th" },
-            { "type": "image-pick", "speak": "flower", "phonics": "F", "answer": "flower", "options": [{ "word": "flower", "src": "/emoji/flower.svg", "alt": "花", "phonetic": "ˈflaʊər" }, { "word": "tree", "src": "/emoji/tree.svg", "alt": "树", "phonetic": "triː" }, { "word": "bee", "src": "/emoji/bee.svg", "alt": "蜜蜂", "phonetic": "biː" }, { "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }] },
-            { "type": "image-pick", "speak": "rainbow", "phonics": "R", "answer": "rainbow", "options": [{ "word": "rainbow", "src": "/emoji/rainbow.svg", "alt": "彩虹", "phonetic": "ˈreɪnbəʊ" }, { "word": "sun", "src": "/emoji/sun.svg", "alt": "太阳", "phonetic": "sʌn" }, { "word": "cloud", "src": "/emoji/cloud.svg", "alt": "云", "phonetic": "klaʊd" }, { "word": "flower", "src": "/emoji/flower.svg", "alt": "花", "phonetic": "ˈflaʊər" }] },
-            { "type": "image-pick", "speak": "tiger", "phonics": "T", "answer": "tiger", "options": [{ "word": "tiger", "src": "/emoji/tiger.svg", "alt": "老虎", "phonetic": "ˈtaɪɡər" }, { "word": "cat", "src": "/emoji/cat.svg", "alt": "猫", "phonetic": "kæt" }, { "word": "dog", "src": "/emoji/dog.svg", "alt": "狗", "phonetic": "dɔɡ" }, { "word": "monkey", "src": "/emoji/monkey.svg", "alt": "猴子", "phonetic": "ˈmʌŋki" }] }
+            {"type":"sentence-build","speak":"This is my hat.","words":["This","is","my","hat."],"image":{"src":"/emoji/hat.svg","alt":"帽子"},"zh":"这是我的帽子。"},
+            {"type":"sentence-build","speak":"The sun is hot.","words":["The","sun","is","hot."],"image":{"src":"/emoji/sun.svg","alt":"太阳"},"zh":"太阳很热。"},
+            {"type":"sentence-build","speak":"I can see a rainbow.","words":["I","can","see","a","rainbow."],"image":{"src":"/emoji/rainbow.svg","alt":"彩虹"},"zh":"我能看见彩虹。"},
+            {"type":"sentence-build","speak":"Do you like bananas? Yes, I do.","words":["Do","you","like","bananas?","Yes,","I","do."],"image":{"src":"/emoji/banana.svg","alt":"香蕉"},"zh":"你喜欢香蕉吗？是的，我喜欢。"},
+            {"type":"sentence-build","speak":"I can ride a bike.","words":["I","can","ride","a","bike."],"image":{"src":"/emoji/bike.svg","alt":"自行车"},"zh":"我会骑自行车。"},
+            {"type":"sentence-build","speak":"What's this? It's a fish.","words":["What's","this?","It's","a","fish."],"image":{"src":"/emoji/fish.svg","alt":"鱼"},"zh":"这是什么？这是一条鱼。"}
           ]
         }
       ]
     },
-    { "id": "u6", "title": "句子进阶", "subtitle": "敬请期待", "color": "#FF85A2", "status": "planned", "levels": [] },
-    { "id": "u7", "title": "小故事阅读", "subtitle": "敬请期待", "color": "#29B6F6", "status": "planned", "levels": [] },
-    { "id": "u8", "title": "半年总复习", "subtitle": "敬请期待", "color": "#A0A0A0", "status": "planned", "levels": [] }
+    {
+      "id": "u7",
+      "title": "小故事阅读",
+      "icon": "/emoji/flower.svg",
+      "subtitle": "配图小故事",
+      "color": "#FF6F91",
+      "status": "active",
+      "levels": [
+        {
+          "id": "u7l1",
+          "title": "小猫和小狗",
+          "icon": "/emoji/cat.svg",
+          "questions": [
+            {"type":"sentence-build","speak":"A cat and a dog play.","words":["A","cat","and","a","dog","play."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"一只猫和一只狗在玩。"},
+            {"type":"sentence-build","speak":"The cat sees a bird.","words":["The","cat","sees","a","bird."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"小猫看见一只鸟。"},
+            {"type":"sentence-build","speak":"The dog sees a fish.","words":["The","dog","sees","a","fish."],"image":{"src":"/emoji/dog.svg","alt":"狗"},"zh":"小狗看见一条鱼。"},
+            {"type":"sentence-build","speak":"They are happy.","words":["They","are","happy."],"image":{"src":"/emoji/dog.svg","alt":"狗"},"zh":"它们很开心。"}
+          ]
+        },
+        {
+          "id": "u7l2",
+          "title": "去公园",
+          "icon": "/emoji/tree.svg",
+          "questions": [
+            {"type":"sentence-build","speak":"It is a sunny day.","words":["It","is","a","sunny","day."],"image":{"src":"/emoji/sun.svg","alt":"太阳"},"zh":"这是一个晴天。"},
+            {"type":"sentence-build","speak":"We go to the park.","words":["We","go","to","the","park."],"image":{"src":"/emoji/tree.svg","alt":"树"},"zh":"我们去公园。"},
+            {"type":"sentence-build","speak":"We see a red flower.","words":["We","see","a","red","flower."],"image":{"src":"/emoji/flower.svg","alt":"花"},"zh":"我们看见一朵红花。"},
+            {"type":"sentence-build","speak":"We see a rainbow.","words":["We","see","a","rainbow."],"image":{"src":"/emoji/rainbow.svg","alt":"彩虹"},"zh":"我们看见一道彩虹。"}
+          ]
+        },
+        {
+          "id": "u7l3",
+          "title": "下雨了",
+          "icon": "/emoji/rain.svg",
+          "questions": [
+            {"type":"sentence-build","speak":"It is raining.","words":["It","is","raining."],"image":{"src":"/emoji/rain.svg","alt":"雨"},"zh":"下雨了。"},
+            {"type":"sentence-build","speak":"I have a red coat.","words":["I","have","a","red","coat."],"image":{"src":"/emoji/coat.svg","alt":"外套"},"zh":"我有一件红外套。"},
+            {"type":"sentence-build","speak":"I have blue shoes.","words":["I","have","blue","shoes."],"image":{"src":"/emoji/shoes.svg","alt":"鞋子"},"zh":"我有一双蓝鞋子。"},
+            {"type":"sentence-build","speak":"I see a big cloud.","words":["I","see","a","big","cloud."],"image":{"src":"/emoji/cloud.svg","alt":"云"},"zh":"我看见一大片云。"}
+          ]
+        },
+        {
+          "id": "u7l4",
+          "title": "我的家人",
+          "icon": "/emoji/baby.svg",
+          "questions": [
+            {"type":"sentence-build","speak":"This is my mother.","words":["This","is","my","mother."],"image":{"src":"/emoji/woman.svg","alt":"妈妈"},"zh":"这是我的妈妈。"},
+            {"type":"sentence-build","speak":"This is my father.","words":["This","is","my","father."],"image":{"src":"/emoji/man.svg","alt":"爸爸"},"zh":"这是我的爸爸。"},
+            {"type":"sentence-build","speak":"This is my sister.","words":["This","is","my","sister."],"image":{"src":"/emoji/girl.svg","alt":"女孩"},"zh":"这是我的姐姐。"},
+            {"type":"sentence-build","speak":"This is my brother.","words":["This","is","my","brother."],"image":{"src":"/emoji/boy.svg","alt":"男孩"},"zh":"这是我的哥哥。"}
+          ]
+        },
+        {
+          "id": "u7l5",
+          "title": "故事大闯关",
+          "icon": "/emoji/trophy.svg",
+          "questions": [
+            {"type":"sentence-build","speak":"A cat and a dog play.","words":["A","cat","and","a","dog","play."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"一只猫和一只狗在玩。"},
+            {"type":"sentence-build","speak":"It is a sunny day.","words":["It","is","a","sunny","day."],"image":{"src":"/emoji/sun.svg","alt":"太阳"},"zh":"这是一个晴天。"},
+            {"type":"sentence-build","speak":"I have a red coat.","words":["I","have","a","red","coat."],"image":{"src":"/emoji/coat.svg","alt":"外套"},"zh":"我有一件红外套。"},
+            {"type":"sentence-build","speak":"This is my mother.","words":["This","is","my","mother."],"image":{"src":"/emoji/woman.svg","alt":"妈妈"},"zh":"这是我的妈妈。"},
+            {"type":"sentence-build","speak":"We see a rainbow.","words":["We","see","a","rainbow."],"image":{"src":"/emoji/rainbow.svg","alt":"彩虹"},"zh":"我们看见一道彩虹。"},
+            {"type":"sentence-build","speak":"They are happy.","words":["They","are","happy."],"image":{"src":"/emoji/dog.svg","alt":"狗"},"zh":"它们很开心。"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "title": "半年总复习",
+      "icon": "/emoji/trophy.svg",
+      "subtitle": "混合闯关",
+      "color": "#FFC800",
+      "status": "active",
+      "levels": [
+        {
+          "id": "u8l1",
+          "title": "字母单词复习",
+          "icon": "/emoji/abc.svg",
+          "questions": [
+            {"type":"letter-pick","speak":"A","options":["A","E","M","S"],"answer":"A"},
+            {"type":"letter-pick","speak":"B","options":["B","P","D","T"],"answer":"B"},
+            {"type":"letter-pick","speak":"C","options":["C","G","O","Q"],"answer":"C"},
+            {"type":"image-pick","speak":"cat","phonics":"C","answer":"cat","options":[{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"},{"word":"fish","src":"/emoji/fish.svg","alt":"鱼","phonetic":"fɪʃ"}]},
+            {"type":"image-pick","speak":"apple","phonics":"A","answer":"apple","options":[{"word":"apple","src":"/emoji/apple.svg","alt":"苹果","phonetic":"ˈæpl"},{"word":"banana","src":"/emoji/banana.svg","alt":"香蕉","phonetic":"bəˈnɑːnə"},{"word":"orange","src":"/emoji/orange.svg","alt":"橙子","phonetic":"ˈɒrɪndʒ"},{"word":"grape","src":"/emoji/grape.svg","alt":"葡萄","phonetic":"ɡreɪp"}]},
+            {"type":"image-pick","speak":"red","phonics":"R","answer":"red","options":[{"word":"red","src":"/emoji/red.svg","alt":"红色","phonetic":"red"},{"word":"blue","src":"/emoji/blue.svg","alt":"蓝色","phonetic":"bluː"},{"word":"green","src":"/emoji/green.svg","alt":"绿色","phonetic":"ɡriːn"},{"word":"yellow","src":"/emoji/yellow.svg","alt":"黄色","phonetic":"ˈjeləʊ"}]}
+          ]
+        },
+        {
+          "id": "u8l2",
+          "title": "拼读复习",
+          "icon": "/emoji/star.svg",
+          "questions": [
+            {"type":"phonics-blend","speak":"cat","sounds":[{"ipa":"k","say":"kuh"},{"ipa":"æ","say":"ah"},{"ipa":"t","say":"tuh"}],"answer":"cat","options":[{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"pig","src":"/emoji/pig.svg","alt":"猪","phonetic":"pɪɡ"},{"word":"bird","src":"/emoji/bird.svg","alt":"鸟","phonetic":"bɜːrd"}]},
+            {"type":"phonics-blend","speak":"sun","sounds":[{"ipa":"s","say":"suh"},{"ipa":"ʌ","say":"uh"},{"ipa":"n","say":"nuh"}],"answer":"sun","options":[{"word":"sun","src":"/emoji/sun.svg","alt":"太阳","phonetic":"sʌn"},{"word":"rain","src":"/emoji/rain.svg","alt":"雨","phonetic":"reɪn"},{"word":"cloud","src":"/emoji/cloud.svg","alt":"云","phonetic":"klaʊd"},{"word":"snow","src":"/emoji/snow.svg","alt":"雪","phonetic":"snəʊ"}]},
+            {"type":"phonics-blend","speak":"bus","sounds":[{"ipa":"b","say":"buh"},{"ipa":"ʌ","say":"uh"},{"ipa":"s","say":"suh"}],"answer":"bus","options":[{"word":"bus","src":"/emoji/bus.svg","alt":"公交车","phonetic":"bʌs"},{"word":"car","src":"/emoji/car.svg","alt":"汽车","phonetic":"kɑːr"},{"word":"boat","src":"/emoji/boat.svg","alt":"船","phonetic":"bəʊt"},{"word":"train","src":"/emoji/train.svg","alt":"火车","phonetic":"treɪn"}]},
+            {"type":"image-pick","speak":"pen","phonics":"P","answer":"pen","options":[{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"},{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"}]},
+            {"type":"image-pick","speak":"cup","phonics":"C","answer":"cup","options":[{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"},{"word":"book","src":"/emoji/book.svg","alt":"书","phonetic":"bʊk"}]},
+            {"type":"image-pick","speak":"log","phonics":"L","answer":"log","options":[{"word":"log","src":"/emoji/log.svg","alt":"木头","phonetic":"lɔɡ"},{"word":"cup","src":"/emoji/cup.svg","alt":"杯子","phonetic":"kʌp"},{"word":"pen","src":"/emoji/pen.svg","alt":"钢笔","phonetic":"pen"},{"word":"bag","src":"/emoji/bag.svg","alt":"书包","phonetic":"bæɡ"}]}
+          ]
+        },
+        {
+          "id": "u8l3",
+          "title": "句子复习",
+          "icon": "/emoji/book.svg",
+          "questions": [
+            {"type":"sentence-build","speak":"It is a cat.","words":["It","is","a","cat."],"image":{"src":"/emoji/cat.svg","alt":"猫"},"zh":"这是一只猫。"},
+            {"type":"sentence-build","speak":"I like apples.","words":["I","like","apples."],"image":{"src":"/emoji/apple.svg","alt":"苹果"},"zh":"我喜欢苹果。"},
+            {"type":"sentence-build","speak":"I see a bird.","words":["I","see","a","bird."],"image":{"src":"/emoji/bird.svg","alt":"鸟"},"zh":"我看见一只鸟。"},
+            {"type":"sentence-build","speak":"This is my hat.","words":["This","is","my","hat."],"image":{"src":"/emoji/hat.svg","alt":"帽子"},"zh":"这是我的帽子。"},
+            {"type":"sentence-build","speak":"I can ride a bike.","words":["I","can","ride","a","bike."],"image":{"src":"/emoji/bike.svg","alt":"自行车"},"zh":"我会骑自行车。"},
+            {"type":"sentence-build","speak":"Do you like bananas? Yes, I do.","words":["Do","you","like","bananas?","Yes,","I","do."],"image":{"src":"/emoji/banana.svg","alt":"香蕉"},"zh":"你喜欢香蕉吗？是的，我喜欢。"}
+          ]
+        },
+        {
+          "id": "u8l4",
+          "title": "综合挑战",
+          "icon": "/emoji/star.svg",
+          "questions": [
+            {"type":"match-pairs","pairs":[["A","a"],["B","b"],["C","c"],["D","d"]]},
+            {"type":"letter-pick","speak":"D","options":["D","B","P","T"],"answer":"D"},
+            {"type":"image-pick","speak":"tiger","phonics":"T","answer":"tiger","options":[{"word":"tiger","src":"/emoji/tiger.svg","alt":"老虎","phonetic":"ˈtaɪɡər"},{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"monkey","src":"/emoji/monkey.svg","alt":"猴子","phonetic":"ˈmʌŋki"}]},
+            {"type":"image-pick","speak":"sun","phonics":"S","answer":"sun","options":[{"word":"sun","src":"/emoji/sun.svg","alt":"太阳","phonetic":"sʌn"},{"word":"rain","src":"/emoji/rain.svg","alt":"雨","phonetic":"reɪn"},{"word":"snow","src":"/emoji/snow.svg","alt":"雪","phonetic":"snəʊ"},{"word":"cloud","src":"/emoji/cloud.svg","alt":"云","phonetic":"klaʊd"}]},
+            {"type":"sentence-build","speak":"I see the sun.","words":["I","see","the","sun."],"image":{"src":"/emoji/sun.svg","alt":"太阳"},"zh":"我看见太阳。"},
+            {"type":"sentence-build","speak":"I like blue.","words":["I","like","blue."],"image":{"src":"/emoji/blue.svg","alt":"蓝色"},"zh":"我喜欢蓝色。"}
+          ]
+        },
+        {
+          "id": "u8l5",
+          "title": "毕业大闯关",
+          "icon": "/emoji/trophy.svg",
+          "questions": [
+            {"type":"letter-pick","speak":"E","options":["E","F","L","I"],"answer":"E"},
+            {"type":"image-pick","speak":"elephant","phonics":"E","answer":"elephant","options":[{"word":"elephant","src":"/emoji/elephant.svg","alt":"大象","phonetic":"ˈelɪfənt"},{"word":"rabbit","src":"/emoji/rabbit.svg","alt":"兔子","phonetic":"ˈræbɪt"},{"word":"duck","src":"/emoji/duck.svg","alt":"鸭子","phonetic":"dʌk"},{"word":"pig","src":"/emoji/pig.svg","alt":"猪","phonetic":"pɪɡ"}]},
+            {"type":"phonics-blend","speak":"pig","sounds":[{"ipa":"p","say":"puh"},{"ipa":"ɪ","say":"ih"},{"ipa":"ɡ","say":"guh"}],"answer":"pig","options":[{"word":"pig","src":"/emoji/pig.svg","alt":"猪","phonetic":"pɪɡ"},{"word":"dog","src":"/emoji/dog.svg","alt":"狗","phonetic":"dɔɡ"},{"word":"cat","src":"/emoji/cat.svg","alt":"猫","phonetic":"kæt"},{"word":"duck","src":"/emoji/duck.svg","alt":"鸭子","phonetic":"dʌk"}]},
+            {"type":"sentence-build","speak":"It is a red apple.","words":["It","is","a","red","apple."],"image":{"src":"/emoji/apple.svg","alt":"苹果"},"zh":"这是一个红苹果。"},
+            {"type":"sentence-build","speak":"I can read a book.","words":["I","can","read","a","book."],"image":{"src":"/emoji/book.svg","alt":"书"},"zh":"我会读书。"},
+            {"type":"match-pairs","pairs":[["E","e"],["F","f"],["G","g"],["H","h"]]}
+          ]
+        }
+      ]
+    }
   ]
 }

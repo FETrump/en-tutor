@@ -7,23 +7,20 @@ import type {
   LetterPickQuestion,
   MatchPairsQuestion,
   ImagePickQuestion,
-  DigraphPickQuestion,
+  SentenceBuildQuestion,
   Unit,
 } from '../src/types/content'
 
 const units = content.units as Unit[]
 
 describe('关卡数据校验', () => {
-  it('包含 u1–u8 共 8 个单元，id 唯一且顺序正确', () => {
-    expect(units.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8'])
+  it('包含 u1–u4 与 u6–u8 共 7 个单元，id 唯一且顺序正确', () => {
+    expect(units.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4', 'u6', 'u7', 'u8'])
   })
 
-  it('u1–u5 为 active，其余单元 planned 且无关卡', () => {
-    const active = units.filter((u) => u.status === 'active')
-    expect(active.map((u) => u.id)).toEqual(['u1', 'u2', 'u3', 'u4', 'u5'])
-    units.filter((u) => u.status === 'planned').forEach((u) => {
-      expect(u.levels).toEqual([])
-    })
+  it('全部单元均为 active 且都有关卡', () => {
+    expect(units.every((u) => u.status === 'active')).toBe(true)
+    units.forEach((u) => expect(u.levels.length).toBeGreaterThan(0))
   })
 
   it('每个 active 单元关卡 id 全局唯一，且每关 4–6 题', () => {
@@ -265,44 +262,99 @@ describe('双语提示', () => {
   })
 })
 
-describe('U5 拼读进阶数据校验', () => {
-  const u5 = units.find((u) => u.id === 'u5')!
-  const digraphs = u5.levels
+describe('U6 句子进阶数据校验', () => {
+  const u6 = units.find((u) => u.id === 'u6')!
+  const sentences = u6.levels
     .flatMap((l) => l.questions)
-    .filter((q): q is DigraphPickQuestion => q.type === 'digraph-pick')
+    .filter((q): q is SentenceBuildQuestion => q.type === 'sentence-build')
 
-  it('u5 active，共 5 关且每关 5–6 题', () => {
-    expect(u5.status).toBe('active')
-    expect(u5.levels).toHaveLength(5)
-    u5.levels.forEach((l) => {
-      expect(l.questions.length).toBeGreaterThanOrEqual(5)
+  it('u6 active，共 4 关且每关 4–6 题', () => {
+    expect(u6.status).toBe('active')
+    expect(u6.levels).toHaveLength(4)
+    u6.levels.forEach((l) => {
+      expect(l.questions.length).toBeGreaterThanOrEqual(4)
       expect(l.questions.length).toBeLessThanOrEqual(6)
     })
   })
 
-  it('字母组合题：4 个唯一选项、答案命中、单词包含答案且图片存在', () => {
-    expect(digraphs.length).toBeGreaterThan(0)
-    digraphs.forEach((q) => {
-      expect(q.options).toHaveLength(4)
-      expect(new Set(q.options).size).toBe(4)
-      expect(q.options).toContain(q.answer)
-      expect(q.word.includes(q.answer), `${q.word} 不包含 ${q.answer}`).toBe(true)
-      // 挖空按第一次出现定位，答案只能出现一次，避免题面歧义
-      expect(q.word.indexOf(q.answer)).toBe(q.word.lastIndexOf(q.answer))
+  it('句子题：词块可拼回完整句子，语义图存在', () => {
+    expect(sentences.length).toBeGreaterThan(0)
+    sentences.forEach((q) => {
+      expect(q.words.join(' ')).toBe(q.speak)
+      expect(q.words.length).toBeGreaterThanOrEqual(3)
       expect(existsSync(join(process.cwd(), 'public', q.image.src)), `缺少图片 ${q.image.src}`).toBe(true)
     })
   })
 
-  it('覆盖 sh / ch / th / ee / oa 五个字母组合', () => {
-    const answers = new Set(digraphs.map((q) => q.answer))
-    for (const digraph of ['sh', 'ch', 'th', 'ee', 'oa']) {
-      expect(answers.has(digraph), `缺少字母组合 ${digraph}`).toBe(true)
+  it('覆盖 What\'s this / Do you like / I can 三类表达', () => {
+    const speaks = sentences.map((q) => q.speak)
+    expect(speaks.some((s) => s.startsWith("What's this?"))).toBe(true)
+    expect(speaks.some((s) => s.startsWith('Do you like'))).toBe(true)
+    expect(speaks.some((s) => s.startsWith('I can'))).toBe(true)
+  })
+})
+
+describe('U7 小故事阅读数据校验', () => {
+  const u7 = units.find((u) => u.id === 'u7')!
+  const sentences = u7.levels
+    .flatMap((l) => l.questions)
+    .filter((q): q is SentenceBuildQuestion => q.type === 'sentence-build')
+
+  it('u7 active，共 5 关且每关 4–6 题', () => {
+    expect(u7.status).toBe('active')
+    expect(u7.levels).toHaveLength(5)
+    u7.levels.forEach((l) => {
+      expect(l.questions.length).toBeGreaterThanOrEqual(4)
+      expect(l.questions.length).toBeLessThanOrEqual(6)
+    })
+  })
+
+  it('故事句子：词块可拼回完整句子，语义图存在', () => {
+    expect(sentences.length).toBeGreaterThanOrEqual(20)
+    sentences.forEach((q) => {
+      expect(q.words.join(' ')).toBe(q.speak)
+      expect(existsSync(join(process.cwd(), 'public', q.image.src)), `缺少图片 ${q.image.src}`).toBe(true)
+    })
+  })
+})
+
+describe('U8 半年总复习数据校验', () => {
+  const u8 = units.find((u) => u.id === 'u8')!
+  const questions = u8.levels.flatMap((l) => l.questions)
+
+  it('u8 active，共 5 关且每关 6 题', () => {
+    expect(u8.status).toBe('active')
+    expect(u8.levels).toHaveLength(5)
+    u8.levels.forEach((l) => expect(l.questions).toHaveLength(6))
+  })
+
+  it('混合覆盖字母、图片、拼读、句子与配对题型', () => {
+    const types = new Set<string>(questions.map((q) => q.type))
+    for (const type of ['letter-pick', 'image-pick', 'phonics-blend', 'sentence-build', 'match-pairs']) {
+      expect(types.has(type), `缺少题型 ${type}`).toBe(true)
     }
   })
 
-  it('u5l5 含 3 道双音节 image-pick', () => {
-    const review = u5.levels.find((l) => l.id === 'u5l5')!
-    const picks = review.questions.filter((q) => q.type === 'image-pick')
-    expect(picks.map((q) => q.answer).sort()).toEqual(['flower', 'rainbow', 'tiger'])
+  it('图片/拼读/句子题数据完整，图片与音标齐全', () => {
+    questions.forEach((q) => {
+      if (q.type === 'image-pick') {
+        expect(q.options).toHaveLength(4)
+        expect(new Set(q.options.map((o) => o.word)).size).toBe(4)
+        expect(q.options.map((o) => o.word)).toContain(q.answer)
+        q.options.forEach((o) => {
+          expect(o.phonetic.length).toBeGreaterThan(1)
+          expect(existsSync(join(process.cwd(), 'public', o.src)), `缺少图片 ${o.src}`).toBe(true)
+        })
+      } else if (q.type === 'phonics-blend') {
+        expect(q.sounds).toHaveLength(3)
+        expect(q.options.map((o) => o.word)).toContain(q.answer)
+        q.options.forEach((o) => {
+          expect(existsSync(join(process.cwd(), 'public', o.src)), `缺少图片 ${o.src}`).toBe(true)
+        })
+      } else if (q.type === 'sentence-build') {
+        expect(q.words.join(' ')).toBe(q.speak)
+        expect(existsSync(join(process.cwd(), 'public', q.image.src)), `缺少图片 ${q.image.src}`).toBe(true)
+      }
+    })
   })
 })
