@@ -8,6 +8,8 @@ import { useProgress } from '../composables/useProgress'
 import { useAudio } from '../composables/useAudio'
 import { useSpeech } from '../composables/useSpeech'
 import SceneBackground from '../components/SceneBackground.vue'
+import CarCelebration from '../components/CarCelebration.vue'
+import { carTier } from '../utils/celebration'
 
 const route = useRoute()
 const router = useRouter()
@@ -24,6 +26,15 @@ if (levelIndex < 0) router.replace('/')
 const stars = progress.getStars(levelId)
 const litCount = ref(0)
 const nextLevel = computed(() => (levelIndex >= 0 ? allLevels[levelIndex + 1] : undefined))
+
+/** 当前关卡所属单元与单元通关状态（用于小汽车庆祝动画） */
+const currentUnit = units.find((u) => u.levels.some((l) => l.id === levelId))
+const completedLevels = allLevels.filter((l) => progress.getStars(l.id) >= 1).length
+const unitComplete = currentUnit
+  ? currentUnit.levels.every((l) => progress.getStars(l.id) >= 1)
+  : false
+const celebrationTier = carTier(completedLevels)
+const showCar = ref(false)
 
 const timers: number[] = []
 function later(fn: () => void, ms: number): void {
@@ -43,6 +54,11 @@ onMounted(() => {
   // 星星动画结束后再起激励号角
   const base = 400 * stars + 150
   later(() => audio.playFanfare(), base)
+  // 整个单元通关时，小汽车从左侧开出庆祝；已通关卡越多，动画等级越高
+  if (unitComplete) {
+    later(() => { showCar.value = true }, base + 800)
+    later(() => { showCar.value = false }, base + 5200)
+  }
 })
 
 onUnmounted(() => {
@@ -59,6 +75,7 @@ function goNext(): void {
 <template>
   <div class="result-page">
     <SceneBackground />
+    <CarCelebration v-if="showCar" :tier="celebrationTier" :unit-title="currentUnit?.title ?? ''" />
     <div class="result-card">
       <h1 class="done-title">恭喜闯关成功</h1>
       <div class="big-stars">
