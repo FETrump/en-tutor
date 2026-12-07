@@ -124,10 +124,11 @@ function blend(): void {
 .blend-btn:active { transform: translateY(5px); box-shadow: none; }
 .blend-word { font-size: clamp(22px, 2.8vw, 30px); }
 .blend-icon {
-  /* 固定尺寸 + 禁止收缩，保证窄屏和长单词时图标比例不变 */
+  /* 固定正方形：不用 vw/clamp，窄屏、长单词或旧内核下都不会被压成椭圆 */
   flex: none;
-  width: clamp(22px, 2.6vw, 30px);
-  height: clamp(22px, 2.6vw, 30px);
+  width: 26px;
+  height: 26px;
+  aspect-ratio: 1 / 1;
 }
 .sound-chip.playing,
 .blend-btn.playing { border-color: var(--blue); animation: blend-pulse 0.7s ease-in-out infinite; }

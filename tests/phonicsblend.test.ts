@@ -81,6 +81,10 @@ describe('PhonicsBlend', () => {
     const icon = w.find('.blend-icon')
     expect(icon.element.tagName.toLowerCase()).toBe('svg')
     expect(icon.attributes('viewBox')).toBe('0 0 24 24')
+    // 图标自带等宽高属性：即使外部 CSS 未生效也不会退回 300×150 的宽扁默认尺寸
+    expect(icon.attributes('width')).toBeTruthy()
+    expect(icon.attributes('width')).toBe(icon.attributes('height'))
+    expect(icon.attributes('preserveAspectRatio')).toBe('xMidYMid meet')
   })
 
   it('按钮文案为「合起来读」并带完整单词', () => {
