@@ -3,6 +3,7 @@ import { mount, flushPromises } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import LevelView from '../src/views/LevelView.vue'
 import content from '../src/content/units.json'
+import prompts from '../src/content/prompts.json'
 import { STORAGE_KEY } from '../src/composables/useProgress'
 
 // 共享 spy：便于断言朗读内容（每次 useSpeech() 返回同一实例）
@@ -117,7 +118,7 @@ describe('LevelView 答题流程', () => {
     expect(speakSpy).not.toHaveBeenCalled()
     expect(w.find('.speaker-btn').exists()).toBe(false)
     // 屏幕提示仍在，引导语只是不再朗读
-    expect(w.find('.q-hint').text()).toContain('帮字母找到好朋友')
+    expect(w.find('.q-hint').text()).toContain(prompts.zh['match-pairs'])
   })
 
   it('答错后只重读题目内容，不重复指令', async () => {

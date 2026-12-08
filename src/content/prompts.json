@@ -2,7 +2,7 @@
   "en": {
     "letter-pick": "Listen and choose the letter",
     "image-pick": "Listen and choose the picture",
-    "match-pairs": "Match the pairs",
+    "match-pairs": "Tap a letter and its match",
     "phonics": "Listen and say the sound",
     "phonics-blend": "Tap each sound, then blend the word",
     "sentence-build": "Put the words in order",
@@ -11,7 +11,7 @@
   "zh": {
     "letter-pick": "听一听，选出正确的字母",
     "image-pick": "听一听，选出正确的图片",
-    "match-pairs": "先点左边，再点右边，帮字母找到好朋友",
+    "match-pairs": "点一个字母，再点它的大小写好朋友",
     "phonics": "点一点，听一听，跟着读出这个音",
     "phonics-blend": "点一点音块，再点“合起来读”，听一听是哪个词",
     "sentence-build": "点一点单词，把句子排好队",
