@@ -10,36 +10,51 @@ const emit = defineEmits<{ complete: []; wrong: [] }>()
 const left = computed(() => props.question.pairs.map(([up]) => up))
 const right = computed(() => shuffle(props.question.pairs.map(([, low]) => low)))
 const matched = ref<Set<string>>(new Set())
-const selected = ref('')
-const shaking = ref('')
+// 两侧各自记录选中项：任意一侧先点都可以，第二次点另一侧时判定
+const selectedLeft = ref('')
+const selectedRight = ref('')
+const shaking = ref<{ up: string; low: string } | null>(null)
 const ready = computed(() => props.question.pairs.every(([up]) => matched.value.has(up)))
 const matchedLower = computed(() => [...matched.value].map((u) => u.toLowerCase()))
 
 watch(() => props.question, () => {
   matched.value = new Set()
-  selected.value = ''
-  shaking.value = ''
+  selectedLeft.value = ''
+  selectedRight.value = ''
+  shaking.value = null
 })
+
+function clearSelection(): void {
+  selectedLeft.value = ''
+  selectedRight.value = ''
+}
+
+function tryMatch(): void {
+  const up = selectedLeft.value
+  const low = selectedRight.value
+  const isPair = props.question.pairs.some(([u, l]) => u === up && l === low)
+  if (isPair) {
+    matched.value.add(up)
+    clearSelection()
+    if (ready.value) emit('complete')
+    return
+  }
+  clearSelection()
+  shaking.value = { up, low }
+  window.setTimeout(() => { shaking.value = null }, 450)
+  emit('wrong')
+}
 
 function clickLeft(up: string): void {
   if (props.disabled || matched.value.has(up)) return
-  selected.value = up
+  selectedLeft.value = up
+  if (selectedRight.value) tryMatch()
 }
 
 function clickRight(low: string): void {
-  if (props.disabled || !selected.value) return
-  const isPair = props.question.pairs.some(([u, l]) => u === selected.value && l === low)
-  if (isPair) {
-    matched.value.add(selected.value)
-    selected.value = ''
-    if (ready.value) emit('complete')
-  } else {
-    const wrongLeft = selected.value
-    selected.value = ''
-    shaking.value = wrongLeft + low
-    window.setTimeout(() => { shaking.value = '' }, 450)
-    emit('wrong')
-  }
+  if (props.disabled || matchedLower.value.includes(low)) return
+  selectedRight.value = low
+  if (selectedLeft.value) tryMatch()
 }
 </script>
 
@@ -50,7 +65,7 @@ function clickRight(low: string): void {
         v-for="up in left"
         :key="up"
         class="pair-card"
-        :class="{ matched: matched.has(up), picked: selected === up, shake: shaking.startsWith(up) }"
+        :class="{ matched: matched.has(up), picked: selectedLeft === up, shake: shaking?.up === up }"
         :disabled="matched.has(up)"
         @click="clickLeft(up)"
       >{{ up }}</button>
@@ -61,7 +76,7 @@ function clickRight(low: string): void {
         v-for="low in right"
         :key="low"
         class="pair-card"
-        :class="{ matched: matchedLower.includes(low), shake: shaking.endsWith(low) }"
+        :class="{ matched: matchedLower.includes(low), picked: selectedRight === low, shake: shaking?.low === low }"
         :disabled="matchedLower.includes(low)"
         @click="clickRight(low)"
       >{{ low }}</button>
