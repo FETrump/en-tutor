@@ -132,6 +132,9 @@ docs/                    设计文档与实施计划（纳入 git 版本控制�
 - 新一次朗读会暂停当前音频并丢弃旧序列；离开关卡时调用 `cancel()`
 - **iOS Safari**：`App.vue` 在首个 `pointerdown` 调 `unlockAudio()`；全局**复用同一个 `<audio>` 元素**，
   不要每段 `new Audio()`，否则自动朗读会被拦截
+- **慢速朗读**：关卡页题目卡在大喇叭旁提供乌龟按钮，点击以 `SLOW_RATE = 0.7` 重读整题内容；
+  mp3 用 `playbackRate` 降速，系统语音把基础语速乘 0.7；每段结束必须把共享 `<audio>` 的
+  `playbackRate` 复位为 1，否则下一次常速朗读会继承慢速
 - PWA `vite.config.ts` 的 `globPatterns` 必须包含 `mp3`，否则离线时没有声音
 
 ### 4. 音色设置
