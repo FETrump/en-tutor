@@ -162,6 +162,7 @@ onUnmounted(() => speech.cancel())
     <div class="question-area">
       <div class="prompt-card">
         <SpeakerButton v-if="speakerParts.length" :parts="speakerParts" />
+        <SpeakerButton v-if="speakerParts.length" slow :parts="speakerParts" />
         <p class="q-hint">{{ hintText }}</p>
       </div>
 
@@ -223,6 +224,8 @@ onUnmounted(() => speech.cancel())
   --speaker: 80px;
   /* 手机窄屏时让说明文字换行，而不是把卡片撑出屏幕 */
   max-width: 100%;
+  /* 窄屏放不下「大喇叭 + 慢速 + 提示文字」时整体换行，不挤压 80px 按钮 */
+  flex-wrap: wrap;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
