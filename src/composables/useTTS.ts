@@ -11,6 +11,11 @@ const SINGLE_LETTER = /^[A-Za-z]$/
 /** 朗读语言：en 用英文语音，zh 用中文语音 */
 export type SpeechLang = 'en' | 'zh'
 
+/** 朗读选项：rate 为基础语速的倍数（1 为常速，0.7 为慢速） */
+export interface SpeakOptions {
+  rate?: number
+}
+
 /** 一段朗读内容，允许中英混排 */
 export interface SpeechPart {
   text: string
@@ -20,13 +25,14 @@ export interface SpeechPart {
 
 export interface TTS {
   /** 朗读单个英文文本；先取消上一条防止叠音。返回 false 表示环境不支持 */
-  speak(text: string): boolean
+  speak(text: string, options?: SpeakOptions): boolean
   /**
    * 按顺序朗读多段文本（如英文指令 + 中文解释 + 题目内容）。
    * 每段等上一段结束再发，避免部分引擎在队列中切换音色时沿用上一段的声音。
    * @param onEnd 全部读完后回调，供播放按钮收起「正在播放」动画
+   * @param options 变速选项，rate 为基础语速倍数
    */
-  speakSequence(parts: SpeechPart[], onEnd?: () => void): boolean
+  speakSequence(parts: SpeechPart[], onEnd?: () => void, options?: SpeakOptions): boolean
   /** 立刻停止当前朗读并丢弃排队中的片段，用于音频与系统语音互相接管 */
   cancel(): void
   isAvailable(): boolean
@@ -153,13 +159,18 @@ export function createTTS(synth: SpeechSynthesis | null): TTS {
   /** 序列自增标记：新序列开始后，旧序列迟到的 onend 必须失效，否则会叠音 */
   let sequenceId = 0
 
-  function speakSequence(parts: SpeechPart[], onEnd?: () => void): boolean {
+  function speakSequence(
+    parts: SpeechPart[],
+    onEnd?: () => void,
+    options?: SpeakOptions,
+  ): boolean {
     if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return false
     const readable = parts.filter((p) => p.text.trim().length > 0)
     if (!readable.length) return false
     // 只有正在朗读时才取消，避免 Chrome 的 cancel+speak 竞态吞掉新语音
     if (synth.speaking || synth.pending) synth.cancel()
     const id = ++sequenceId
+    const rate = options?.rate ?? 1
 
     function speakAt(index: number): void {
       // 序列已被新朗读取代，丢弃剩余片段
@@ -175,7 +186,7 @@ export function createTTS(synth: SpeechSynthesis | null): TTS {
       const utter = new SpeechSynthesisUtterance(text)
       const voice = lang === 'zh' ? pickZhVoice() : pickEnVoice()
       utter.lang = voice ? voice.lang : lang === 'zh' ? 'zh-CN' : 'en-US'
-      utter.rate = lang === 'zh' ? RATE_ZH : RATE_EN
+      utter.rate = (lang === 'zh' ? RATE_ZH : RATE_EN) * rate
       utter.pitch = lang === 'zh' ? PITCH_ZH : PITCH_EN
       if (voice) utter.voice = voice
       // 链式朗读：切换语音时若一次性排队，部分引擎会沿用上一段音色把中文读成英文腔
@@ -195,7 +206,8 @@ export function createTTS(synth: SpeechSynthesis | null): TTS {
   }
 
   return {
-    speak: (text: string) => speakSequence([{ text }]),
+    speak: (text: string, options?: SpeakOptions) =>
+      speakSequence([{ text }], undefined, options),
     speakSequence,
     cancel,
     isAvailable: () => synth !== null,

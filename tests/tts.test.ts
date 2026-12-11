@@ -222,6 +222,19 @@ describe('useTTS', () => {
     expect(zh.rate).toBeGreaterThan(en.rate)
   })
 
+  it('rate 选项按倍数降低英文与中文语速', () => {
+    const synth = makeSynth()
+    createTTS(synth as unknown as SpeechSynthesis).speakSequence(
+      [{ text: 'A' }, { text: 'A', lang: 'zh' }],
+      undefined,
+      { rate: 0.7 },
+    )
+    finish(synth, 0)
+    const [en, zh] = utterances(synth)
+    expect(en.rate).toBeCloseTo(0.72 * 0.7)
+    expect(zh.rate).toBeCloseTo(0.85 * 0.7)
+  })
+
   it('没有中文语音时不把英文语音赋给中文片段', () => {
     const synth = makeSynth([], [enUS])
     createTTS(synth as unknown as SpeechSynthesis).speakSequence([
