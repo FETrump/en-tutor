@@ -119,19 +119,26 @@ describe('ImagePick 听音选图', () => {
     expect(w.emitted('select')).toBeUndefined()
   })
 
-  it('点错的图加 shake 类，正确图片不加', async () => {
-    const w = mount(ImagePick, { props: { question, disabled: false } })
-    const wrong = findCard(w, '狗')!
-    await wrong.trigger('click')
-    expect(wrong.classes()).toContain('shake')
+  it('选中图片后只加 picked 类，检查前不提前判对错', () => {
+    const w = mount(ImagePick, { props: { question, disabled: false, picked: 'cat' } })
+    expect(findCard(w, '猫')!.classes()).toContain('picked')
+    expect(findCard(w, '猫')!.classes()).not.toContain('correct')
+  })
+
+  it('检查错误时选中的图片轻晃', () => {
+    const w = mount(ImagePick, {
+      props: { question, disabled: false, picked: 'dog', status: 'wrong' },
+    })
+    expect(findCard(w, '狗')!.classes()).toContain('shake')
     expect(findCard(w, '猫')!.classes()).not.toContain('shake')
   })
 
-  it('点对图片立即加 correct 类，提供正向反馈', async () => {
-    const w = mount(ImagePick, { props: { question, disabled: false } })
-    const right = findCard(w, '猫')!
-    await right.trigger('click')
-    expect(right.classes()).toContain('correct')
+  it('检查通过时正确图片加 correct 并显示对勾', () => {
+    const w = mount(ImagePick, {
+      props: { question, disabled: false, picked: 'cat', status: 'correct' },
+    })
+    expect(findCard(w, '猫')!.classes()).toContain('correct')
+    expect(findCard(w, '猫')!.find('.image-check').exists()).toBe(true)
   })
 
   it('点击音标只朗读该单词，不触发 select', async () => {

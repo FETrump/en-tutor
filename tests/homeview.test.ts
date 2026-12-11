@@ -36,7 +36,22 @@ describe('主页关卡地图', () => {
       '/en-tutor/emoji/cat.svg',
       '/en-tutor/emoji/abc.svg',
       '/en-tutor/emoji/shirt.svg',
-      '/en-tutor/emoji/abc.svg',
+      '/en-tutor/emoji/cup.svg',
+      '/en-tutor/emoji/family.svg',
+      '/en-tutor/emoji/house.svg',
+      '/en-tutor/emoji/spoon.svg',
+      '/en-tutor/emoji/happy.svg',
+      '/en-tutor/emoji/book.svg',
+      '/en-tutor/emoji/people.svg',
+      '/en-tutor/emoji/star.svg',
+      '/en-tutor/emoji/bread.svg',
+      '/en-tutor/emoji/cake.svg',
+      '/en-tutor/emoji/lion.svg',
+      '/en-tutor/emoji/panda.svg',
+      '/en-tutor/emoji/phone.svg',
+      '/en-tutor/emoji/moon.svg',
+      '/en-tutor/emoji/flower.svg',
+      '/en-tutor/emoji/trophy.svg',
     ])
     expect(badges[0].attributes('alt')).toBe('')
 

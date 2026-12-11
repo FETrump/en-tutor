@@ -18,14 +18,14 @@ vi.mock('../src/composables/useSpeech', () => ({
   }),
   unlockAudio: vi.fn(),
 }))
-vi.mock('../src/composables/useAudio', () => ({
-  useAudio: () => ({
-    playCorrect: vi.fn(),
-    playWrong: vi.fn(),
-    playComplete: vi.fn(),
-    playStar: vi.fn(),
-  }),
+const audioSpies = vi.hoisted(() => ({
+  playDing: vi.fn(),
+  playCorrect: vi.fn(),
+  playWrong: vi.fn(),
+  playComplete: vi.fn(),
+  playStar: vi.fn(),
 }))
+vi.mock('../src/composables/useAudio', () => ({ useAudio: () => audioSpies }))
 
 async function mountLevel(levelId: string) {
   const router = createRouter({
@@ -46,10 +46,29 @@ function findImage(w: Awaited<ReturnType<typeof mountLevel>>, alt: string) {
   return w.findAll('.image-card').find((b) => b.find('img').attributes('alt') === alt)!
 }
 
+/** 点击底部按钮（检查 / 继续） */
+async function tapBottom(w: Awaited<ReturnType<typeof mountLevel>>) {
+  await w.find('.check-btn').trigger('click')
+  await flushPromises()
+}
+
+/** 选中 -> 检查 -> 继续，完整走完一道题 */
+async function answerAndContinue(
+  w: Awaited<ReturnType<typeof mountLevel>>,
+  option: ReturnType<typeof w.find>,
+) {
+  await option.trigger('click')
+  await flushPromises()
+  await tapBottom(w)
+  await tapBottom(w)
+}
+
 describe('LevelView 答题流程', () => {
   beforeEach(() => {
     localStorage.clear()
     speakSpy.mockClear()
+    audioSpies.playDing.mockClear()
+    audioSpies.playWrong.mockClear()
   })
 
   it('渲染第一题的 4 个字母选项与进度条', async () => {
@@ -59,11 +78,60 @@ describe('LevelView 答题流程', () => {
     expect(w.find('.progress-fill').attributes('style')).toContain('20%')
   })
 
-  it('答对后立即显示 +1 奖励浮层', async () => {
+  it('底部检查按钮默认禁用，选中答案后变为可点', async () => {
+    const w = await mountLevel('u1l1')
+    const check = w.find('.check-btn')
+    expect(check.text()).toBe('检查')
+    expect(check.attributes('disabled')).toBeDefined()
+
+    await w.findAll('.option-card').find((b) => b.text() === 'A')!.trigger('click')
+    await flushPromises()
+    expect(w.find('.check-btn').attributes('disabled')).toBeUndefined()
+  })
+
+  it('检查答对后显示「正确」，按钮变「继续」，点继续才进入下一题', async () => {
     const w = await mountLevel('u1l1')
     await w.findAll('.option-card').find((b) => b.text() === 'A')!.trigger('click')
     await flushPromises()
-    expect(w.find('.reward').exists()).toBe(true)
+    await tapBottom(w)
+
+    expect(w.find('.answer-correct').text()).toContain('正确')
+    expect(w.find('.check-btn').text()).toBe('继续')
+    expect(audioSpies.playDing).toHaveBeenCalledTimes(1)
+    // 还没点继续，题目不应推进
+    expect(w.find('.q-counter').text()).toBe('1 / 5')
+
+    await tapBottom(w)
+    expect(w.find('.q-counter').text()).toBe('2 / 5')
+    expect(w.find('.answer-correct').exists()).toBe(false)
+    expect(w.find('.check-btn').text()).toBe('检查')
+  })
+
+  it('答对后不再出现彩带与 +1 浮层', async () => {
+    const w = await mountLevel('u1l1')
+    await w.findAll('.option-card').find((b) => b.text() === 'A')!.trigger('click')
+    await flushPromises()
+    await tapBottom(w)
+    expect(w.find('.reward').exists()).toBe(false)
+    expect(w.find('.confetti-layer').exists()).toBe(false)
+  })
+
+  it('单词题检查通过后显示中文解释', async () => {
+    const w = await mountLevel('u2l1')
+    await findImage(w, '猫').trigger('click')
+    await flushPromises()
+    await tapBottom(w)
+    expect(w.find('.answer-explain').text()).toBe('猫')
+  })
+
+  it('句子题检查通过后显示整句中文解释', async () => {
+    const w = await mountLevel('u3l4')
+    for (const word of ['It', 'is', 'a', 'cat.']) {
+      await w.findAll('.word-chip').find((c) => c.text() === word)!.trigger('click')
+      await flushPromises()
+    }
+    await tapBottom(w)
+    expect(w.find('.answer-explain').text()).toBe('这是一只猫。')
   })
 
   it('答对全部题目后记录 3 星', async () => {
@@ -72,9 +140,7 @@ describe('LevelView 答题流程', () => {
     for (const q of level.questions) {
       if (q.type !== 'letter-pick') continue
       const btn = w.findAll('.option-card').find((b) => b.text() === q.answer)!
-      await btn.trigger('click')
-      await flushPromises()
-      await new Promise((r) => setTimeout(r, 700))
+      await answerAndContinue(w, btn)
       await flushPromises()
     }
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
@@ -87,19 +153,18 @@ describe('LevelView 答题流程', () => {
     const wrongBtn = w.findAll('.option-card').find((b) => ['E', 'M', 'S'].includes(b.text()))!
     await wrongBtn.trigger('click')
     await flushPromises()
+    await tapBottom(w)
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
-    expect(w.findAll('.option-card')).toHaveLength(4)
+    expect(w.find('.q-counter').text()).toBe('1 / 5')
+    expect(wrongBtn.classes()).toContain('shake')
   })
 
-  it('U2 听音选图：渲染 4 张图片，选对后推进到下一题', async () => {
+  it('U2 听音选图：选对并检查后推进到下一题', async () => {
     const w = await mountLevel('u2l1')
     expect(w.findAll('.image-card')).toHaveLength(4)
     expect(w.find('.q-counter').text()).toBe('1 / 4')
 
-    await findImage(w, '猫').trigger('click')
-    await flushPromises()
-    await new Promise((r) => setTimeout(r, 700))
-    await flushPromises()
+    await answerAndContinue(w, findImage(w, '猫'))
 
     expect(w.find('.q-counter').text()).toBe('2 / 4')
   })
@@ -127,28 +192,30 @@ describe('LevelView 答题流程', () => {
     speakSpy.mockClear()
     const wrongBtn = w.findAll('.option-card').find((b) => ['E', 'M', 'S'].includes(b.text()))!
     await wrongBtn.trigger('click')
+    await flushPromises()
+    await tapBottom(w)
     await new Promise((r) => setTimeout(r, 350))
     expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'A' }])
   })
 
-  it('同一关卡切到下一题时只读题目内容', async () => {
+  it('同一关卡点继续切到下一题时只读题目内容', async () => {
     const w = await mountLevel('u1l1')
-    speakSpy.mockClear()
     await w.findAll('.option-card').find((b) => b.text() === 'A')!.trigger('click')
     await flushPromises()
-    await new Promise((r) => setTimeout(r, 700))
-    await flushPromises()
+    speakSpy.mockClear()
+    await tapBottom(w) // 检查
+    await tapBottom(w) // 继续
     expect(w.find('.q-counter').text()).toBe('2 / 5')
     expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'B' }])
   })
 
-  it('U2 切到下一张卡片时只读单词', async () => {
+  it('U2 点继续切到下一张卡片时只读单词', async () => {
     const w = await mountLevel('u2l1')
-    speakSpy.mockClear()
     await findImage(w, '猫').trigger('click')
     await flushPromises()
-    await new Promise((r) => setTimeout(r, 700))
-    await flushPromises()
+    speakSpy.mockClear()
+    await tapBottom(w) // 检查
+    await tapBottom(w) // 继续
     // 整个切题过程只应发生一次朗读，且不带引导语
     expect(speakSpy).toHaveBeenCalledTimes(1)
     // 与手动点音标一致，只读单词本身，走同一个系统语音
@@ -192,6 +259,7 @@ describe('LevelView 答题流程', () => {
     const w = await mountLevel('u2l1')
     await findImage(w, '狗').trigger('click')
     await flushPromises()
+    await tapBottom(w)
     expect(w.find('.q-counter').text()).toBe('1 / 4')
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
     expect(findImage(w, '狗').classes()).toContain('shake')
@@ -207,42 +275,51 @@ describe('LevelView 答题流程', () => {
     ])
   })
 
+  it('U3 拼读题：喇叭、音块、合起来读整合在同一工具栏', async () => {
+    const w = await mountLevel('u3l1')
+    expect(w.find('.prompt-card').exists()).toBe(false)
+    const toolbar = w.find('.blend-toolbar')
+    expect(toolbar.exists()).toBe(true)
+    expect(toolbar.find('.speaker-btn').exists()).toBe(true)
+    expect(toolbar.findAll('.sound-chip')).toHaveLength(3)
+    expect(toolbar.find('.blend-btn').exists()).toBe(true)
+    expect(toolbar.find('.q-hint').text()).toContain('合起来读')
+  })
+
   it('U3 句子题：进关只朗读完整句子', async () => {
     await mountLevel('u3l4')
     expect(speakSpy).toHaveBeenCalledWith([{ text: 'It is a cat.' }])
   })
 
-  it('U3 拼读题：选对图片后推进', async () => {
+  it('U3 拼读题：选对图片并检查后推进', async () => {
     const w = await mountLevel('u3l1')
     const cat = w.findAll('.image-card').find((b) => b.find('img').attributes('alt') === '猫')!
-    await cat.trigger('click')
-    await flushPromises()
-    await new Promise((r) => setTimeout(r, 700))
-    await flushPromises()
+    await answerAndContinue(w, cat)
     expect(w.find('.q-counter').text()).toBe('2 / 6')
   })
 
-  it('U5 字母组合题：进关朗读单词，不念引导语', async () => {
-    await mountLevel('u5l1')
-    expect(speakSpy).toHaveBeenCalledWith([{ text: 'ship' }])
+  it('配对题全部配对后检查，播放正确提示音', async () => {
+    const w = await mountLevel('u1l6')
+    const level = content.units[0].levels.find((l) => l.id === 'u1l6')!
+    const pairs = (level.questions[0] as { pairs: [string, string][] }).pairs
+    for (const [up, low] of pairs) {
+      await w.findAll('.pair-card').find((b) => b.text() === up)!.trigger('click')
+      await w.findAll('.pair-card').find((b) => b.text() === low)!.trigger('click')
+      await flushPromises()
+    }
+    await tapBottom(w)
+    expect(w.find('.answer-correct').text()).toContain('正确')
+    expect(audioSpies.playDing).toHaveBeenCalledTimes(1)
   })
 
-  it('U5 字母组合题：选对后推进', async () => {
-    const w = await mountLevel('u5l1')
-    const sh = w.findAll('.digraph-card').find((b) => b.text() === 'sh')!
-    await sh.trigger('click')
-    await flushPromises()
-    await new Promise((r) => setTimeout(r, 700))
-    await flushPromises()
-    expect(w.find('.q-counter').text()).toBe('2 / 5')
-  })
-
-  it('U5 字母组合题：选错不推进，可重试', async () => {
-    const w = await mountLevel('u5l1')
-    const wrong = w.findAll('.digraph-card').find((b) => b.text() !== 'sh')!
-    await wrong.trigger('click')
-    await flushPromises()
-    expect(w.find('.q-counter').text()).toBe('1 / 5')
-    expect(wrong.classes()).toContain('shake')
+  it('句子题排好句子后检查，播放正确提示音', async () => {
+    const w = await mountLevel('u3l4')
+    for (const word of ['It', 'is', 'a', 'cat.']) {
+      await w.findAll('.word-chip').find((c) => c.text() === word)!.trigger('click')
+      await flushPromises()
+    }
+    await tapBottom(w)
+    expect(w.find('.answer-correct').text()).toContain('正确')
+    expect(audioSpies.playDing).toHaveBeenCalledTimes(1)
   })
 })

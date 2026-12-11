@@ -58,6 +58,16 @@ body {
   background: var(--bg);
 }
 
+/*
+ * 兜底按下反馈：没有单独写 :active 的可点击元素，按下时也轻微变暗。
+ * 不改变已有 translateY 下沉效果，只补一层所有设备都看得见的反馈。
+ */
+button:not(:disabled):active,
+a:active,
+[role='button']:active {
+  filter: brightness(0.95);
+}
+
 /* 3D 糖果按钮：底部实心投影，按下整体下沉 */
 .candy-btn {
   /* 儿童点按区硬下限：任何断点都不缩小 */
@@ -128,6 +138,13 @@ body {
     border-color 0.15s ease, background 0.15s ease;
 }
 .option-card:active { transform: translateY(4px); box-shadow: none; }
+/* 已选中但尚未检查：蓝色高亮，等待底部「检查」按钮 */
+.option-card.picked {
+  border-color: var(--blue);
+  background: #e8f7ff;
+  color: var(--blue-dark);
+  box-shadow: 0 4px 0 var(--blue-dark);
+}
 .option-card.correct {
   border-color: var(--primary);
   background: var(--primary-soft);

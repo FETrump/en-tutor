@@ -8,6 +8,8 @@ import { useProgress } from '../composables/useProgress'
 import { useAudio } from '../composables/useAudio'
 import { useSpeech } from '../composables/useSpeech'
 import SceneBackground from '../components/SceneBackground.vue'
+import CarCelebration from '../components/CarCelebration.vue'
+import { carTier } from '../utils/celebration'
 
 const route = useRoute()
 const router = useRouter()
@@ -25,12 +27,23 @@ const stars = progress.getStars(levelId)
 const litCount = ref(0)
 const nextLevel = computed(() => (levelIndex >= 0 ? allLevels[levelIndex + 1] : undefined))
 
+/** 当前关卡所属单元与单元通关状态（用于小汽车庆祝动画） */
+const currentUnit = units.find((u) => u.levels.some((l) => l.id === levelId))
+const completedLevels = allLevels.filter((l) => progress.getStars(l.id) >= 1).length
+const unitComplete = currentUnit
+  ? currentUnit.levels.every((l) => progress.getStars(l.id) >= 1)
+  : false
+const celebrationTier = carTier(completedLevels)
+const showCar = ref(false)
+
 const timers: number[] = []
 function later(fn: () => void, ms: number): void {
   timers.push(window.setTimeout(fn, ms))
 }
 
 onMounted(() => {
+  // 进入结算页立即播报「恭喜闯关成功」，不再等星星动画完成
+  speech.speakSequence([{ text: celebration.zh, lang: 'zh' }])
   // 逐颗点亮 + 递增音阶，营造奖励感
   for (let i = 0; i < stars; i++) {
     later(() => {
@@ -38,12 +51,14 @@ onMounted(() => {
       audio.playStar(i)
     }, 400 * (i + 1))
   }
-  // 星星音播完后再起激励：先号角，号角约 0.9s 播完后念中文庆祝语
+  // 星星动画结束后再起激励号角
   const base = 400 * stars + 150
   later(() => audio.playFanfare(), base)
-  later(() => {
-    speech.speakSequence([{ text: celebration.zh, lang: 'zh' }])
-  }, base + 1000)
+  // 整个单元通关时，小汽车从左侧开出庆祝；已通关卡越多，动画等级越高
+  if (unitComplete) {
+    later(() => { showCar.value = true }, base + 800)
+    later(() => { showCar.value = false }, base + 5200)
+  }
 })
 
 onUnmounted(() => {
@@ -60,6 +75,7 @@ function goNext(): void {
 <template>
   <div class="result-page">
     <SceneBackground />
+    <CarCelebration v-if="showCar" :tier="celebrationTier" :unit-title="currentUnit?.title ?? ''" />
     <div class="result-card">
       <h1 class="done-title">恭喜闯关成功</h1>
       <div class="big-stars">

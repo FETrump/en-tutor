@@ -61,6 +61,8 @@ export interface SentenceBuildQuestion {
   words: string[]
   /** 语义提示图，使用本地素材 */
   image: { src: string; alt: string }
+  /** 句子的中文解释，显示在检查通过的底部反馈里 */
+  zh?: string
 }
 
 /** 字母组合题：听单词，从 4 个字母组合中选出它包含的那个 */
@@ -75,6 +77,9 @@ export interface DigraphPickQuestion {
   /** 正确字母组合，必须是 word 的子串 */
   answer: string
 }
+
+/** 选项题作答状态：检查前 / 检查通过 / 检查错误（用于高亮反馈） */
+export type AnswerStatus = 'idle' | 'correct' | 'wrong'
 
 export type Question =
   | LetterPickQuestion

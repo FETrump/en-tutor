@@ -31,20 +31,28 @@ describe('LetterPick 听音选字母', () => {
     expect(w.emitted('select')).toBeUndefined()
   })
 
-  it('点错的选项加 shake 类，正确选项不加', async () => {
-    const w = mount(LetterPick, { props: { question, disabled: false } })
-    const wrong = w.findAll('button').find((b) => b.text() === 'E')!
-    await wrong.trigger('click')
-    expect(wrong.classes()).toContain('shake')
+  it('选中后只加 picked 类，检查前不提前判对错', async () => {
+    const w = mount(LetterPick, { props: { question, disabled: false, picked: 'A' } })
     const right = w.findAll('button').find((b) => b.text() === 'A')!
-    expect(right.classes()).not.toContain('shake')
+    expect(right.classes()).toContain('picked')
+    expect(right.classes()).not.toContain('correct')
+    expect(w.find('.check').exists()).toBe(false)
   })
 
-  it('点对选项立即加 correct 类，提供正向反馈', async () => {
-    const w = mount(LetterPick, { props: { question, disabled: false } })
-    const right = w.findAll('button').find((b) => b.text() === 'A')!
-    await right.trigger('click')
+  it('检查错误时选中的选项轻晃', () => {
+    const w = mount(LetterPick, {
+      props: { question, disabled: false, picked: 'E', status: 'wrong' },
+    })
+    const wrong = w.findAll('button').find((b) => b.text() === 'E')!
+    expect(wrong.classes()).toContain('shake')
+  })
+
+  it('检查通过时正确选项加 correct 并显示对勾', () => {
+    const w = mount(LetterPick, {
+      props: { question, disabled: false, picked: 'A', status: 'correct' },
+    })
+    const right = w.findAll('button').find((b) => b.find('.opt-text').text() === 'A')!
     expect(right.classes()).toContain('correct')
-    expect(right.classes()).not.toContain('shake')
+    expect(right.find('.check').exists()).toBe(true)
   })
 })
