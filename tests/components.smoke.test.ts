@@ -87,6 +87,19 @@ describe('共享视觉组件冒烟', () => {
     expect(w.find('button').classes()).not.toContain('playing')
   })
 
+  it('自动朗读时只点亮常速按钮，慢速按钮保持静止', async () => {
+    const normal = mount(SpeakerButton, { props: { parts: [{ text: 'Hello' }] } })
+    const slow = mount(SpeakerButton, { props: { parts: [{ text: 'Hello' }], slow: true } })
+    const speech = useSpeech()
+    speech.speaking.value = true
+    speech.source.value = null
+    await nextTick()
+    expect(normal.find('.speaker-btn').classes()).toContain('playing')
+    expect(slow.find('.speaker-btn').classes()).not.toContain('playing')
+    speech.speaking.value = false
+    await nextTick()
+  })
+
   it('PhonicsBlend 渲染音块与图片选项', () => {
     const question: PhonicsBlendQuestion = {
       type: 'phonics-blend',
