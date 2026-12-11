@@ -2,9 +2,15 @@ import { ref, shallowRef } from 'vue'
 import type { Ref } from 'vue'
 import voiceMap from '../content/voice-map.json'
 import { useTTS } from './useTTS'
-import type { SpeechPart, TTS } from './useTTS'
+import type { SpeakOptions, SpeechPart, TTS } from './useTTS'
 import { VOICE_ID, useVoiceSetting } from './useVoiceSetting'
 import type { VoiceGender } from './useVoiceSetting'
+
+/**
+ * 慢速朗读系数：mp3 按 0.7 倍速播放；系统语音再把基础语速乘 0.7。
+ * 与慢速按钮共用同一常量，避免界面与测试各写一个数字。
+ */
+export const SLOW_RATE = 0.7
 
 /**
  * 朗读发起者标识。由按钮传入自己的对象标识，界面据此只让被点击的按钮播动画；
@@ -14,10 +20,10 @@ export type SpeechSource = object
 
 /** 朗读门面：优先播放预生成的神经语音，缺失时回退系统 TTS */
 export interface Speech {
-  /** 按顺序朗读多段文本，返回 false 表示没有可读内容 */
-  speakSequence(parts: SpeechPart[], source?: SpeechSource): boolean
+  /** 按顺序朗读多段文本，返回 false 表示没有可读内容；options.rate 为语速倍数 */
+  speakSequence(parts: SpeechPart[], source?: SpeechSource, options?: SpeakOptions): boolean
   /** 朗读单段文本（缺省英文） */
-  speak(text: string, source?: SpeechSource): boolean
+  speak(text: string, source?: SpeechSource, options?: SpeakOptions): boolean
   /** 立刻停止音频与系统语音，用于离开关卡或切换题目 */
   cancel(): void
   isAvailable(): boolean
@@ -29,6 +35,8 @@ export interface Speech {
 
 /** 播放器最小接口，便于单测注入假实现 */
 export interface AudioLike {
+  /** 播放速率：共享 audio 元素复用时靠它实现慢速 */
+  playbackRate?: number
   onended: (() => void) | null
   onerror: (() => void) | null
   play(): Promise<void> | void
@@ -153,6 +161,15 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
     if (id === sequenceId) speaking.value = false
   }
 
+  /** 共享 audio 元素会被后续朗读复用：每段结束都必须把速率复位，否则常速会继承慢速 */
+  function restoreRate(audio: AudioLike): void {
+    try {
+      audio.playbackRate = 1
+    } catch {
+      // 只读实现或旧内核不支持变速，忽略即可
+    }
+  }
+
   function resolveSrc(key: string): string | null {
     const path = map[key]
     if (!path) return null
@@ -173,6 +190,7 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
     if (current) {
       const audio = current
       current = null
+      restoreRate(audio)
       try {
         // 只暂停、不卸载 src：iOS 对已解锁元素的信任会随移除 src 丢失
         audio.pause()
@@ -188,7 +206,7 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
   }
 
   /** 播放单个文件；正常结束返回 true，加载失败/被拦截返回 false */
-  function playFile(src: string): Promise<boolean> {
+  function playFile(src: string, rate: number): Promise<boolean> {
     return new Promise<boolean>((resolve) => {
       let audio: AudioLike
       try {
@@ -205,6 +223,7 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
         settled = true
         audio.onended = null
         audio.onerror = null
+        restoreRate(audio)
         // 只有最新一段才能清理共享状态，避免旧回调打断新一段
         if (token === playToken) {
           abortCurrent = null
@@ -216,6 +235,7 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
       audio.onended = () => finish(true)
       audio.onerror = () => finish(false)
       try {
+        audio.playbackRate = rate
         const result = audio.play()
         if (result && typeof result.catch === 'function') result.catch(() => finish(false))
       } catch {
@@ -224,14 +244,15 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
     })
   }
 
-  async function run(id: number, parts: SpeechPart[]): Promise<void> {
+  async function run(id: number, parts: SpeechPart[], options?: SpeakOptions): Promise<void> {
+    const rate = options?.rate ?? 1
     for (let i = 0; i < parts.length; i++) {
       if (id !== sequenceId) return
       let played = false
       for (const key of keysFor(parts[i])) {
         const src = resolveSrc(key)
         if (!src) continue
-        const ok = await playFile(src)
+        const ok = await playFile(src, rate)
         if (id !== sequenceId) return
         if (ok) {
           played = true
@@ -240,26 +261,33 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
       }
       if (played) continue
       // 当前段音频缺失或被拦截：把本段及剩余内容交给系统语音，保证题目不会静音
-      // 系统语音没有可靠的结束事件，读完后由回调收起动画
-      if (!tts.speakSequence(parts.slice(i), () => finishSpeaking(id))) finishSpeaking(id)
+      // 系统语音没有可靠的结束事件，读完后由回调收起动画；慢速选项必须一并透传
+      if (!tts.speakSequence(parts.slice(i), () => finishSpeaking(id), options)) {
+        finishSpeaking(id)
+      }
       return
     }
     finishSpeaking(id)
   }
 
-  function speakSequence(parts: SpeechPart[], from?: SpeechSource): boolean {
+  function speakSequence(
+    parts: SpeechPart[],
+    from?: SpeechSource,
+    options?: SpeakOptions,
+  ): boolean {
     const readable = parts.filter((p) => p.text.trim().length > 0)
     if (!readable.length) return false
     stop()
     const id = ++sequenceId
     source.value = from ?? null
     speaking.value = true
-    void run(id, readable)
+    void run(id, readable, options)
     return true
   }
 
   return {
-    speak: (text: string, from?: SpeechSource) => speakSequence([{ text }], from),
+    speak: (text: string, from?: SpeechSource, options?: SpeakOptions) =>
+      speakSequence([{ text }], from, options),
     speakSequence,
     cancel: () => {
       sequenceId++

@@ -11,6 +11,7 @@ class FakeAudio implements AudioLike {
   onerror: (() => void) | null = null
   paused = false
   playCount = 0
+  playbackRate = 1
 
   constructor(src: string) {
     this.src = src
@@ -160,7 +161,11 @@ describe('useSpeech 预生成音频优先', () => {
     audios[1].fail()
     await tick()
 
-    expect(tts.speakSequence).toHaveBeenCalledWith([{ text: '你好', lang: 'zh' }], expect.any(Function))
+    expect(tts.speakSequence).toHaveBeenCalledWith(
+      [{ text: '你好', lang: 'zh' }],
+      expect.any(Function),
+      undefined,
+    )
   })
 
   it('某段音频缺失时把该段及后续整段交给系统 TTS', async () => {
@@ -171,7 +176,11 @@ describe('useSpeech 预生成音频优先', () => {
     audios[0].finish()
     await tick()
 
-    expect(tts.speakSequence).toHaveBeenCalledWith([{ text: '你好', lang: 'zh' }], expect.any(Function))
+    expect(tts.speakSequence).toHaveBeenCalledWith(
+      [{ text: '你好', lang: 'zh' }],
+      expect.any(Function),
+      undefined,
+    )
   })
 
   it('新一次朗读会暂停当前音频并丢弃旧序列', async () => {
@@ -284,6 +293,37 @@ describe('useSpeech 预生成音频优先', () => {
     expect(speech.speaking.value).toBe(false)
   })
 
+  it('慢速朗读：音频按 rate 降低播放速度', () => {
+    const { speech, audios } = setup()
+    speech.speakSequence([{ text: 'Hi' }], undefined, { rate: 0.7 })
+    expect(audios[0].playbackRate).toBe(0.7)
+  })
+
+  it('慢速朗读结束后复位播放速率，避免下一次常速被拖慢', async () => {
+    const { speech, audios } = setup()
+    speech.speakSequence([{ text: 'Hi' }], undefined, { rate: 0.7 })
+    audios[0].finish()
+    await tick()
+    expect(audios[0].playbackRate).toBe(1)
+  })
+
+  it('取消慢速朗读时也复位播放速率', () => {
+    const { speech, audios } = setup()
+    speech.speakSequence([{ text: 'Hi' }], undefined, { rate: 0.7 })
+    speech.cancel()
+    expect(audios[0].playbackRate).toBe(1)
+  })
+
+  it('音频缺失回退系统语音时保留慢速选项', () => {
+    const { speech, tts } = setup({ map: {} })
+    speech.speakSequence([{ text: 'Hi' }], undefined, { rate: 0.7 })
+    expect(tts.speakSequence).toHaveBeenCalledWith(
+      [{ text: 'Hi' }],
+      expect.any(Function),
+      { rate: 0.7 },
+    )
+  })
+
   it('播放被浏览器拦截时回退系统 TTS', async () => {
     const tts = fakeTTS()
     const audios: FakeAudio[] = []
@@ -301,6 +341,10 @@ describe('useSpeech 预生成音频优先', () => {
     })
     speech.speakSequence([{ text: '你好', lang: 'zh' }])
     await tick()
-    expect(tts.speakSequence).toHaveBeenCalledWith([{ text: '你好', lang: 'zh' }], expect.any(Function))
+    expect(tts.speakSequence).toHaveBeenCalledWith(
+      [{ text: '你好', lang: 'zh' }],
+      expect.any(Function),
+      undefined,
+    )
   })
 })
