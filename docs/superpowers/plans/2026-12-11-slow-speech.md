@@ -33,7 +33,7 @@
   - `TTS.speakSequence(parts: SpeechPart[], onEnd?: () => void, options?: SpeakOptions): boolean`
   - `TTS.speak(text: string, options?: SpeakOptions): boolean`
 
-- [ ] **Step 1: 写失败的测试**
+- [x] **Step 1: 写失败的测试**
 
 在 `tests/tts.test.ts` 的 `describe('useTTS', ...)` 内、`it('中文片段语速比英文更接近常速，且不套单字母句点', ...)` 之后插入：
 
@@ -52,12 +52,12 @@
   })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npx vitest run tests/tts.test.ts`
 Expected: FAIL，报错类似 `Expected: 0.504, Received: 0.72`（`rate` 选项尚未生效）。
 
-- [ ] **Step 3: 实现最小改动**
+- [x] **Step 3: 实现最小改动**
 
 `src/composables/useTTS.ts` 在 `SpeechLang` 类型之后新增：
 
@@ -138,12 +138,12 @@ export interface TTS {
       speakSequence([{ text }], undefined, options),
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npx vitest run tests/tts.test.ts`
 Expected: PASS，全部用例通过（原有语速用例仍满足 `rate < 0.8`）。
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 git add src/composables/useTTS.ts tests/tts.test.ts
@@ -166,7 +166,7 @@ git commit -m "feat(tts): 支持按倍数调整朗读语速"
   - `Speech.speak(text, source?, options?: SpeakOptions): boolean`
   - `AudioLike` 新增可选 `playbackRate?: number`
 
-- [ ] **Step 1: 写失败的测试**
+- [x] **Step 1: 写失败的测试**
 
 先给 `tests/speech.test.ts` 的假播放器补上速率字段，完整替换为：
 
@@ -249,12 +249,12 @@ expect(tts.speakSequence).toHaveBeenCalledWith(
   })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npx vitest run tests/speech.test.ts`
 Expected: FAIL —— `playbackRate` 仍为 1，且类型上 `speakSequence` 还不接受第三个参数。
 
-- [ ] **Step 3: 实现**
+- [x] **Step 3: 实现**
 
 `src/composables/useSpeech.ts` 顶部类型改动：
 
@@ -437,12 +437,12 @@ export interface AudioLike {
   }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npx vitest run tests/speech.test.ts tests/tts.test.ts`
 Expected: PASS。
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 git add src/composables/useSpeech.ts tests/speech.test.ts
@@ -462,7 +462,7 @@ git commit -m "feat(speech): 支持慢速朗读并复位播放速率"
 - Consumes: Task 2 的 `SLOW_RATE`、`Speech.speakSequence(parts, source?, options?)`
 - Produces: `SpeakerButton` 新增 `slow?: boolean` 属性（默认 `false`）
 
-- [ ] **Step 1: 写失败的测试**
+- [x] **Step 1: 写失败的测试**
 
 `tests/components.smoke.test.ts` 的 `vi.mock` 返回值补上 `SLOW_RATE`，否则组件拿到 `undefined`：
 
@@ -508,12 +508,12 @@ vi.mock('../src/composables/useSpeech', async () => {
   })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npx vitest run tests/components.smoke.test.ts`
 Expected: FAIL —— `slow` 属性未声明、没有 `slow-icon`、`aria-label` 仍是「再听一遍」。
 
-- [ ] **Step 3: 实现**
+- [x] **Step 3: 实现**
 
 新建 `src/components/SlowIcon.vue`：
 
@@ -632,12 +632,12 @@ defineExpose({ play })
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npx vitest run tests/components.smoke.test.ts`
 Expected: PASS。
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 git add src/components/SlowIcon.vue src/components/SpeakerButton.vue tests/components.smoke.test.ts
@@ -657,7 +657,7 @@ git commit -m "feat(speaker): 新增乌龟图标的慢速朗读按钮"
 - Consumes: Task 3 的 `SpeakerButton` 的 `slow` 属性
 - Produces: 无对外接口，仅页面行为
 
-- [ ] **Step 1: 写失败的测试**
+- [x] **Step 1: 写失败的测试**
 
 `tests/levelview.test.ts` 的 `useSpeech` mock 补上 `SLOW_RATE`：
 
@@ -697,12 +697,12 @@ vi.mock('../src/composables/useSpeech', () => ({
   })
 ```
 
-- [ ] **Step 2: 运行测试确认失败**
+- [x] **Step 2: 运行测试确认失败**
 
 Run: `npx vitest run tests/levelview.test.ts`
 Expected: FAIL —— 只渲染 1 颗按钮（`toHaveLength(2)` 失败）。
 
-- [ ] **Step 3: 实现**
+- [x] **Step 3: 实现**
 
 `src/views/LevelView.vue` 题目卡改为：
 
@@ -721,19 +721,19 @@ Expected: FAIL —— 只渲染 1 颗按钮（`toHaveLength(2)` 失败）。
   flex-wrap: wrap;
 ```
 
-- [ ] **Step 4: 运行测试确认通过**
+- [x] **Step 4: 运行测试确认通过**
 
 Run: `npx vitest run tests/levelview.test.ts`
 Expected: PASS（配对题仍只有 0 颗按钮的旧用例不变）。
 
-- [ ] **Step 5: 提交代码**
+- [x] **Step 5: 提交代码**
 
 ```bash
 git add src/views/LevelView.vue tests/levelview.test.ts
 git commit -m "feat(level): 题目卡接入慢速朗读按钮"
 ```
 
-- [ ] **Step 6: 更新项目规范文档**
+- [x] **Step 6: 更新项目规范文档**
 
 `AGENTS.md` 的「### 3. 运行时朗读链路」中，在 `- **iOS Safari**：...` 条目之后新增：
 
@@ -743,14 +743,14 @@ git commit -m "feat(level): 题目卡接入慢速朗读按钮"
   `playbackRate` 复位为 1，否则下一次常速朗读会继承慢速
 ```
 
-- [ ] **Step 7: 提交文档**
+- [x] **Step 7: 提交文档**
 
 ```bash
 git add AGENTS.md
 git commit -m "docs(agents): 补充慢速朗读规范"
 ```
 
-- [ ] **Step 8: 全量验证**
+- [x] **Step 8: 全量验证**
 
 Run: `npm test`
 Expected: 所有测试文件 PASS，无失败用例。
