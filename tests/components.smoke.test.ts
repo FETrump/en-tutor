@@ -20,7 +20,7 @@ vi.mock('../src/composables/useSpeech', async () => {
     speaking: ref(false),
     source: ref<object | null>(null),
   }
-  return { useSpeech: () => speech }
+  return { useSpeech: () => speech, SLOW_RATE: 0.7 }
 })
 
 describe('共享视觉组件冒烟', () => {
@@ -37,6 +37,29 @@ describe('共享视觉组件冒烟', () => {
     expect(btn.find('svg').exists()).toBe(true)
     await btn.trigger('click')
     expect(w.find('button').attributes('aria-label')).toBe('再听一遍')
+  })
+
+  it('SpeakerButton 慢速变体：乌龟图标、慢速标注与 0.7 倍速调用', async () => {
+    const w = mount(SpeakerButton, { props: { parts: [{ text: 'Hello' }], slow: true } })
+    const btn = w.find('.speaker-btn')
+    expect(btn.classes()).toContain('slow')
+    expect(btn.attributes('aria-label')).toBe('慢速再听一遍')
+    expect(btn.find('svg').classes()).toContain('slow-icon')
+    await btn.trigger('click')
+    expect(useSpeech().speakSequence).toHaveBeenLastCalledWith(
+      [{ text: 'Hello' }],
+      expect.any(Object),
+      { rate: 0.7 },
+    )
+  })
+
+  it('SpeakerButton 常速变体保持两参数调用', async () => {
+    const w = mount(SpeakerButton, { props: { parts: [{ text: 'Bye' }] } })
+    await w.find('.speaker-btn').trigger('click')
+    expect(useSpeech().speakSequence).toHaveBeenLastCalledWith(
+      [{ text: 'Bye' }],
+      expect.any(Object),
+    )
   })
 
   it('朗读期间喇叭图标加 playing 动画，结束后收起', async () => {

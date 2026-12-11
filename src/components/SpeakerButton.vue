@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useSpeech } from '../composables/useSpeech'
+import { SLOW_RATE, useSpeech } from '../composables/useSpeech'
 import type { SpeechPart } from '../composables/useTTS'
 import SpeakerIcon from './SpeakerIcon.vue'
+import SlowIcon from './SlowIcon.vue'
 
-const props = defineProps<{ parts: SpeechPart[] }>()
+const props = withDefaults(defineProps<{ parts: SpeechPart[]; slow?: boolean }>(), {
+  slow: false,
+})
 const speech = useSpeech()
 /** 本按钮的标识：只有自己发起或进关自动朗读时动，卡片音标播放时不让大按钮跟着动 */
 const owner = {}
@@ -14,17 +17,24 @@ const playing = computed(() => {
   return from === null || from === owner
 })
 
-/** 点击朗读；按钮本身即用户手势，满足 iPad Safari 触发要求 */
+/** 点击朗读；慢速按钮降到 SLOW_RATE，常速按钮保持原调用形状 */
 function play(): void {
-  speech.speakSequence(props.parts, owner)
+  if (props.slow) speech.speakSequence(props.parts, owner, { rate: SLOW_RATE })
+  else speech.speakSequence(props.parts, owner)
 }
 
 defineExpose({ play })
 </script>
 
 <template>
-  <button class="speaker-btn" :class="{ playing }" aria-label="再听一遍" @click="play">
-    <SpeakerIcon />
+  <button
+    class="speaker-btn"
+    :class="{ playing, slow }"
+    :aria-label="slow ? '慢速再听一遍' : '再听一遍'"
+    @click="play"
+  >
+    <SlowIcon v-if="slow" />
+    <SpeakerIcon v-else />
   </button>
 </template>
 
@@ -53,6 +63,18 @@ defineExpose({ play })
 .speaker-btn:active {
   transform: translateY(5px);
   box-shadow: 0 1px 0 var(--primary-dark);
+}
+/* 慢速按钮用黄色区别于绿色常速按钮；白字在黄底上对比度不足，改用深棕 */
+.speaker-btn.slow {
+  background: var(--yellow);
+  color: #6b5200;
+  box-shadow: 0 6px 0 var(--yellow-dark);
+}
+.speaker-btn.slow:active {
+  box-shadow: 0 1px 0 var(--yellow-dark);
+}
+.speaker-btn.slow.playing::after {
+  border-color: var(--yellow-dark);
 }
 .speaker-btn svg {
   width: calc(var(--speaker) * 0.48);
