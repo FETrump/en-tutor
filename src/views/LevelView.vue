@@ -35,9 +35,10 @@ const level = (found ?? { id: '', title: '', questions: [] }) as Level
 const questions = level.shuffle ? shuffle(level.questions) : level.questions
 const index = ref(0)
 const errors = ref(0)
-// 当前选中的答案（选项题）；配对/句子类题用 ready 表示「已完成待检查」
+// 当前选中的答案（选项题）；配对题用 ready 表示「已完成待检查」，句子题用 built 保存已排好的词
 const picked = ref<string | null>(null)
 const ready = ref(false)
+const built = ref<string[]>([])
 // answering：等待选择/检查；correct：检查通过等待继续；wrong：答错短暂反馈
 const phase = ref<'answering' | 'correct' | 'wrong'>('answering')
 const question = computed(() => questions[index.value])
@@ -110,12 +111,13 @@ onMounted(speakCurrent)
 
 /**
  * 检查按钮是否可点：
- * 选项题选好即可检查；配对/句子题由子组件即时校验，全部完成（ready）才可检查。
+ * 选项题选好即可检查；配对题全部配对完成、句子题全部排好词才可检查。
  */
 const canCheck = computed(() => {
   if (phase.value !== 'answering' || !question.value) return false
   const q = question.value
-  if (q.type === 'match-pairs' || q.type === 'sentence-build') return ready.value
+  if (q.type === 'match-pairs') return ready.value
+  if (q.type === 'sentence-build') return built.value.length === q.words.length
   return picked.value !== null
 })
 
@@ -130,22 +132,24 @@ function handlePairWrong(): void {
   audio.playWrong()
 }
 
-/** 配对题 / 句子题完成：只是达到可检查状态，不自动推进 */
+/** 配对题完成：只是达到可检查状态，不自动推进 */
 function handleReady(): void {
   if (phase.value !== 'answering') return
   ready.value = true
 }
 
-/** 句子题点错词块：组件已朗读该词，这里只计错并给音效反馈 */
-function handleSentenceWrong(): void {
-  errors.value++
-  audio.playWrong()
+/** 句子题词序变化：只记录当前排列，对错交给「检查」按钮 */
+function handleSentenceChange(words: string[]): void {
+  built.value = words
 }
 
 function isAnswerCorrect(): boolean {
   const q = question.value
   if (!q) return false
-  if (q.type === 'match-pairs' || q.type === 'sentence-build') return ready.value
+  if (q.type === 'match-pairs') return ready.value
+  if (q.type === 'sentence-build') {
+    return built.value.length === q.words.length && built.value.every((w, i) => w === q.words[i])
+  }
   return picked.value === q.answer
 }
 
@@ -183,6 +187,7 @@ function handleContinue(): void {
   index.value++
   picked.value = null
   ready.value = false
+  built.value = []
   phase.value = 'answering'
   speakCurrent()
 }
@@ -245,8 +250,8 @@ onUnmounted(() => speech.cancel())
         v-else-if="question.type === 'sentence-build'"
         :question="question"
         :disabled="phase !== 'answering'"
-        @wrong="handleSentenceWrong"
-        @complete="handleReady"
+        :status="answerStatus"
+        @change="handleSentenceChange"
       />
       <DigraphPick
         v-else-if="question.type === 'digraph-pick'"
@@ -320,8 +325,8 @@ onUnmounted(() => speech.cancel())
   right: 0;
   bottom: 0;
   z-index: 40;
-  padding: 14px max(var(--page-pad), env(safe-area-inset-right))
-    max(14px, env(safe-area-inset-bottom)) max(var(--page-pad), env(safe-area-inset-left));
+  padding: clamp(18px, 2.4vh, 24px) max(var(--page-pad), env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom)) max(var(--page-pad), env(safe-area-inset-left));
   background: var(--surface);
   border-top: 2px solid var(--border);
   border-radius: 20px 20px 0 0;

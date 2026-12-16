@@ -55,38 +55,49 @@ describe('SentenceBuild', () => {
     expect(w.find('.sentence-image').attributes('alt')).toBe('猫')
   })
 
-  it('点错词块轻晃并抛出 wrong，不推进', async () => {
+  it('点任意词块都能放入槽位，不即时判错', async () => {
     const w = mount(SentenceBuild, { props: { question, disabled: false } })
-    const wrong = w.findAll('.word-chip').find((c) => c.text() !== 'It')!
-    await wrong.trigger('click')
-    expect(w.emitted('wrong')).toHaveLength(1)
-    expect(w.findAll('.slot.filled')).toHaveLength(0)
-    expect(w.emitted('complete')).toBeUndefined()
-    expect(wrong.classes()).toContain('shake')
+    const wrongOrder = w.findAll('.word-chip').find((c) => c.text() === 'is')!
+    await wrongOrder.trigger('click')
+    await nextTick()
+    expect(w.findAll('.slot.filled')).toHaveLength(1)
+    expect(w.findAll('.slot')[0].text()).toBe('is')
+    expect(w.emitted('change')).toHaveLength(1)
+    expect(w.emitted('change')![0]).toEqual([['is']])
+    expect(speakSpy).toHaveBeenCalledWith([{ text: 'is' }])
   })
 
-  it('按顺序点词块朗读单词并填入槽位', async () => {
+  it('点已填的槽位可把词退回词块区', async () => {
     const w = mount(SentenceBuild, { props: { question, disabled: false } })
     await chip(w, 'It').trigger('click')
+    await chip(w, 'is').trigger('click')
     await nextTick()
-    expect(speakSpy).toHaveBeenCalledWith([{ text: 'It' }])
+    await w.findAll('.slot.filled')[0].trigger('click')
+    await nextTick()
     expect(w.findAll('.slot.filled')).toHaveLength(1)
-    expect(w.findAll('.slot')[0].text()).toBe('It')
+    expect(w.findAll('.slot')[0].text()).toBe('is')
+    expect(w.emitted('change')!.at(-1)).toEqual([['is']])
+    expect(chip(w, 'It').classes()).not.toContain('used')
   })
 
-  it('填满全部词块后抛出 complete', async () => {
+  it('全部词块排好后 change 抛出完整词序', async () => {
     const w = mount(SentenceBuild, { props: { question, disabled: false } })
-    for (const word of ['It', 'is', 'a', 'cat.']) {
+    for (const word of ['is', 'It', 'a', 'cat.']) {
       await chip(w, word).trigger('click')
       await nextTick()
     }
-    expect(w.emitted('complete')).toHaveLength(1)
+    expect(w.emitted('change')!.at(-1)).toEqual([['is', 'It', 'a', 'cat.']])
+  })
+
+  it('检查答错（status=wrong）时槽位行晃动', () => {
+    const w = mount(SentenceBuild, { props: { question, disabled: false, status: 'wrong' } })
+    expect(w.find('.slot-row').classes()).toContain('shake')
   })
 
   it('disabled 时不响应', async () => {
     const w = mount(SentenceBuild, { props: { question, disabled: true } })
     await chip(w, 'It').trigger('click')
     expect(speakSpy).not.toHaveBeenCalled()
-    expect(w.emitted('wrong')).toBeUndefined()
+    expect(w.emitted('change')).toBeUndefined()
   })
 })

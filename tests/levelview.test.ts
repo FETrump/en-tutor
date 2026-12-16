@@ -124,6 +124,20 @@ describe('LevelView 答题流程', () => {
     expect(w.find('.answer-explain').text()).toBe('猫')
   })
 
+  it('图片卡：点错只选中，点检查才提示错误', async () => {
+    const w = await mountLevel('u2l1')
+    const wrong = findImage(w, '狗')
+    await wrong.trigger('click')
+    await flushPromises()
+    expect(wrong.classes()).toContain('picked')
+    expect(wrong.classes()).not.toContain('shake')
+    expect(audioSpies.playWrong).not.toHaveBeenCalled()
+
+    await tapBottom(w)
+    expect(audioSpies.playWrong).toHaveBeenCalledTimes(1)
+    expect(wrong.classes()).toContain('shake')
+  })
+
   it('句子题检查通过后显示整句中文解释', async () => {
     const w = await mountLevel('u3l4')
     for (const word of ['It', 'is', 'a', 'cat.']) {
@@ -132,6 +146,37 @@ describe('LevelView 答题流程', () => {
     }
     await tapBottom(w)
     expect(w.find('.answer-explain').text()).toBe('这是一只猫。')
+  })
+
+  it('句子题：点词块不判错，排错顺序点检查才提示错误', async () => {
+    const w = await mountLevel('u3l4')
+    audioSpies.playWrong.mockClear()
+    // 先点非首词：不提示错误，只填入槽位
+    await w.findAll('.word-chip').find((c) => c.text() === 'is')!.trigger('click')
+    await flushPromises()
+    expect(audioSpies.playWrong).not.toHaveBeenCalled()
+    expect(w.findAll('.slot.filled')).toHaveLength(1)
+    expect(w.find('.check-btn').attributes('disabled')).toBeDefined()
+
+    // 补满成错误语序后点检查，才提示错误并停留本题
+    for (const word of ['It', 'a', 'cat.']) {
+      await w.findAll('.word-chip').find((c) => c.text() === word)!.trigger('click')
+      await flushPromises()
+    }
+    await tapBottom(w)
+    expect(audioSpies.playWrong).toHaveBeenCalledTimes(1)
+    expect(w.find('.q-counter').text()).toBe('1 / 4')
+    expect(w.find('.slot-row').classes()).toContain('shake')
+  })
+
+  it('句子题：槽位可退回词块重新排列', async () => {
+    const w = await mountLevel('u3l4')
+    await w.findAll('.word-chip').find((c) => c.text() === 'is')!.trigger('click')
+    await flushPromises()
+    await w.findAll('.slot.filled')[0].trigger('click')
+    await flushPromises()
+    expect(w.findAll('.slot.filled')).toHaveLength(0)
+    expect(w.find('.check-btn').attributes('disabled')).toBeDefined()
   })
 
   it('答对全部题目后记录 3 星', async () => {

@@ -1,12 +1,17 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { SentenceBuildQuestion } from '../types/content'
+import type { AnswerStatus, SentenceBuildQuestion } from '../types/content'
 import { useSpeech } from '../composables/useSpeech'
 import { shuffle } from '../utils/shuffle'
 import { assetURL } from '../utils/asset'
 
-const props = defineProps<{ question: SentenceBuildQuestion; disabled: boolean }>()
-const emit = defineEmits<{ wrong: []; complete: [] }>()
+const props = defineProps<{
+  question: SentenceBuildQuestion
+  disabled: boolean
+  /** 检查后的反馈状态：答错时晃动槽位，由底部「检查」统一裁决 */
+  status?: AnswerStatus
+}>()
+const emit = defineEmits<{ change: [words: string[]] }>()
 const speech = useSpeech()
 
 interface Chip {
@@ -17,39 +22,31 @@ interface Chip {
 
 const chips = ref<Chip[]>([])
 const placedIndexes = ref<number[]>([])
-const shaking = ref(-1)
 const owner = {}
 
 /** 每次换题重新打乱词块并清空答题槽 */
 function reset(): void {
   chips.value = shuffle(props.question.words.map((text, index) => ({ text, index })))
   placedIndexes.value = []
-  shaking.value = -1
 }
 
 watch(() => props.question, reset, { immediate: true })
 
 const placedWords = computed(() => placedIndexes.value.map((i) => props.question.words[i]))
-const done = computed(() => placedIndexes.value.length === props.question.words.length)
 
-/**
- * 只接受下一个正确词：5 岁孩子难以理解“先随便排再整体校验”，
- * 即时反馈更友好；点错仅轻晃并读该词，不计惩罚。
- */
+/** 点词块放进下一个空槽：顺序对不对不即时提示，只把当前排列交给父组件 */
 function pick(item: Chip): void {
-  if (props.disabled || done.value) return
-  if (item.index !== placedIndexes.value.length) {
-    shaking.value = item.index
-    window.setTimeout(() => {
-      if (shaking.value === item.index) shaking.value = -1
-    }, 450)
-    speech.speakSequence([{ text: item.text }], owner)
-    emit('wrong')
-    return
-  }
+  if (props.disabled || used(item.index)) return
   placedIndexes.value.push(item.index)
+  emit('change', placedWords.value)
   speech.speakSequence([{ text: item.text }], owner)
-  if (done.value) emit('complete')
+}
+
+/** 点已填的槽位把词退回词块区，方便自己调整顺序 */
+function removeAt(pos: number): void {
+  if (props.disabled) return
+  placedIndexes.value.splice(pos, 1)
+  emit('change', placedWords.value)
 }
 
 function used(index: number): boolean {
@@ -65,8 +62,14 @@ function used(index: number): boolean {
       :alt="question.image.alt"
       draggable="false"
     />
-    <div class="slot-row" aria-label="句子">
-      <span v-for="(word, i) in placedWords" :key="'p' + i" class="slot filled">{{ word }}</span>
+    <div class="slot-row" :class="{ shake: status === 'wrong' }" aria-label="句子">
+      <button
+        v-for="(word, i) in placedWords"
+        :key="'p' + i"
+        class="slot filled"
+        :disabled="disabled"
+        @click="removeAt(i)"
+      >{{ word }}</button>
       <span
         v-for="n in question.words.length - placedWords.length"
         :key="'e' + n"
@@ -78,7 +81,7 @@ function used(index: number): boolean {
         v-for="item in chips"
         :key="item.index"
         class="word-chip"
-        :class="{ used: used(item.index), shake: shaking === item.index }"
+        :class="{ used: used(item.index) }"
         :disabled="disabled || used(item.index)"
         @click="pick(item)"
       >{{ item.text }}</button>
@@ -114,6 +117,7 @@ function used(index: number): boolean {
   min-height: 64px;
   padding: 6px 14px;
   border-radius: 14px;
+  font-family: inherit;
   font-size: clamp(20px, 2.6vw, 28px);
   font-weight: 900;
 }
@@ -126,6 +130,7 @@ function used(index: number): boolean {
   background: var(--primary-soft);
   color: var(--primary-dark);
   box-shadow: 0 4px 0 var(--primary-dark);
+  cursor: pointer;
   animation: slot-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .word-row {
@@ -157,7 +162,7 @@ function used(index: number): boolean {
   box-shadow: none;
   transform: translateY(4px);
 }
-.word-chip.shake { border-color: var(--red); animation: chip-shake 0.4s ease; }
+.slot-row.shake { animation: chip-shake 0.4s ease; }
 @keyframes chip-shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-6px); }
@@ -168,6 +173,6 @@ function used(index: number): boolean {
   to { transform: scale(1); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .word-chip.shake, .slot.filled { animation: none; }
+  .slot-row.shake, .slot.filled { animation: none; }
 }
 </style>
