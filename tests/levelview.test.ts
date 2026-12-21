@@ -270,22 +270,23 @@ describe('LevelView 答题流程', () => {
   it('点喇叭「再听一遍」重读题目内容', async () => {
     const w = await mountLevel('u1l1')
     speakSpy.mockClear()
-    await w.find('.speaker-btn').trigger('click')
+    // 慢速按钮在前，常速按钮在后
+    await w.findAll('.speaker-btn')[1].trigger('click')
     expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'A' }], expect.any(Object))
   })
 
-  it('题目卡并列渲染常速与慢速两颗喇叭按钮', async () => {
+  it('题目卡把黄色慢速按钮排在常速喇叭前面', async () => {
     const w = await mountLevel('u1l1')
     const btns = w.findAll('.speaker-btn')
     expect(btns).toHaveLength(2)
-    expect(btns[0].attributes('aria-label')).toBe('再听一遍')
-    expect(btns[1].attributes('aria-label')).toBe('慢速再听一遍')
+    expect(btns[0].attributes('aria-label')).toBe('慢速再听一遍')
+    expect(btns[1].attributes('aria-label')).toBe('再听一遍')
   })
 
   it('点慢速按钮以 0.7 倍速重读题目内容', async () => {
     const w = await mountLevel('u1l1')
     speakSpy.mockClear()
-    await w.findAll('.speaker-btn')[1].trigger('click')
+    await w.findAll('.speaker-btn')[0].trigger('click')
     expect(speakSpy).toHaveBeenLastCalledWith(
       [{ text: 'A' }],
       expect.any(Object),
@@ -296,7 +297,7 @@ describe('LevelView 答题流程', () => {
   it('U2 点喇叭只重读单词，不念拼读字母', async () => {
     const w = await mountLevel('u2l1')
     speakSpy.mockClear()
-    await w.find('.speaker-btn').trigger('click')
+    await w.findAll('.speaker-btn')[1].trigger('click')
     expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'cat' }], expect.any(Object))
   })
 
