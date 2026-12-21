@@ -12,6 +12,7 @@ class FakeAudio implements AudioLike {
   paused = false
   playCount = 0
   playbackRate = 1
+  defaultPlaybackRate = 1
 
   constructor(src: string) {
     this.src = src
@@ -297,6 +298,31 @@ describe('useSpeech 预生成音频优先', () => {
     const { speech, audios } = setup()
     speech.speakSequence([{ text: 'Hi' }], undefined, { rate: 0.7 })
     expect(audios[0].playbackRate).toBe(0.7)
+    // 换 src 触发加载时浏览器会用 defaultPlaybackRate 重置 playbackRate，两者都要写
+    expect(audios[0].defaultPlaybackRate).toBe(0.7)
+  })
+
+  it('新资源加载把 playbackRate 重置后，播放启动时再补写慢速', async () => {
+    const tts = fakeTTS()
+    let audio!: FakeAudio
+    const speech = createSpeech({
+      map: MAP,
+      baseUrl: '/',
+      tts,
+      getVoice: () => 'female',
+      createAudio: (src) => {
+        audio = new FakeAudio(src)
+        // 模拟 iPad Safari：加载完成后把速率打回 1
+        audio.play = () => {
+          audio.playbackRate = 1
+          return Promise.resolve()
+        }
+        return audio
+      },
+    })
+    speech.speakSequence([{ text: 'Hi' }], undefined, { rate: 0.7 })
+    await tick()
+    expect(audio.playbackRate).toBe(0.7)
   })
 
   it('慢速朗读结束后复位播放速率，避免下一次常速被拖慢', async () => {
@@ -305,6 +331,7 @@ describe('useSpeech 预生成音频优先', () => {
     audios[0].finish()
     await tick()
     expect(audios[0].playbackRate).toBe(1)
+    expect(audios[0].defaultPlaybackRate).toBe(1)
   })
 
   it('取消慢速朗读时也复位播放速率', () => {
@@ -312,6 +339,7 @@ describe('useSpeech 预生成音频优先', () => {
     speech.speakSequence([{ text: 'Hi' }], undefined, { rate: 0.7 })
     speech.cancel()
     expect(audios[0].playbackRate).toBe(1)
+    expect(audios[0].defaultPlaybackRate).toBe(1)
   })
 
   it('音频缺失回退系统语音时保留慢速选项', () => {

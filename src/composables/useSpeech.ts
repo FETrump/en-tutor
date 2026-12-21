@@ -37,6 +37,8 @@ export interface Speech {
 export interface AudioLike {
   /** 播放速率：共享 audio 元素复用时靠它实现慢速 */
   playbackRate?: number
+  /** 默认播放速率：换 src 触发加载时浏览器会用它重置 playbackRate */
+  defaultPlaybackRate?: number
   onended: (() => void) | null
   onerror: (() => void) | null
   play(): Promise<void> | void
@@ -164,6 +166,7 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
   /** 共享 audio 元素会被后续朗读复用：每段结束都必须把速率复位，否则常速会继承慢速 */
   function restoreRate(audio: AudioLike): void {
     try {
+      audio.defaultPlaybackRate = 1
       audio.playbackRate = 1
     } catch {
       // 只读实现或旧内核不支持变速，忽略即可
@@ -235,9 +238,20 @@ export function createSpeech(options: SpeechOptions = {}): Speech {
       audio.onended = () => finish(true)
       audio.onerror = () => finish(false)
       try {
+        // 换 src 触发加载时浏览器会把 playbackRate 重置为 defaultPlaybackRate，
+        // 两个都写；iPad Safari 在播放真正启动时还会再重置一次，play() 完成后再补写
+        audio.defaultPlaybackRate = rate
         audio.playbackRate = rate
         const result = audio.play()
-        if (result && typeof result.catch === 'function') result.catch(() => finish(false))
+        if (result && typeof result.then === 'function') {
+          void result.then(
+            () => {
+              // 已被新一次朗读接管时不能回写旧速率，否则会污染新播放
+              if (!settled && token === playToken) audio.playbackRate = rate
+            },
+            () => finish(false),
+          )
+        }
       } catch {
         finish(false)
       }
