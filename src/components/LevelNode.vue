@@ -23,6 +23,8 @@ const shaking = shallowRef(false)
 const isImageIcon = computed(() => props.icon.startsWith('/'))
 const iconSrc = computed(() => (isImageIcon.value ? assetURL(props.icon) : ''))
 const iconText = computed(() => props.icon.slice(0, 2))
+/** 卡通字母配色：按首字母序号轮换 5 套颜色，同一字母始终同色 */
+const letterTone = computed(() => `tone-${(props.icon.codePointAt(0) ?? 0) % 5}`)
 
 /**
  * 浅色单元底下白色文字对比度不足，改用深色字。
@@ -62,7 +64,12 @@ function tap(): void {
     >
       <span class="node-icon" :class="{ 'image-icon': isImageIcon }">
         <img v-if="isImageIcon" class="node-img" :src="iconSrc" alt="" draggable="false" />
-        <span v-else class="node-text" aria-hidden="true">{{ iconText }}</span>
+        <span
+          v-else
+          class="node-text"
+          :class="letterTone"
+          aria-hidden="true"
+        >{{ iconText }}</span>
       </span>
       <span v-if="!unlocked" class="corner-badge lock-badge" aria-hidden="true">
         <svg class="lock-ico" viewBox="0 0 24 24">
@@ -152,13 +159,28 @@ function tap(): void {
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.07);
 }
 .node-img { width: 74%; height: 74%; object-fit: contain; }
-.node-text {
-  font-size: calc(var(--node) * 0.34);
-  font-weight: 900;
-  letter-spacing: -1px;
-  line-height: 1;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+/* 卡通字母：暖白圆贴纸打底，彩色粗体字母带高光和立体阴影 */
+.node-icon:not(.image-icon) {
+  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #fff8dc 58%, #ffecb0 100%);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.08), 0 3px 0 rgba(0, 0, 0, 0.12);
+  transform: rotate(-5deg);
 }
+.node-text {
+  font-family: 'Baloo 2', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: calc(var(--node) * 0.36);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--tone, #1cb0f6);
+  -webkit-text-stroke: calc(var(--node) * 0.014) #ffffff;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 color-mix(in srgb, var(--tone, #1cb0f6) 55%, #000000), 0 5px 0 rgba(0, 0, 0, 0.1);
+}
+.node-text.tone-0 { --tone: #1cb0f6; }
+.node-text.tone-1 { --tone: #ce82ff; }
+.node-text.tone-2 { --tone: #58cc02; }
+.node-text.tone-3 { --tone: #ff4b4b; }
+.node-text.tone-4 { --tone: #ff9600; }
 /* 未解锁：节点灰调，图标仍可见 */
 .node.locked {
   background: linear-gradient(180deg, #f6f6f6 0%, #e7e7e7 100%);
@@ -167,7 +189,16 @@ function tap(): void {
 }
 .node.locked:active { box-shadow: 0 2px 0 #d2d2d2, inset 0 3px 0 rgba(255, 255, 255, 0.8); }
 .node.locked .node-icon { filter: grayscale(1); opacity: 0.5; }
-.node.locked .node-text { text-shadow: none; }
+.node.locked .node-icon:not(.image-icon) {
+  background: linear-gradient(180deg, #f6f6f6 0%, #e7e7e7 100%);
+  box-shadow: none;
+  transform: none;
+}
+.node.locked .node-text {
+  color: #9d9d9d;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
 /* 当前可玩关卡：向外扩散的呼吸光圈，引导孩子点下一关 */
 .node.next::after {
   content: '';

@@ -55,6 +55,18 @@ describe('LevelNode 图标与状态', () => {
     expect(w.find('.node').attributes('style')).toContain('--unit')
   })
 
+  it('文本图标带卡通字母色调类，不同字母有不同配色', () => {
+    const a = mount(LevelNode, { props: base })
+    expect(a.find('.node-text').classes()).toContain('tone-0')
+    const b = mount(LevelNode, { props: { ...base, icon: 'B' } })
+    expect(b.find('.node-text').classes()).toContain('tone-1')
+  })
+
+  it('图片图标不渲染卡通字母文本', () => {
+    const w = mount(LevelNode, { props: { ...base, icon: '/emoji/cat.svg' } })
+    expect(w.find('.node-text').exists()).toBe(false)
+  })
+
   it('解锁关卡点击发出 open，锁定关卡不发出并轻晃后复位', async () => {
     vi.useFakeTimers()
     const unlocked = mount(LevelNode, { props: base })
