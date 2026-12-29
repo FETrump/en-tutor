@@ -9,7 +9,7 @@ import { STORAGE_KEY } from '../src/composables/useProgress'
 // 共享 spy：便于断言朗读内容（每次 useSpeech() 返回同一实例）
 const { speakSpy } = vi.hoisted(() => ({ speakSpy: vi.fn(() => true) }))
 vi.mock('../src/composables/useSpeech', () => ({
-  SLOW_RATE: 0.7,
+  SLOW_RATE: 0.6,
   useSpeech: () => ({
     speak: speakSpy,
     speakSequence: speakSpy,
@@ -46,8 +46,16 @@ function findImage(w: Awaited<ReturnType<typeof mountLevel>>, alt: string) {
   return w.findAll('.image-card').find((b) => b.find('img').attributes('alt') === alt)!
 }
 
-/** 点击底部按钮（检查 / 继续） */
+/** 结束当前奖励动画，模拟动画播完解锁「继续」 */
+async function finishReward(w: Awaited<ReturnType<typeof mountLevel>>) {
+  const burst = w.find('.reward-burst')
+  if (burst.exists()) await burst.trigger('animationend')
+  await flushPromises()
+}
+
+/** 点击底部按钮（检查 / 继续）；若有进行中的奖励动画先使其结束 */
 async function tapBottom(w: Awaited<ReturnType<typeof mountLevel>>) {
+  await finishReward(w)
   await w.find('.check-btn').trigger('click')
   await flushPromises()
 }
@@ -216,12 +224,12 @@ describe('LevelView 答题流程', () => {
 
   it('U2 听音选图：进关只朗读单词，不念引导语', async () => {
     await mountLevel('u2l1')
-    expect(speakSpy).toHaveBeenCalledWith([{ text: 'cat' }])
+    expect(speakSpy).toHaveBeenCalledWith([{ text: 'cat' }], undefined, { rate: 0.6 })
   })
 
   it('字母题：进关只朗读字母，不念引导语', async () => {
     await mountLevel('u1l1')
-    expect(speakSpy).toHaveBeenCalledWith([{ text: 'A' }])
+    expect(speakSpy).toHaveBeenCalledWith([{ text: 'A' }], undefined, { rate: 0.6 })
   })
 
   it('配对题：没有可读内容，进关不朗读，也不显示喇叭按钮', async () => {
@@ -240,7 +248,7 @@ describe('LevelView 答题流程', () => {
     await flushPromises()
     await tapBottom(w)
     await new Promise((r) => setTimeout(r, 350))
-    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'A' }])
+    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'A' }], undefined, { rate: 0.6 })
   })
 
   it('同一关卡点继续切到下一题时只读题目内容', async () => {
@@ -251,7 +259,7 @@ describe('LevelView 答题流程', () => {
     await tapBottom(w) // 检查
     await tapBottom(w) // 继续
     expect(w.find('.q-counter').text()).toBe('2 / 5')
-    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'B' }])
+    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'B' }], undefined, { rate: 0.6 })
   })
 
   it('U2 点继续切到下一张卡片时只读单词', async () => {
@@ -264,7 +272,7 @@ describe('LevelView 答题流程', () => {
     // 整个切题过程只应发生一次朗读，且不带引导语
     expect(speakSpy).toHaveBeenCalledTimes(1)
     // 与手动点音标一致，只读单词本身，走同一个系统语音
-    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'dog' }])
+    expect(speakSpy).toHaveBeenLastCalledWith([{ text: 'dog' }], undefined, { rate: 0.6 })
   })
 
   it('点喇叭「再听一遍」重读题目内容', async () => {
@@ -283,14 +291,14 @@ describe('LevelView 答题流程', () => {
     expect(btns[1].attributes('aria-label')).toBe('再听一遍')
   })
 
-  it('点慢速按钮以 0.7 倍速重读题目内容', async () => {
+  it('点慢速按钮以 0.6 倍速重读题目内容', async () => {
     const w = await mountLevel('u1l1')
     speakSpy.mockClear()
     await w.findAll('.speaker-btn')[0].trigger('click')
     expect(speakSpy).toHaveBeenLastCalledWith(
       [{ text: 'A' }],
       expect.any(Object),
-      { rate: 0.7 },
+      { rate: 0.6 },
     )
   })
 
@@ -313,12 +321,16 @@ describe('LevelView 答题流程', () => {
 
   it('U3 拼读题：进关朗读 3 个音块再读完整单词', async () => {
     await mountLevel('u3l1')
-    expect(speakSpy).toHaveBeenCalledWith([
-      { text: 'kuh' },
-      { text: 'ah' },
-      { text: 'tuh' },
-      { text: 'cat' },
-    ])
+    expect(speakSpy).toHaveBeenCalledWith(
+      [
+        { text: 'kuh' },
+        { text: 'ah' },
+        { text: 'tuh' },
+        { text: 'cat' },
+      ],
+      undefined,
+      { rate: 0.6 },
+    )
   })
 
   it('U3 拼读题：喇叭、音块、合起来读整合在同一工具栏', async () => {
@@ -326,7 +338,11 @@ describe('LevelView 答题流程', () => {
     expect(w.find('.prompt-card').exists()).toBe(false)
     const toolbar = w.find('.blend-toolbar')
     expect(toolbar.exists()).toBe(true)
-    expect(toolbar.find('.speaker-btn').exists()).toBe(true)
+    const speakerBtns = toolbar.findAll('.speaker-btn')
+    expect(speakerBtns).toHaveLength(2)
+    // 黄色慢速按钮排在常速喇叭前面
+    expect(speakerBtns[0].attributes('aria-label')).toBe('慢速再听一遍')
+    expect(speakerBtns[1].attributes('aria-label')).toBe('再听一遍')
     expect(toolbar.findAll('.sound-chip')).toHaveLength(3)
     expect(toolbar.find('.blend-btn').exists()).toBe(true)
     expect(toolbar.find('.q-hint').text()).toContain('合起来读')
@@ -334,7 +350,7 @@ describe('LevelView 答题流程', () => {
 
   it('U3 句子题：进关只朗读完整句子', async () => {
     await mountLevel('u3l4')
-    expect(speakSpy).toHaveBeenCalledWith([{ text: 'It is a cat.' }])
+    expect(speakSpy).toHaveBeenCalledWith([{ text: 'It is a cat.' }], undefined, { rate: 0.6 })
   })
 
   it('U3 拼读题：选对图片并检查后推进', async () => {
@@ -367,5 +383,100 @@ describe('LevelView 答题流程', () => {
     await tapBottom(w)
     expect(w.find('.answer-correct').text()).toContain('正确')
     expect(audioSpies.playDing).toHaveBeenCalledTimes(1)
+  })
+
+  it('答对后「继续」先锁定，连点检查不会跳题，动画结束才解锁', async () => {
+    const w = await mountLevel('u1l1')
+    await w.findAll('.option-card').find((b) => b.text() === 'A')!.trigger('click')
+    await flushPromises()
+    await w.find('.check-btn').trigger('click')
+    await flushPromises()
+
+    expect(w.find('.reward-burst').exists()).toBe(true)
+    expect(w.find('.reward-burst').classes()).toContain('lightning')
+    expect(w.find('.check-btn').text()).toBe('继续')
+    expect(w.find('.check-btn').attributes('disabled')).toBeDefined()
+    expect(w.find('.check-btn').classes()).not.toContain('ready')
+
+    // 模拟孩子立刻连点：题目不能推进
+    await w.find('.check-btn').trigger('click')
+    await flushPromises()
+    expect(w.find('.q-counter').text()).toBe('1 / 5')
+
+    await w.find('.reward-burst').trigger('animationend')
+    await flushPromises()
+    expect(w.find('.reward-burst').exists()).toBe(false)
+    expect(w.find('.check-btn').attributes('disabled')).toBeUndefined()
+    expect(w.find('.check-btn').classes()).toContain('ready')
+
+    await w.find('.check-btn').trigger('click')
+    await flushPromises()
+    expect(w.find('.q-counter').text()).toBe('2 / 5')
+  })
+
+  it('连续答对第 3 题触发载具大动画', async () => {
+    const w = await mountLevel('u1l1')
+    const questions = content.units[0].levels[0].questions
+    for (let i = 0; i < 2; i++) {
+      const q = questions[i]
+      if (q.type !== 'letter-pick') throw new Error('u1l1 应为字母题')
+      await answerAndContinue(w, w.findAll('.option-card').find((b) => b.text() === q.answer)!)
+    }
+    const q3 = questions[2]
+    if (q3.type !== 'letter-pick') throw new Error('u1l1 应为字母题')
+    await w.findAll('.option-card').find((b) => b.text() === q3.answer)!.trigger('click')
+    await flushPromises()
+    await tapBottom(w)
+
+    const burst = w.find('.reward-burst')
+    expect(burst.exists()).toBe(true)
+    expect(burst.classes()).not.toContain('lightning')
+    expect(burst.find('img').exists()).toBe(true)
+  })
+
+  it('答错不播奖励动画，并把连对计数清零', async () => {
+    const w = await mountLevel('u1l1')
+    const questions = content.units[0].levels[0].questions
+    const letter = (i: number) => {
+      const q = questions[i]
+      if (q.type !== 'letter-pick') throw new Error('u1l1 应为字母题')
+      return q
+    }
+
+    await answerAndContinue(w, w.findAll('.option-card').find((b) => b.text() === letter(0).answer)!)
+    await answerAndContinue(w, w.findAll('.option-card').find((b) => b.text() === letter(1).answer)!)
+
+    // 第 3 题先答错：不出现奖励动画，连对清零
+    const q3 = letter(2)
+    const wrong = w.findAll('.option-card').find((b) => b.text() !== q3.answer)!
+    await wrong.trigger('click')
+    await flushPromises()
+    await tapBottom(w)
+    expect(w.find('.reward-burst').exists()).toBe(false)
+    await new Promise((r) => setTimeout(r, 500))
+
+    // 重选正确，此时连对为 1，只出基础闪电
+    await w.findAll('.option-card').find((b) => b.text() === q3.answer)!.trigger('click')
+    await flushPromises()
+    await tapBottom(w)
+    expect(w.find('.reward-burst').classes()).toContain('lightning')
+    await finishReward(w)
+    await w.find('.check-btn').trigger('click')
+    await flushPromises()
+
+    // 第 4 题连对为 2，仍是基础闪电
+    await w.findAll('.option-card').find((b) => b.text() === letter(3).answer)!.trigger('click')
+    await flushPromises()
+    await tapBottom(w)
+    expect(w.find('.reward-burst').classes()).toContain('lightning')
+    await finishReward(w)
+    await w.find('.check-btn').trigger('click')
+    await flushPromises()
+
+    // 第 5 题连对为 3，触发载具大动画
+    await w.findAll('.option-card').find((b) => b.text() === letter(4).answer)!.trigger('click')
+    await flushPromises()
+    await tapBottom(w)
+    expect(w.find('.reward-burst').classes()).not.toContain('lightning')
   })
 })

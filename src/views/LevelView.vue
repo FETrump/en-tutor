@@ -5,13 +5,16 @@ import content from '../content/units.json'
 import prompts from '../content/prompts.json'
 import type { AnswerStatus, Level, Question, Unit } from '../types/content'
 import { useProgress } from '../composables/useProgress'
-import { useSpeech } from '../composables/useSpeech'
+import { SLOW_RATE, useSpeech } from '../composables/useSpeech'
 import type { SpeechPart } from '../composables/useTTS'
 import { useAudio } from '../composables/useAudio'
 import { calcStars } from '../utils/stars'
 import { shuffle } from '../utils/shuffle'
+import { pickReward } from '../utils/celebration'
+import type { RewardDef, RewardKind } from '../utils/celebration'
 import SceneBackground from '../components/SceneBackground.vue'
 import SpeakerButton from '../components/SpeakerButton.vue'
+import RewardBurst from '../components/RewardBurst.vue'
 import LetterPick from '../components/LetterPick.vue'
 import ImagePick from '../components/ImagePick.vue'
 import MatchPairs from '../components/MatchPairs.vue'
@@ -41,6 +44,14 @@ const ready = ref(false)
 const built = ref<string[]>([])
 // answering：等待选择/检查；correct：检查通过等待继续；wrong：答错短暂反馈
 const phase = ref<'answering' | 'correct' | 'wrong'>('answering')
+/** 当前连续答对次数：每满 3 次触发一次载具大动画，答错清零 */
+const streak = ref(0)
+/** 上一次大动画的载具，随机时避开它避免连续重复 */
+const lastBigReward = ref<RewardKind | null>(null)
+/** 本题正在播放的奖励动画；null 表示未播放 */
+const activeReward = ref<RewardDef | null>(null)
+/** 「继续」是否已解锁：等成功动画播完才允许点，防止孩子连点跳题 */
+const continueReady = ref(false)
 const question = computed(() => questions[index.value])
 
 /** 进度条按当前题号推进，给孩子“走到哪了”的直觉 */
@@ -97,13 +108,13 @@ const answerStatus = computed<AnswerStatus>(() => {
   return 'idle'
 })
 
-/** 进关与切题都只读题目内容；引导语只在屏幕上显示 */
+/** 进关与切题都只读题目内容；引导语只在屏幕上显示；默认慢速朗读 */
 function speakCurrent(): void {
   const q = question.value
   if (!q) return
   const parts = contentParts(q)
   // 配对题没有可读内容，不发空朗读
-  if (parts.length) speech.speakSequence(parts)
+  if (parts.length) speech.speakSequence(parts, undefined, { rate: SLOW_RATE })
 }
 
 // 进入关卡自动朗读当前题内容（字母/单词）；后续切题由 handleContinue() 调 speakCurrent()
@@ -162,8 +173,15 @@ function handleCheck(): void {
   if (isAnswerCorrect()) {
     audio.playDing()
     phase.value = 'correct'
+    streak.value++
+    const reward = pickReward(streak.value, lastBigReward.value)
+    if (reward.kind !== 'lightning') lastBigReward.value = reward.kind
+    activeReward.value = reward
+    continueReady.value = false
     return
   }
+  // 答错清零连对，并保持不扣分的温和反馈
+  streak.value = 0
   errors.value++
   audio.playWrong()
   phase.value = 'wrong'
@@ -177,9 +195,15 @@ function handleCheck(): void {
   window.setTimeout(speakCurrent, 300)
 }
 
-/** 继续：最后一题进结算，否则切下一题并朗读题目内容 */
+/** 成功动画播完：移除覆盖层并解锁「继续」 */
+function onRewardDone(): void {
+  activeReward.value = null
+  continueReady.value = true
+}
+
+/** 继续：最后一题进结算，否则切下一题并朗读题目内容；动画未完不允许继续 */
 function handleContinue(): void {
-  if (phase.value !== 'correct') return
+  if (phase.value !== 'correct' || !continueReady.value) return
   if (index.value + 1 >= questions.length) {
     finish()
     return
@@ -189,6 +213,8 @@ function handleContinue(): void {
   ready.value = false
   built.value = []
   phase.value = 'answering'
+  activeReward.value = null
+  continueReady.value = false
   speakCurrent()
 }
 
@@ -282,14 +308,15 @@ onUnmounted(() => speech.cancel())
         </transition>
         <button
           class="check-btn"
-          :class="{ ready: canCheck || phase === 'correct' }"
-          :disabled="!canCheck && phase !== 'correct'"
+          :class="{ ready: phase === 'correct' ? continueReady : canCheck }"
+          :disabled="phase === 'correct' ? !continueReady : !canCheck"
           @click="phase === 'correct' ? handleContinue() : handleCheck()"
         >
           {{ phase === 'correct' ? '继续' : '检查' }}
         </button>
       </div>
     </div>
+    <RewardBurst v-if="activeReward" :reward="activeReward" @done="onRewardDone" />
   </div>
 </template>
 
