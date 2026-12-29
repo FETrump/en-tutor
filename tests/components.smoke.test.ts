@@ -20,7 +20,7 @@ vi.mock('../src/composables/useSpeech', async () => {
     speaking: ref(false),
     source: ref<object | null>(null),
   }
-  return { useSpeech: () => speech, SLOW_RATE: 0.7 }
+  return { useSpeech: () => speech, SLOW_RATE: 0.6 }
 })
 
 describe('共享视觉组件冒烟', () => {
@@ -39,7 +39,7 @@ describe('共享视觉组件冒烟', () => {
     expect(w.find('button').attributes('aria-label')).toBe('再听一遍')
   })
 
-  it('SpeakerButton 慢速变体：乌龟图标、慢速标注与 0.7 倍速调用', async () => {
+  it('SpeakerButton 慢速变体：乌龟图标、慢速标注与 0.6 倍速调用', async () => {
     const w = mount(SpeakerButton, { props: { parts: [{ text: 'Hello' }], slow: true } })
     const btn = w.find('.speaker-btn')
     expect(btn.classes()).toContain('slow')
@@ -49,7 +49,7 @@ describe('共享视觉组件冒烟', () => {
     expect(useSpeech().speakSequence).toHaveBeenLastCalledWith(
       [{ text: 'Hello' }],
       expect.any(Object),
-      { rate: 0.7 },
+      { rate: 0.6 },
     )
   })
 
@@ -62,8 +62,8 @@ describe('共享视觉组件冒烟', () => {
     )
   })
 
-  it('朗读期间喇叭图标加 playing 动画，结束后收起', async () => {
-    const w = mount(SpeakerButton, { props: { parts: [{ text: 'Hello' }] } })
+  it('自动慢速朗读期间黄色按钮加 playing 动画，结束后收起', async () => {
+    const w = mount(SpeakerButton, { props: { parts: [{ text: 'Hello' }], slow: true } })
     const btn = w.find('button')
     expect(btn.classes()).not.toContain('playing')
 
@@ -87,15 +87,15 @@ describe('共享视觉组件冒烟', () => {
     expect(w.find('button').classes()).not.toContain('playing')
   })
 
-  it('自动朗读时只点亮常速按钮，慢速按钮保持静止', async () => {
+  it('自动朗读默认慢速，只点亮黄色慢速按钮，常速按钮保持静止', async () => {
     const normal = mount(SpeakerButton, { props: { parts: [{ text: 'Hello' }] } })
     const slow = mount(SpeakerButton, { props: { parts: [{ text: 'Hello' }], slow: true } })
     const speech = useSpeech()
     speech.speaking.value = true
     speech.source.value = null
     await nextTick()
-    expect(normal.find('.speaker-btn').classes()).toContain('playing')
-    expect(slow.find('.speaker-btn').classes()).not.toContain('playing')
+    expect(normal.find('.speaker-btn').classes()).not.toContain('playing')
+    expect(slow.find('.speaker-btn').classes()).toContain('playing')
     speech.speaking.value = false
     await nextTick()
   })

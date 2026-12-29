@@ -12,13 +12,13 @@ const speech = useSpeech()
 /** 本按钮的标识：只有自己发起的朗读才播动画；卡片音标等其它来源不让大按钮跟着动 */
 const owner = {}
 /**
- * 只有自己发起的朗读才播动画；自动朗读（source 为 null）只点亮常速按钮，
- * 否则黄色慢速按钮会跟着闪，误导孩子以为在慢读。
+ * 只有自己发起的朗读才播动画；自动朗读默认慢速，因此点亮黄色慢速按钮，
+ * 与当前实际播放语速一致。
  */
 const playing = computed(() => {
   if (!speech.speaking?.value) return false
   const from = speech.source?.value ?? null
-  return from === owner || (from === null && !props.slow)
+  return from === owner || (from === null && props.slow)
 })
 
 /** 点击朗读；慢速按钮降到 SLOW_RATE，常速按钮保持原调用形状 */

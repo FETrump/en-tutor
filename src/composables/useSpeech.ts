@@ -7,10 +7,10 @@ import { VOICE_ID, useVoiceSetting } from './useVoiceSetting'
 import type { VoiceGender } from './useVoiceSetting'
 
 /**
- * 慢速朗读系数：mp3 按 0.7 倍速播放；系统语音再把基础语速乘 0.7。
+ * 慢速朗读系数：mp3 按 0.6 倍速播放；系统语音再把基础语速乘 0.6。
  * 与慢速按钮共用同一常量，避免界面与测试各写一个数字。
  */
-export const SLOW_RATE = 0.7
+export const SLOW_RATE = 0.6
 
 /**
  * 朗读发起者标识。由按钮传入自己的对象标识，界面据此只让被点击的按钮播动画；

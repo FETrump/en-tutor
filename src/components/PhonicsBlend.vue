@@ -66,6 +66,7 @@ function blend(): void {
     <!-- 顶部喇叭、音块、合起来读合并为一条紧凑工具栏，给下方图片留出一屏空间 -->
     <div class="blend-toolbar">
       <div class="blend-tools">
+        <SpeakerButton v-if="speakerParts.length" slow :parts="speakerParts" />
         <SpeakerButton v-if="speakerParts.length" :parts="speakerParts" />
         <div class="sound-row" aria-label="音块">
           <button
