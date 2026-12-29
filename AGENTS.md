@@ -138,8 +138,9 @@ docs/                    设计文档与实施计划（纳入 git 版本控制�
 - 新一次朗读会暂停当前音频并丢弃旧序列；离开关卡时调用 `cancel()`
 - **iOS Safari**：`App.vue` 在首个 `pointerdown` 调 `unlockAudio()`；全局**复用同一个 `<audio>` 元素**，
   不要每段 `new Audio()`，否则自动朗读会被拦截
-- **慢速朗读**：关卡页题目卡在大喇叭旁提供乌龟按钮，点击以 `SLOW_RATE = 0.7` 重读整题内容；
-  mp3 用 `playbackRate` 降速，系统语音把基础语速乘 0.7；每段结束必须把共享 `<audio>` 的
+- **慢速朗读**：自动朗读（进关、切题、答错重听）默认以 `SLOW_RATE = 0.6` 慢速播放；
+  题目卡与拼读工具栏的黄色乌龟按钮排在常速喇叭前，点击以 `SLOW_RATE = 0.6` 重读整题内容；
+  mp3 用 `playbackRate` 降速，系统语音把基础语速乘 0.6；每段结束必须把共享 `<audio>` 的
   `playbackRate` 复位为 1，否则下一次常速朗读会继承慢速
 - PWA `vite.config.ts` 的 `globPatterns` 必须包含 `mp3`，否则离线时没有声音
 
@@ -161,6 +162,18 @@ docs/                    设计文档与实施计划（纳入 git 版本控制�
 | `tests/settings.test.ts` | 设置页选项渲染、切换落盘、点击试听 |
 | `tests/levelview.test.ts` | 只读题目内容、配对题不朗读、答错与喇叭只读内容 |
 | `tests/tts.test.ts` | 中英文选音、链式朗读、`cancel()` |
+
+## 成功动画与首页装饰约定
+
+- 答题成功反馈：每题答对播基础闪电（`BASE_REWARD_MS = 900ms`）；连续答对第 3、6、9…题
+  （`STREAK_MILESTONE = 3`）从 `REWARD_POOL` 随机抽取载具大动画（`BIG_REWARD_MS = 1600ms`，
+  避开上一次载具）；答错清零连对并重置。
+- 动画结束前「继续」按钮禁用，`LevelView.handleContinue()` 也必须校验 `continueReady`，
+  防止连点「检查」直接跳下一题；`prefers-reduced-motion: reduce` 时动画立即完成解锁。
+- 奖励池、里程碑与首页装饰轮换统一维护在 `src/utils/celebration.ts`，不要在各组件里另写一份。
+- 首页每个单元道路两侧轮换 3 个载具装饰（`.path-decor`），不拦截点击、减少动态效果时静止。
+- 关卡节点文本字母用卡通字母贴纸样式（`tone-0`～`tone-4`），图片节点不受影响。
+- 新增素材放 `public/emoji/` 并在 `public/credits.html` 署名。
 
 ## 实施进度账本（跨天续做）
 
