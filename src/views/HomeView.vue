@@ -7,6 +7,7 @@ import { useScrollRestore } from '../composables/useScrollRestore'
 import SceneBackground from '../components/SceneBackground.vue'
 import LevelNode from '../components/LevelNode.vue'
 import { assetURL } from '../utils/asset'
+import { decorForUnit } from '../utils/celebration'
 
 const router = useRouter()
 const progress = useProgress()
@@ -79,7 +80,7 @@ function trailPath(total: number): string {
     </header>
 
     <section
-      v-for="unit in units"
+      v-for="(unit, unitIndex) in units"
       :key="unit.id"
       class="unit-card"
       :class="{ planned: unit.status === 'planned' }"
@@ -108,6 +109,15 @@ function trailPath(total: number): string {
         class="node-path"
         :style="{ '--n': unit.levels.length }"
       >
+        <span
+          v-for="(decor, decorIndex) in decorForUnit(unitIndex)"
+          :key="decor.kind"
+          class="path-decor"
+          :class="[`slot-${decorIndex}`, decor.kind]"
+          aria-hidden="true"
+        >
+          <img :src="assetURL(decor.src)" alt="" draggable="false" />
+        </span>
         <svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path class="trail-road" :d="trailPath(unit.levels.length)" />
           <path class="trail-steps" :d="trailPath(unit.levels.length)" />
@@ -245,6 +255,34 @@ function trailPath(total: number): string {
   position: relative;
   height: calc(var(--n) * var(--row));
   margin-top: clamp(12px, 2vh, 20px);
+}
+/* 道路两侧载具装饰：循环漂浮，位于节点之下且不拦截点击 */
+.path-decor {
+  position: absolute;
+  z-index: 0;
+  width: clamp(40px, 5vw, 64px);
+  height: clamp(40px, 5vw, 64px);
+  pointer-events: none;
+  opacity: 0.9;
+  animation: decor-float 4.2s ease-in-out infinite;
+}
+.path-decor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.path-decor.slot-1 { animation-delay: -1.4s; }
+.path-decor.slot-2 { animation-delay: -2.6s; }
+.path-decor.slot-0 { left: 2%; top: 14%; }
+.path-decor.slot-1 { right: 3%; top: 44%; }
+.path-decor.slot-2 { left: 4%; bottom: 10%; }
+@keyframes decor-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .path-decor { animation: none; }
 }
 .trail {
   position: absolute;

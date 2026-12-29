@@ -62,4 +62,25 @@ describe('主页关卡地图', () => {
     const animalNode = w.find('.node[aria-label^="动物 1"]')
     expect(animalNode.find('img').attributes('src')).toBe('/en-tutor/emoji/cat.svg')
   })
+
+  it('每个单元道路两侧渲染 3 个循环载具装饰且不拦截点击', async () => {
+    const router = makeRouter()
+    await router.push('/')
+    await router.isReady()
+    const w = mount(HomeView, { global: { plugins: [router] } })
+
+    const paths = w.findAll('.node-path')
+    expect(paths.length).toBeGreaterThan(1)
+    for (const path of paths) {
+      const decor = path.findAll('.path-decor')
+      expect(decor).toHaveLength(3)
+      for (const item of decor) {
+        expect(item.attributes('aria-hidden')).toBe('true')
+        expect(item.find('img').exists()).toBe(true)
+      }
+    }
+    const first = paths[0].findAll('.path-decor img').map((i) => i.attributes('src'))
+    const second = paths[1].findAll('.path-decor img').map((i) => i.attributes('src'))
+    expect(first).not.toEqual(second)
+  })
 })
