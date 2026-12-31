@@ -385,27 +385,15 @@ describe('LevelView 答题流程', () => {
     expect(audioSpies.playDing).toHaveBeenCalledTimes(1)
   })
 
-  it('答对后「继续」先锁定，连点检查不会跳题，动画结束才解锁', async () => {
+  it('普通答对不播放奖励动画，「继续」立即可用', async () => {
     const w = await mountLevel('u1l1')
     await w.findAll('.option-card').find((b) => b.text() === 'A')!.trigger('click')
     await flushPromises()
     await w.find('.check-btn').trigger('click')
     await flushPromises()
 
-    expect(w.find('.reward-burst').exists()).toBe(true)
-    expect(w.find('.reward-burst').classes()).toContain('lightning')
-    expect(w.find('.check-btn').text()).toBe('继续')
-    expect(w.find('.check-btn').attributes('disabled')).toBeDefined()
-    expect(w.find('.check-btn').classes()).not.toContain('ready')
-
-    // 模拟孩子立刻连点：题目不能推进
-    await w.find('.check-btn').trigger('click')
-    await flushPromises()
-    expect(w.find('.q-counter').text()).toBe('1 / 5')
-
-    await w.find('.reward-burst').trigger('animationend')
-    await flushPromises()
     expect(w.find('.reward-burst').exists()).toBe(false)
+    expect(w.find('.check-btn').text()).toBe('继续')
     expect(w.find('.check-btn').attributes('disabled')).toBeUndefined()
     expect(w.find('.check-btn').classes()).toContain('ready')
 
@@ -414,7 +402,7 @@ describe('LevelView 答题流程', () => {
     expect(w.find('.q-counter').text()).toBe('2 / 5')
   })
 
-  it('连续答对第 3 题触发载具大动画', async () => {
+  it('连续答对第 3 题触发载具大动画，动画结束前「继续」锁定', async () => {
     const w = await mountLevel('u1l1')
     const questions = content.units[0].levels[0].questions
     for (let i = 0; i < 2; i++) {
@@ -426,12 +414,27 @@ describe('LevelView 答题流程', () => {
     if (q3.type !== 'letter-pick') throw new Error('u1l1 应为字母题')
     await w.findAll('.option-card').find((b) => b.text() === q3.answer)!.trigger('click')
     await flushPromises()
-    await tapBottom(w)
+    await w.find('.check-btn').trigger('click')
+    await flushPromises()
 
     const burst = w.find('.reward-burst')
     expect(burst.exists()).toBe(true)
     expect(burst.classes()).not.toContain('lightning')
     expect(burst.find('img').exists()).toBe(true)
+    expect(w.find('.check-btn').text()).toBe('继续')
+    expect(w.find('.check-btn').attributes('disabled')).toBeDefined()
+    expect(w.find('.check-btn').classes()).not.toContain('ready')
+
+    // 模拟孩子立刻连点：题目不能推进
+    await w.find('.check-btn').trigger('click')
+    await flushPromises()
+    expect(w.find('.q-counter').text()).toBe('3 / 5')
+
+    await burst.trigger('animationend')
+    await flushPromises()
+    expect(w.find('.reward-burst').exists()).toBe(false)
+    expect(w.find('.check-btn').attributes('disabled')).toBeUndefined()
+    expect(w.find('.check-btn').classes()).toContain('ready')
   })
 
   it('答错不播奖励动画，并把连对计数清零', async () => {
@@ -455,21 +458,19 @@ describe('LevelView 答题流程', () => {
     expect(w.find('.reward-burst').exists()).toBe(false)
     await new Promise((r) => setTimeout(r, 500))
 
-    // 重选正确，此时连对为 1，只出基础闪电
+    // 重选正确，此时连对为 1，不播放奖励动画
     await w.findAll('.option-card').find((b) => b.text() === q3.answer)!.trigger('click')
     await flushPromises()
     await tapBottom(w)
-    expect(w.find('.reward-burst').classes()).toContain('lightning')
-    await finishReward(w)
+    expect(w.find('.reward-burst').exists()).toBe(false)
     await w.find('.check-btn').trigger('click')
     await flushPromises()
 
-    // 第 4 题连对为 2，仍是基础闪电
+    // 第 4 题连对为 2，仍不播放奖励动画
     await w.findAll('.option-card').find((b) => b.text() === letter(3).answer)!.trigger('click')
     await flushPromises()
     await tapBottom(w)
-    expect(w.find('.reward-burst').classes()).toContain('lightning')
-    await finishReward(w)
+    expect(w.find('.reward-burst').exists()).toBe(false)
     await w.find('.check-btn').trigger('click')
     await flushPromises()
 
@@ -477,6 +478,7 @@ describe('LevelView 答题流程', () => {
     await w.findAll('.option-card').find((b) => b.text() === letter(4).answer)!.trigger('click')
     await flushPromises()
     await tapBottom(w)
+    expect(w.find('.reward-burst').exists()).toBe(true)
     expect(w.find('.reward-burst').classes()).not.toContain('lightning')
   })
 })

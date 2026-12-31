@@ -2,9 +2,12 @@
 import { computed, ref, watch } from 'vue'
 import type { MatchPairsQuestion } from '../types/content'
 import { shuffle } from '../utils/shuffle'
+import { SLOW_RATE, useSpeech } from '../composables/useSpeech'
 
 const props = defineProps<{ question: MatchPairsQuestion; disabled: boolean }>()
 const emit = defineEmits<{ complete: []; wrong: [] }>()
+const speech = useSpeech()
+const owner = {}
 
 // 左列保持数据原序（大写），右列打乱（小写）
 const left = computed(() => props.question.pairs.map(([up]) => up))
@@ -47,6 +50,7 @@ function tryMatch(): void {
 
 function clickLeft(up: string): void {
   if (props.disabled || matched.value.has(up)) return
+  speech.speakSequence([{ text: up }], owner, { rate: SLOW_RATE })
   selectedLeft.value = up
   if (selectedRight.value) tryMatch()
 }

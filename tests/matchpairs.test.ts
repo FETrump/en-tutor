@@ -1,7 +1,14 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import MatchPairs from '../src/components/MatchPairs.vue'
 import type { MatchPairsQuestion } from '../src/types/content'
+
+const { speakSpy } = vi.hoisted(() => ({ speakSpy: vi.fn() }))
+vi.mock('../src/composables/useSpeech', () => ({
+  SLOW_RATE: 0.6,
+  useSpeech: () => ({ speakSequence: speakSpy }),
+  unlockAudio: vi.fn(),
+}))
 
 const question: MatchPairsQuestion = {
   type: 'match-pairs',
@@ -13,6 +20,19 @@ function findBtn(w: ReturnType<typeof mount>, text: string) {
 }
 
 describe('MatchPairs 大小写配对', () => {
+  beforeEach(() => {
+    speakSpy.mockClear()
+  })
+
+  it('点击左侧字母朗读该字母，点击右侧不朗读', async () => {
+    const w = mount(MatchPairs, { props: { question, disabled: false } })
+    await findBtn(w, 'A').trigger('click')
+    expect(speakSpy).toHaveBeenCalledWith([{ text: 'A' }], expect.any(Object), { rate: 0.6 })
+    speakSpy.mockClear()
+    await findBtn(w, 'a').trigger('click')
+    expect(speakSpy).not.toHaveBeenCalled()
+  })
+
   it('渲染左右各 4 个按钮', () => {
     const w = mount(MatchPairs, { props: { question, disabled: false } })
     expect(w.findAll('button')).toHaveLength(8)

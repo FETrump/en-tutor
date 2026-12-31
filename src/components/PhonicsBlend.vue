@@ -104,18 +104,18 @@ function blend(): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(10px, 1.6vh, 16px);
+  gap: clamp(16px, 2.4vh, 24px);
   width: 100%;
 }
 /* 喇叭 + 音块 + 合起来读：同一张卡片、同一行，中文提示缩成底部小字 */
 .blend-toolbar {
-  --speaker: 80px;
+  --speaker: 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: clamp(6px, 1vh, 10px);
   width: 100%;
-  max-width: 760px;
+  max-width: calc(var(--opt-w) * 2 + var(--gap));
   padding: clamp(8px, 1.2vw, 12px) clamp(12px, 2vw, 20px);
   background: var(--surface);
   border: 2px solid var(--border);

@@ -64,6 +64,13 @@ defineExpose({ play })
   place-items: center;
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
+/* 视觉可缩小，但用透明伪元素把点按区至少补到 80×80 */
+.speaker-btn::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+}
 .speaker-btn:active {
   transform: translateY(5px);
   box-shadow: 0 1px 0 var(--primary-dark);

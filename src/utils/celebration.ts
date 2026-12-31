@@ -19,6 +19,10 @@ export type RewardKind =
   | 'train'
   | 'car'
   | 'truck'
+  | 'bus'
+  | 'taxi'
+  | 'bike'
+  | 'boat'
 
 /** 一条成功动画配置：kind 决定动效样式，src 为本地素材 */
 export interface RewardDef {
@@ -41,6 +45,10 @@ export const REWARD_POOL: readonly RewardDef[] = [
   { kind: 'train', src: '/emoji/train.svg', label: '火车' },
   { kind: 'car', src: '/emoji/car.svg', label: '赛车' },
   { kind: 'truck', src: '/emoji/truck.svg', label: '卡车' },
+  { kind: 'bus', src: '/emoji/bus.svg', label: '公交车' },
+  { kind: 'taxi', src: '/emoji/taxi.svg', label: '出租车' },
+  { kind: 'bike', src: '/emoji/bike.svg', label: '自行车' },
+  { kind: 'boat', src: '/emoji/boat.svg', label: '小船' },
 ]
 
 /** 基础闪电反馈时长（ms） */
@@ -51,22 +59,57 @@ export const BIG_REWARD_MS = 1600
 export const STREAK_MILESTONE = 3
 
 /**
- * 选择本题的奖励动画：非连对里程碑返回基础闪电；
- * 里程碑从载具池随机抽取并避开上一次出现的载具，避免连续重复。
+ * 选择本题的奖励动画：只有连对里程碑才播放；
+ * 从载具池随机抽取并避开上一次出现的载具，避免连续重复。
  */
 export function pickReward(
   streak: number,
   lastKind: RewardKind | null = null,
   random: () => number = Math.random,
-): RewardDef {
-  if (!Number.isFinite(streak) || streak <= 0 || streak % STREAK_MILESTONE !== 0) return BASE_REWARD
+): RewardDef | null {
+  if (!Number.isFinite(streak) || streak <= 0 || streak % STREAK_MILESTONE !== 0) return null
   const pool = REWARD_POOL.filter((item) => item.kind !== lastKind)
   const index = Math.min(pool.length - 1, Math.max(0, Math.floor(random() * pool.length)))
   return pool[index]
 }
 
-/** 首页每个单元道路两侧展示的 3 个载具，按单元序号循环轮换 */
-export function decorForUnit(unitIndex: number): RewardDef[] {
+/** 结算页卡通人物激励图标 */
+export interface CheerDef {
+  kind: string
+  src: string
+  label: string
+}
+
+/** 结算页激励图标池：按关卡顺序轮换，避免每次都一样 */
+export const CHEER_POOL: readonly CheerDef[] = [
+  { kind: 'thumb', src: '/emoji/thumb.svg', label: '点赞' },
+  { kind: 'happy', src: '/emoji/happy.svg', label: '开心' },
+  { kind: 'girl', src: '/emoji/girl.svg', label: '女孩' },
+  { kind: 'boy', src: '/emoji/boy.svg', label: '男孩' },
+  { kind: 'family', src: '/emoji/family.svg', label: '家人' },
+]
+
+/** 按关卡序号轮换结算页激励图标 */
+export function cheerForLevel(levelIndex: number): CheerDef {
+  const safe = Number.isFinite(levelIndex) ? Math.abs(Math.trunc(levelIndex)) : 0
+  return CHEER_POOL[safe % CHEER_POOL.length]
+}
+
+/** 首页每个单元道路两侧展示的载具数量 */
+export const DECOR_PER_UNIT = 4
+
+/**
+ * 首页每个单元道路两侧展示的载具，与关卡奖励动画共用 REWARD_POOL。
+ * 每次整组取不同载具，相邻单元的装饰不重复。
+ */
+export function decorForUnit(unitIndex: number, count: number = DECOR_PER_UNIT): RewardDef[] {
   const safe = Number.isFinite(unitIndex) ? Math.abs(Math.trunc(unitIndex)) : 0
-  return Array.from({ length: 3 }, (_, i) => REWARD_POOL[(safe + i) % REWARD_POOL.length])
+  const size = Number.isFinite(count)
+    ? Math.min(DECOR_PER_UNIT, Math.max(1, Math.trunc(count)))
+    : DECOR_PER_UNIT
+  const start = (safe * DECOR_PER_UNIT) % REWARD_POOL.length
+  return Array.from(
+    { length: size },
+    (_, i) => REWARD_POOL[(start + i) % REWARD_POOL.length],
+  )
 }

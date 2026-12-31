@@ -83,7 +83,7 @@ function readWord(word: string): void {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(6px, 1.2vw, 10px);
+  gap: clamp(4px, 0.8vw, 8px);
   min-width: 0;
 }
 .image-card {
@@ -93,7 +93,7 @@ function readWord(word: string): void {
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
-  padding: clamp(10px, 2vw, 16px);
+  padding: clamp(8px, 1.5vw, 12px);
   cursor: pointer;
   box-shadow: 0 4px 0 var(--border);
   transition: transform 0.08s ease, box-shadow 0.08s ease,
@@ -143,7 +143,7 @@ function readWord(word: string): void {
 }
 .card-word {
   max-width: 100%;
-  font-size: clamp(22px, 3vw, 30px);
+  font-size: clamp(20px, 2.6vw, 26px);
   font-weight: 900;
   color: var(--ink);
   overflow-wrap: anywhere;

@@ -175,9 +175,14 @@ function handleCheck(): void {
     phase.value = 'correct'
     streak.value++
     const reward = pickReward(streak.value, lastBigReward.value)
-    if (reward.kind !== 'lightning') lastBigReward.value = reward.kind
-    activeReward.value = reward
-    continueReady.value = false
+    if (reward) {
+      lastBigReward.value = reward.kind
+      activeReward.value = reward
+      continueReady.value = false
+      return
+    }
+    activeReward.value = null
+    continueReady.value = true
     return
   }
   // 答错清零连对，并保持不扣分的温和反馈
@@ -324,17 +329,31 @@ onUnmounted(() => speech.cancel())
 .level-page {
   min-height: 100%;
   /* 给底部固定的检查栏留出空间，避免遮住最后一行选项 */
-  padding-bottom: clamp(104px, 14vh, 132px);
+  padding-bottom: clamp(96px, 12vh, 116px);
+}
+.back-btn {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  font-size: 26px;
+}
+/* 视觉缩小但用伪元素把可点区域补到 80×80 */
+.back-btn::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
 }
 .question-area { animation: q-in 0.3s ease; }
 .prompt-card {
   display: flex;
   align-items: center;
   gap: clamp(14px, 2vw, 22px);
-  /* 卡片内喇叭略缩小，压低提示卡高度；点按区仍保持 ≥80px */
-  --speaker: 80px;
-  /* 手机窄屏时让说明文字换行，而不是把卡片撑出屏幕 */
-  max-width: 100%;
+  /* 卡片内喇叭缩小，压低提示卡高度；伪元素补足 80px 点按区 */
+  --speaker: 64px;
+  /* 与下方选项 / 图片网格保持同宽 */
+  width: 100%;
+  max-width: calc(var(--opt-w) * 2 + var(--gap));
   /* 窄屏放不下「大喇叭 + 慢速 + 提示文字」时整体换行，不挤压 80px 按钮 */
   flex-wrap: wrap;
   background: var(--surface);
@@ -405,6 +424,7 @@ onUnmounted(() => speech.cancel())
 .check-btn {
   width: 100%;
   min-height: calc(var(--tap) * 2 / 3);
+  margin: clamp(9px, 1.4vh, 13px) 0;
   padding: 0 clamp(20px, 3vw, 40px);
   border: none;
   border-radius: 16px;

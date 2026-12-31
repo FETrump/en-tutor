@@ -40,6 +40,19 @@ describe('App 壳层', () => {
     spy.mockRestore()
   })
 
+  it('注册双击与手势拦截，阻止页面被放大', async () => {
+    const spy = vi.spyOn(document, 'addEventListener')
+    const router = makeRouter()
+    await router.push('/')
+    await router.isReady()
+    const w = mount(App, { global: { plugins: [router], stubs: { RouterView: true } } })
+
+    expect(spy).toHaveBeenCalledWith('dblclick', expect.any(Function), { passive: false })
+    expect(spy).toHaveBeenCalledWith('gesturestart', expect.any(Function), { passive: false })
+    w.unmount()
+    spy.mockRestore()
+  })
+
   it('答题页隐藏底部导航，避免误触离开', async () => {
     const router = makeRouter()
     await router.push('/level/u1l1')
